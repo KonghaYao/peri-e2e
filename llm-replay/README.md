@@ -47,6 +47,8 @@ v2 业务目录包含 30 个固定场景：S01–S06 流式与协议，T01–T06
 
 调用键为 `(owner, execution, call, attempt, purpose)`。`run` 只隔离本次运行状态，不写入稳定匹配键；父调用另行核验。每个键只消费一次，取消不回卷，代理不替 Peri 重试。
 
+自动会话标题（`purpose=session_title`）是用户输入后触发的后台调用，带新的 execution，不属于 cassette：record 与 replay 都在解析身份与 `reserve` 之前旁路，正文由 `createRun` 选项 `titleResponse({ context, body })` 决定（返回 `{"title":...}` 文本），缺省回不可解析文本使会话保持无标题。该响应不进入 `calls`、`requests`、evidence 或 `upstreamCalls`（record 也不写 cassette），也不参与 `completeRun` 的未消费核验；其它 purpose 仍按上面的严格匹配。
+
 会话必须绑定到 runner 已观察的 create/load 动作；子 Agent 必须绑定到父调用及原始 tool call。不能按 HTTP 到达顺序、UUID 排序或请求正文哈希分配身份。主 reason 使用真实执行的 `attempt_id` 和 `reason:<step>`，HTTP 重试保持逻辑 call，增加物理 attempt。
 
 场景内的共享 workspace/store 保持共享。不同测试 run 只共享只读 cassette；绑定、消费状态、门控互相隔离。独立会话可反序到达，但同一调用的重试顺序和父归属不能被反序放宽。
