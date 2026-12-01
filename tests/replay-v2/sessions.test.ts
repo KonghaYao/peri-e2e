@@ -36,6 +36,14 @@ async function model(responseFor: (body: any) => { text: string; tail?: string }
 }
 function key(execution: string, owner = "root") { return { owner, execution, call: "reason:1", attempt: 1, purpose: "reason" }; }
 function bodyOf(entry: any): any { return JSON.parse(entry.request.body.toString()); }
+// 自动标题是未录制的后台调用：按 seed 回放确定性 JSON，未列出 seed 时返回 null（会话无标题）。
+function titleFor(mapping: Record<string, string>) {
+  return ({ body }: { body: Buffer }): string | null => {
+    const request = body.toString();
+    const seed = Object.keys(mapping).find((marker) => request.includes(marker));
+    return seed ? JSON.stringify({ title: mapping[seed] }) : null;
+  };
+}
 async function chooseThread(tui: any, title: string): Promise<void> {
   await tui.waitFor((s: string) => s.includes("Threads") && s.includes(title), "target thread listed");
   await tui.key("Home");
@@ -82,7 +90,7 @@ describe("replay v2 · sessions and terminal lifecycle", () => {
         if (text.includes("B_CONTINUE_IN_FOCUS")) return { text: "B_FOCUSED_REPLY" };
         if (text.includes("A_STREAM_IN_BACKGROUND")) return { text: "A_STREAM_PREFIX", tail: " A_STREAM_FINISHED" };
         return { text: "B_HISTORY_ANCHOR" };
-      }), runOptions: () => ({ gates: [{ identity: key("active-a", "A"), afterBytes: Buffer.byteLength(prefix("A_STREAM_PREFIX")) }] }), async run(ctx) {
+      }), runOptions: () => ({ gates: [{ identity: key("active-a", "A"), afterBytes: Buffer.byteLength(prefix("A_STREAM_PREFIX")) }], titleResponse: titleFor({ B_SEED_HISTORY: "B_SEED_HISTORY", A_STREAM_IN_BACKGROUND: "A_STREAM_IN_BACKGROUND" }) }), async run(ctx) {
         ctx.identity.arm(ctx.sessionIds.B!, "seed-b");
         let tui = await ctx.startTui("B", { label: "seed" }); await tui.prompt("B_SEED_HISTORY");
         await waitForTurnReply(tui, ctx.world, ctx.sessionIds.B!, "B_HISTORY_ANCHOR", "B initial history");
@@ -179,7 +187,7 @@ describe("replay v2 · sessions and terminal lifecycle", () => {
 
   it("U05 resizing long Markdown preserves an unsent draft and conversation", { timeout: 120_000 }, async () => {
     const markdown = "# Layout case\n\n| Name | Value |\n|---|---|\n| Unicode | 中文 🚀 |\n\n```ts\nconst stable = true;\n```\n\n" + Array.from({ length: 35 }, (_, i) => `Line ${i + 1}: preserved history`).join("\n") + "\nLAYOUT_REPLY_END";
-    await runReplayScenario({ id: "U05", title: "长 Markdown 窄屏缩放后草稿与上下文保持", upstream: async () => model((body) => ({ text: JSON.stringify(body.messages).includes("DRAFT_SURVIVES_RESIZE") ? "RESIZED_INPUT_CONSUMED" : markdown })), async run(ctx) {
+    await runReplayScenario({ id: "U05", title: "长 Markdown 窄屏缩放后草稿与上下文保持", upstream: async () => model((body) => ({ text: JSON.stringify(body.messages).includes("DRAFT_SURVIVES_RESIZE") ? "RESIZED_INPUT_CONSUMED" : markdown })), runOptions: () => ({ titleResponse: titleFor({ RENDER_LONG_MARKDOWN: "RENDER_LONG_MARKDOWN" }) }), async run(ctx) {
       const tui = await ctx.startTui("root", { rows: 60 }); ctx.identity.arm(ctx.sessionIds.root!, "layout"); await tui.prompt("RENDER_LONG_MARKDOWN");
       const rendered = await waitForTurnReply(tui, ctx.world, ctx.sessionIds.root!, "LAYOUT_REPLY_END", "long markdown completed");
       expect(rendered).toContain("Name"); expect(rendered).toContain("Value");

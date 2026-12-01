@@ -14,6 +14,21 @@ const CONTEXT_HEADER = 'x-peri-replay-context';
 const TARGET_HEADER = 'x-peri-replay-target';
 const HOP_HEADERS = new Set(['connection', 'keep-alive', 'proxy-authenticate', 'proxy-authorization', 'te', 'trailer', 'transfer-encoding', 'upgrade']);
 const RESPONSE_HEADERS = ['content-type', 'content-encoding', 'content-length', 'retry-after', 'anthropic-ratelimit-requests-remaining', 'x-ratelimit-remaining-requests'];
+// 自动会话标题是用户输入后触发的后台模型调用，带了新的 execution，无法绑定既有 cassette。
+// 录放两侧都为它保留一条合成旁路：正文由场景的 titleResponse 决定，缺省给不可解析文本（会话无名）。
+const TITLE_PURPOSE = 'session_title';
+const TITLE_UNPARSABLE = 'not-json';
+
+/** 与录制下来的 Anthropic 流一致的最小 SSE 剧本；标题响应也走同一线格式。 */
+function titleSse(text) {
+  const event = (type, data) => `event: ${type}\ndata: ${JSON.stringify(data)}\n\n`;
+  return event('message_start', { type: 'message_start', message: { id: 'session-title', type: 'message', role: 'assistant', model: 'fixture-model', content: [], stop_reason: null, usage: { input_tokens: 1, output_tokens: 0 } } })
+    + event('content_block_start', { type: 'content_block_start', index: 0, content_block: { type: 'text', text: '' } })
+    + event('content_block_delta', { type: 'content_block_delta', index: 0, delta: { type: 'text_delta', text } })
+    + event('content_block_stop', { type: 'content_block_stop', index: 0 })
+    + event('message_delta', { type: 'message_delta', delta: { stop_reason: 'end_turn' }, usage: { output_tokens: 1 } })
+    + event('message_stop', { type: 'message_stop' });
+}
 
 export function contextHeaders(context, target) {
   return {
@@ -174,6 +189,24 @@ export async function startReplayProxy({
     socket.destroy();
   });
 
+  /**
+   * 标题旁路：只回放合成正文，不读 cassette、不 reserve、不计 calls/requests/upstreamCalls，
+   * 也不进入 evidence。会话切走导致的中断没有 run 状态可结算，按正常取消处理。
+   */
+  async function replyTitle(run, context, request, response, signal) {
+    try {
+      const body = await raceAbort(readRequest(request, maxRequestBytes), signal);
+      const text = await run.options.titleResponse?.({ context: { ...context }, body }) ?? null;
+      const bytes = Buffer.from(titleSse(typeof text === 'string' && text ? text : TITLE_UNPARSABLE));
+      if (signal.aborted) return;
+      response.writeHead(200, { 'content-type': 'text/event-stream' });
+      response.end(bytes);
+    } catch (error) {
+      if (signal.aborted) return;
+      throw error;
+    }
+  }
+
   async function handle(request, response) {
     let run, call, capture, protocolObserver;
     let capturePending = false;
@@ -199,6 +232,13 @@ export async function startReplayProxy({
       const rawContext = decodeContext(request.headers[CONTEXT_HEADER]);
       run = runs.get(rawContext.run);
       if (!run) throw new ReplayError('unknown_run', 'run 尚未由 runner 注册', { run: rawContext.run });
+      // 标题调用必须在 resolveContext/reserve 之前旁路：它的 execution 是新 UUID，既不在
+      // cassette 里也不该占用 calls/requests/upstreamCalls。record 同样合成，否则录制会把
+      // 未绑定的随机调用写进 cassette，回放时因未消费而失败。
+      if (rawContext.purpose === TITLE_PURPOSE) {
+        await replyTitle(run, rawContext, request, response, controller.signal);
+        return;
+      }
       const context = await raceAbort(run.resolveContext(rawContext, controller.signal), controller.signal);
       const target = logicalTarget(request.headers[TARGET_HEADER]);
       const url = new URL(target);

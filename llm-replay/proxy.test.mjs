@@ -100,6 +100,59 @@ test('同正文双 owner 反序重放，两个并行 run 独立消费且上游�
   assert.equal([...cassette.entries.values()][0].response.protocolFacts.terminalMarker, 'seen');
 });
 
+test('replay 按 purpose 旁路自动会话标题：不消费 cassette、不计 calls/upstreamCalls', async (t) => {
+  const fixture = await recordPair(t);
+  const replay = await startReplayProxy({ mode: 'replay', cassetteDir: fixture.cassetteDir });
+  t.after(() => replay.close());
+  const seen = [];
+  replay.createRun('title', {
+    titleResponse: ({ context, body: request }) => { seen.push({ purpose: context.purpose, request: request.toString() }); return '{"title":"B_SEED_HISTORY"}'; },
+  });
+  const title = { owner: 'root', execution: 'fresh-execution', call: 'session_title:0', attempt: 1, purpose: 'session_title' };
+  const reply = await text(replay, 'title', title, { model: 'test-model', messages: [{ role: 'user', content: 'B_SEED_HISTORY' }] });
+  assert.equal(reply.status, 200);
+  assert.match(reply.text, /event: message_stop/);
+  assert.match(reply.text, /B_SEED_HISTORY/);
+  assert.equal(seen.length, 1);
+  assert.equal(seen[0].purpose, 'session_title');
+  assert.match(seen[0].request, /B_SEED_HISTORY/);
+  assert.deepEqual(replay.snapshot('title').calls, []);
+  assert.equal(replay.snapshot('title').upstreamCalls, 0);
+
+  // 缺省 null 回不可解析文本，让会话保持无标题；同样不占用 calls。
+  replay.createRun('untitled');
+  const fallback = await text(replay, 'untitled', { ...title, execution: 'other-execution' });
+  assert.equal(fallback.status, 200);
+  assert.match(fallback.text, /not-json/);
+  assert.deepEqual(replay.snapshot('untitled').calls, []);
+
+  // 标题旁路不消耗 cassette：原有录制调用仍按身份依次完成验收。
+  assert.match((await text(replay, 'title', identity('A'))).text, /answer-1/);
+  assert.match((await text(replay, 'title', identity('B'))).text, /answer-2/);
+  await settled(replay, 'title', 2);
+  assert.equal(replay.completeRun('title').passed, true);
+});
+
+test('record 同样旁路会话标题：不写 cassette、不访问上游', async (t) => {
+  const cassetteDir = await directory(t);
+  let upstreamCalls = 0;
+  const upstream = await listen(t, async (req, res) => {
+    for await (const _ of req) { /* 消费真实请求。 */ }
+    upstreamCalls++;
+    res.writeHead(200, { 'content-type': 'text/event-stream' });
+    res.end(sse('upstream'));
+  });
+  const recorder = await startReplayProxy({ mode: 'record', cassetteDir, upstreams: [{ logicalOrigin: logical, transportOrigin: upstream.url }] });
+  t.after(() => recorder.close());
+  recorder.createRun('record');
+  const reply = await text(recorder, 'record', { owner: 'root', execution: 'fresh-execution', call: 'session_title:0', attempt: 1, purpose: 'session_title' });
+  assert.equal(reply.status, 200);
+  assert.match(reply.text, /not-json/);
+  assert.deepEqual(recorder.snapshot('record').calls, []);
+  assert.equal(recorder.snapshot('record').upstreamCalls, 0);
+  assert.equal(upstreamCalls, 0);
+});
+
 test('缺失、额外、重复或正文漂移的请求不能通过完整验收', async (t) => {
   const { cassetteDir } = await recordPair(t);
   const replay = await startReplayProxy({ mode: 'replay', cassetteDir });
