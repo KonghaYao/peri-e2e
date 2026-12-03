@@ -1,7 +1,7 @@
 {
   "v": 2,
-  "rawBytes": 85797,
-  "rawSha256": "72b375ace44d9e08624eb1df2d2569139e4171053bc4d33f2959e151dc948a06",
+  "rawBytes": 85721,
+  "rawSha256": "a0e27dc61869512847b74185eb678c91957956777f5a3977400e502a9d5d6a8d",
   "parts": [
     "{\"model\":\"fixture-model\",\"max_tokens\":32000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"P01_BUSINESS_CASE\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"<system-reminder version=\\\"1\\\" category=\\\"guidance\\\" source=\\\"plugin_usage\\\" kind=\\\"plugin_guidance\\\" severity=\\\"info\\\" delivery=\\\"required\\\" audiences=\\\"[&quot;model&quot;]\\\" summary=\\\"null\\\" metadata=\\\"{}\\\">The selected plugin is fixture-plugin. To use its MCP capabilities, call ToolInvoke with name &quot;LoadMCP__plugin_fixture_plugin_fixture_449b82199ddc2ad0&quot; and arguments {}. After loading succeeds, use ToolSearch in a subsequent model step to find the tools needed for the task.</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"<system-reminder version=\\\"1\\\" category=\\\"capability\\\" source=\\\"mcp\\\" kind=\\\"connection_summary\\\" severity=\\\"info\\\" delivery=\\\"configurable\\\" audiences=\\\"[&quot;model&quot;,&quot;tui&quot;,&quot;diagnostics&quot;]\\\" summary=\\\"&quot;MCP: 1 connected, 0 failed, 0 disabled&quot;\\\" metadata=\\\"{}\\\">MCP: 1 connected, 0 failed, 0 disabled\\n- peri (connected, 21 tools)\\n- plugin:fixture-plugin:fixture (uninitialized)\\n- 1 台未连接\\n\\n已直接注入的 system MCP 工具按原始名称调用；其余 MCP 工具经 tool search 发现，名称格式为 mcp__&lt;server&gt;__&lt;tool&gt;。</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":",
     {
@@ -19,5 +19,5 @@
     },
     ",\"thinking\":{\"type\":\"enabled\",\"budget_tokens\":10000},\"output_config\":{\"effort\":\"medium\"}}"
   ],
-  "canonicalSha256": "5d0a80eb93c79ebce8c37ee87c7bb5a358d8934a88fb64af0be6956a9e23dbc9"
+  "canonicalSha256": "b6c1df5907fc711b777774cd1dd2ba78640b4d2d63f43fefa8454da44033acaa"
 }

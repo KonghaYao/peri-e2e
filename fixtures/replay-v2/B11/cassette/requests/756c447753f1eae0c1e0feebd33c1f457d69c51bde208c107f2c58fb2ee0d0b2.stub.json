@@ -1,7 +1,7 @@
 {
   "v": 2,
-  "rawBytes": 52483,
-  "rawSha256": "c6d6d9cf6c1246103edd79fbcf528d3997b4c540d07e89ee3d8065e2ab1ef1ad",
+  "rawBytes": 52407,
+  "rawSha256": "5149ae1f5d0ef057ba66d24292deefa2486c43be42c61c3963ccbf8a5868c7f3",
   "parts": [
     "{\"model\":\"fixture-model\",\"max_tokens\":32000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"B11_SECOND_WORK\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"B11-write-second\",\"name\":\"Write\",\"input\":{\"content\":\"B11_second_FILE\\n\",\"file_path\":\"b11-second.txt\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"id\":\"B11-write-second\",\"tool_use_id\":\"B11-write-second\",\"content\":[{\"type\":\"text\",\"text\":\"Wrote 1 line b11-second.txt\\n[Execution status: completed]\"}],\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":",
     {
@@ -19,5 +19,5 @@
     },
     "}"
   ],
-  "canonicalSha256": "cf8bc7b9486469c2a4602b311f26528c7be2acdd4056783e675e09457e90a24b"
+  "canonicalSha256": "bfb1c779b6f151f5cdf4225b80dbb3db620dc8ed6c4bb8cce5a0a7b151d7da40"
 }

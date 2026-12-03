@@ -1,7 +1,7 @@
 {
   "v": 2,
-  "rawBytes": 85620,
-  "rawSha256": "a2dcf494946d12b298859308f3a4b7f9a2948444041f74d7bc1fd20b25505278",
+  "rawBytes": 85544,
+  "rawSha256": "0cc437d3942da4041f7371672585258f03d09c80833a79bfad3863ebc9fd62e0",
   "parts": [
     "{\"model\":\"fixture-model\",\"max_tokens\":32000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Execute B03.\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"<system-reminder version=\\\"1\\\" category=\\\"capability\\\" source=\\\"mcp\\\" kind=\\\"connection_summary\\\" severity=\\\"info\\\" delivery=\\\"configurable\\\" audiences=\\\"[&quot;model&quot;,&quot;tui&quot;,&quot;diagnostics&quot;]\\\" summary=\\\"&quot;MCP: 1 connected, 0 failed, 0 disabled&quot;\\\" metadata=\\\"{}\\\">MCP: 1 connected, 0 failed, 0 disabled\\n- peri (connected, 21 tools)\\n\\n已直接注入的 system MCP 工具按原始名称调用；其余 MCP 工具经 tool search 发现，名称格式为 mcp__&lt;server&gt;__&lt;tool&gt;。</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"B03-spawn\",\"name\":\"Agent\",\"input\":{\"prompt\":\"B03_INDEPENDENT_WORK\",\"run_in_background\":true,\"subagent_type\":\"replay-worker\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"id\":\"B03-spawn\",\"tool_use_id\":\"B03-spawn\",\"content\":[{\"type\":\"text\",\"text\":\"Background task bg-01a1eddc-5b04-7340-bc7d-d8aabd0e485a started. You will be notified when it completes. You can continue with other tasks in the meantime.\\nchild_thread_id: 01a1eddc-5b04-7340-bc7d-d89521f83bf0 (resume with Agent(resume_thread_id: 01a1eddc-5b04-7340-bc7d-d89521f83bf0))\\nWhile active, include a non-empty prompt to send supplemental instructions; omit prompt only when resuming a non-active thread.\"}],\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":",
     {
@@ -19,5 +19,5 @@
     },
     "}"
   ],
-  "canonicalSha256": "b37d2974fd6aaddac15c10e4ffc66b0a3d3599872a21a71318bd7012e8dec094"
+  "canonicalSha256": "a0da2a1630983c91191f3a2c531a1817520c2557c6a7156a6eab2a3d601f6b44"
 }

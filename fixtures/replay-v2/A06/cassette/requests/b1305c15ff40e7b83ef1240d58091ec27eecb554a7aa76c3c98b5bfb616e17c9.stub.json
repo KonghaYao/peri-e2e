@@ -1,7 +1,7 @@
 {
   "v": 2,
-  "rawBytes": 52158,
-  "rawSha256": "a324e56b51373854f24b1b6f65781dcca790f55c8454d8c3647a7ff12236e256",
+  "rawBytes": 52082,
+  "rawSha256": "9d7020b155199f55191ce185725a3e0272655844f7d92d9b3ac13e22d5e36f43",
   "parts": [
     "{\"model\":\"fixture-model\",\"max_tokens\":32000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"A06_SHARED_FILE_CHILD\",\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":",
     {
@@ -19,5 +19,5 @@
     },
     ",\"thinking\":{\"type\":\"enabled\",\"budget_tokens\":10000},\"output_config\":{\"effort\":\"medium\"}}"
   ],
-  "canonicalSha256": "efdd5155b5615730cce7242d641ea48db594d12d59ad048e138ab9895404e087"
+  "canonicalSha256": "22b15d20c661c59a998de4337ffa02cca0e7d30be812711874f7073b46b91440"
 }
