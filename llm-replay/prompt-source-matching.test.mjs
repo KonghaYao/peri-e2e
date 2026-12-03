@@ -14,8 +14,8 @@ const cassetteDir = path.join(e2eRoot, 'fixtures/replay-v2/U04/cassette');
 const worldDir = path.join(e2eRoot, 'fixtures/replay-v2/world');
 const RECIPE = 'sys.block1.main.t171';
 const SOURCE_LEAF = 'sys.block1.main.t171.prompt';
-// codemode builtin skill 进入系统提示词后，t171 tail 增加 catalog 行、resource URI 与资源计数（+71 字节）。
-const OLD_TAIL_SHA256 = '3b7b04a1be4392e17b64e4b8cb2638b21841b0fb3d30b200de6d514167cfcd04';
+// goal deferred 条目随 Peri #679 由 820 B 变为 1128 B（+308 字节），冻结的 t171 tail 同步重锚。
+const OLD_TAIL_SHA256 = 'a80cfc64e354f76cf33fd6e6c36ae6f5dd5ac954fa71df923a2ca720675be41f';
 const UPDATED = 'This session runs inside the Peri terminal UI. SOURCE_UPDATED.';
 
 /** 用录制快照或改写的正文搭一个最小 checkout，避免单测依赖本机 Peri 仓库。 */
