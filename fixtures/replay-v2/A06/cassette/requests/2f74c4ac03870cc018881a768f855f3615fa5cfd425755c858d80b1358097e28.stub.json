@@ -1,7 +1,7 @@
 {
   "v": 2,
-  "rawBytes": 86338,
-  "rawSha256": "0cbab4b488623426112fd402a9a14dfff646f0a76c33fd7b9c66d3394c57d14c",
+  "rawBytes": 86262,
+  "rawSha256": "f2c91b8d8485d5678431f9ea98d38e1cb5e6a018f41dac2b6baedacdbc34914a",
   "parts": [
     "{\"model\":\"fixture-model\",\"max_tokens\":32000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Execute A06.\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"<system-reminder version=\\\"1\\\" category=\\\"capability\\\" source=\\\"mcp\\\" kind=\\\"connection_summary\\\" severity=\\\"info\\\" delivery=\\\"configurable\\\" audiences=\\\"[&quot;model&quot;,&quot;tui&quot;,&quot;diagnostics&quot;]\\\" summary=\\\"&quot;MCP: 1 connected, 0 failed, 0 disabled&quot;\\\" metadata=\\\"{}\\\">MCP: 1 connected, 0 failed, 0 disabled\\n- peri (connected, 21 tools)\\n\\n已直接注入的 system MCP 工具按原始名称调用；其余 MCP 工具经 tool search 发现，名称格式为 mcp__&lt;server&gt;__&lt;tool&gt;。</system-reminder>\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"A06-initial-write\",\"name\":\"Write\",\"input\":{\"content\":\"A06_PARENT_INITIAL\\n\",\"file_path\":\"a06-shared.txt\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"id\":\"A06-initial-write\",\"tool_use_id\":\"A06-initial-write\",\"content\":[{\"type\":\"text\",\"text\":\"Wrote 1 line a06-shared.txt\\n[Execution status: completed]\"}],\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"A06-spawn\",\"name\":\"Agent\",\"input\":{\"prompt\":\"A06_SHARED_FILE_CHILD\",\"run_in_background\":true,\"subagent_type\":\"replay-worker\"}},{\"type\":\"tool_use\",\"id\":\"A06-parent-write\",\"name\":\"Write\",\"input\":{\"content\":\"A06_PARENT_BEFORE_CHILD\\n\",\"file_path\":\"a06-shared.txt\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"id\":\"A06-spawn\",\"tool_use_id\":\"A06-spawn\",\"content\":[{\"type\":\"text\",\"text\":\"Background task bg-01a1edd7-dfbc-7af2-8610-ecf05bfde395 started. You will be notified when it completes. You can continue with other tasks in the meantime.\\nchild_thread_id: 01a1edd7-dfbc-7af2-8610-ecea3303006d (resume with Agent(resume_thread_id: 01a1edd7-dfbc-7af2-8610-ecea3303006d))\\nWhile active, include a non-empty prompt to send supplemental instructions; omit prompt only when resuming a non-active thread.\"}],\"is_error\":false},{\"type\":\"tool_result\",\"id\":\"A06-parent-write\",\"tool_use_id\":\"A06-parent-write\",\"content\":[{\"type\":\"text\",\"text\":\"Wrote 1 line a06-shared.txt\\n[Execution status: completed]\"}],\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":",
     {
@@ -19,5 +19,5 @@
     },
     "}"
   ],
-  "canonicalSha256": "b0d6150e14ceb58b0229cc3d4be20be7bd044c5363ee7e910375b16d86a68309"
+  "canonicalSha256": "435831d1d146e2820cdcdb15bc951a96142061e9b8c2c456ced662c9de714d19"
 }

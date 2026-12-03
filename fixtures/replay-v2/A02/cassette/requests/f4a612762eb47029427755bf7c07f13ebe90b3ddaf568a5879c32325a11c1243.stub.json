@@ -1,7 +1,7 @@
 {
   "v": 2,
-  "rawBytes": 52487,
-  "rawSha256": "2335851176f5f8d675e00e17842eac8319b6b83fdb1506443a856d20e06a78aa",
+  "rawBytes": 52411,
+  "rawSha256": "af9c143bada27150620635f8e8a2d94e4ac0d803ab4717a2adef711bd4d5cc83",
   "parts": [
     "{\"model\":\"fixture-model\",\"max_tokens\":32000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"A02_IDENTICAL_CHILD_TASK\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"A02-write-left\",\"name\":\"Write\",\"input\":{\"content\":\"A02_LEFT_SIDE_EFFECT\\n\",\"file_path\":\"a02-left.txt\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"id\":\"A02-write-left\",\"tool_use_id\":\"A02-write-left\",\"content\":[{\"type\":\"text\",\"text\":\"Wrote 1 line a02-left.txt\\n[Execution status: completed]\"}],\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":",
     {
@@ -19,5 +19,5 @@
     },
     "}"
   ],
-  "canonicalSha256": "6f7dec4a04de606b13a25e298f62249f13e4bda4ba5addbe1837c221210742be"
+  "canonicalSha256": "9018d9b760dd7619b8e5680f2fc3806dd9fda401179687b485e7a3c22c113c74"
 }
