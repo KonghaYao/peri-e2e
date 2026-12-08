@@ -185,7 +185,9 @@ export async function startReplayProxy({
   // 首发送从未到达代理，客户端重试的 attempt 2 便会被 attempt_order 误拒。代理连接只服务于一个场景。
   server.keepAliveTimeout = 0;
   server.on('clientError', (error, socket) => {
-    globalErrors.push({ code: 'invalid_http', message: error.message });
+    // 客户端可预先建立 TCP 连接；收到首字节前到期没有可归属的 HTTP 请求。
+    const unusedConnection = error.code === 'ERR_HTTP_REQUEST_TIMEOUT' && socket.bytesRead === 0;
+    if (!unusedConnection) globalErrors.push({ code: 'invalid_http', message: error.message });
     socket.destroy();
   });
 

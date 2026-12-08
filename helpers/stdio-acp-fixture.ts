@@ -55,7 +55,9 @@ class JsonlPeer {
     child.stdin.on("error", (error) => this.fail(error));
     this.closed = new Promise((resolve) => {
       child.once("close", (code, signal) => {
-        this.fail(new Error(`${name} closed (${code ?? signal}): ${this.stderr}`));
+        if (this.pending.size > 0) {
+          this.fail(new Error(`${name} closed (${code ?? signal}): ${this.stderr}`));
+        }
         resolve({ code, signal });
       });
     });
@@ -99,6 +101,8 @@ class JsonlPeer {
   diagnostics(): Record<string, unknown> {
     return {
       peer: this.name,
+      exitCode: this.child.exitCode,
+      signal: this.child.signalCode,
       failure: this.failure?.message,
       wire: this.wire,
       stderr: this.stderr,
@@ -181,11 +185,10 @@ class JsonlPeer {
     this.killOwnedGroup("SIGTERM");
     this.killOwnedGroup("SIGKILL");
     this.lines.close();
-    return exit.code;
-  }
-
-  async join(): Promise<void> {
+    // A final frame or async notification can fail after the last successful reply.
     await Promise.allSettled(this.tasks);
+    if (this.failure) throw this.failure;
+    return exit.code;
   }
 
   private killOwnedGroup(signal: NodeJS.Signals): void {
@@ -256,11 +259,7 @@ export async function startStdioAcpFixture(options: FixtureOptions): Promise<{
   return {
     call: (method, params, timeoutMs) => peri.call(method, params, timeoutMs),
     notify: (method, params) => peri.notify(method, params),
-    close: () => closing ??= (async () => {
-      const code = await peri.stop();
-      await peri.join();
-      return code;
-    })(),
+    close: () => closing ??= peri.stop(),
     diagnostics: async () => JSON.stringify({
       rust: await readRustDiagnostics(logDirectory),
       peers: [peri.diagnostics()],

@@ -36,7 +36,10 @@ export async function startBackgroundAcp(ctx: ReplayScenarioContext, actors: Age
   try {
     expect((await peer.call("initialize", { protocolVersion: 1, clientCapabilities: { _meta: { "peri.userInputQueue": true, "peri.agentEvent": true, "peri.agentEventDone": true } } })).error).toBeUndefined();
     const loaded = await peer.call("session/load", { sessionId, cwd: ctx.world.work, mcpServers: [] }); expect(loaded.error, JSON.stringify(loaded)).toBeUndefined();
-  } catch (error) { await peer.close(); throw error; }
+  } catch (error) {
+    await peer.close().catch(() => {});
+    throw error;
+  }
   return { peer, notifications, events, executions, activeExecutions, snapshot, done, healthy,
     async enqueue(action: string, content: string, inputId: string) {
       const before = await snapshot(), offset = notifications.length;
