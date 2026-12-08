@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import net from 'node:net';
+import { once } from 'node:events';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -73,6 +74,51 @@ async function recordPair(t) {
   await recorder.close();
   await upstream.close();
   return { cassetteDir, calls: () => calls };
+}
+
+for (const [name, input, expectedError] of [
+  ['空连接超时后已完成的回放仍通过', '', null],
+  ['收到部分 HTTP 请求头后超时，回放失败', 'GET / HTTP/1.1\r\nHost: ', /^Request timeout$/],
+  ['收到非法 HTTP 请求，回放失败', 'invalid method\r\n\r\n', /^Parse Error/],
+]) {
+  test(name, { timeout: 10_000 }, async (t) => {
+    const { cassetteDir } = await recordPair(t);
+    const createServer = http.createServer;
+    let server;
+    // 加快 Node 的 HTTP 超时检查；有效请求完成后再缩短请求头期限。
+    const factory = t.mock.method(http, 'createServer', (listener) => {
+      server = createServer({ connectionsCheckingInterval: 20 }, listener);
+      return server;
+    });
+    const replay = await startReplayProxy({ mode: 'replay', cassetteDir });
+    factory.mock.restore();
+    t.after(() => replay.close());
+    replay.createRun('client');
+    for (const owner of ['A', 'B']) assert.equal((await text(replay, 'client', identity(owner))).status, 200);
+    await settled(replay, 'client', 2);
+
+    server.headersTimeout = 200;
+    const socket = net.connect(Number(new URL(replay.url).port), '127.0.0.1');
+    t.after(() => socket.destroy());
+    const closed = once(socket, 'close');
+    await once(socket, 'connect');
+    if (input) socket.write(input);
+    await closed;
+
+    if (expectedError) {
+      assert.throws(() => replay.completeRun('client'), (err) => {
+        assert.equal(err.code, 'unattributed_requests');
+        assert.equal(err.details.errors.length, 1);
+        assert.equal(err.details.errors[0].code, 'invalid_http');
+        assert.match(err.details.errors[0].message, expectedError);
+        return true;
+      });
+    } else {
+      const result = replay.completeRun('client');
+      assert.equal(result.passed, true);
+      assert.equal(result.upstreamCalls, 0);
+    }
+  });
 }
 
 test('同正文双 owner 反序重放，两个并行 run 独立消费且上游已关闭', async (t) => {

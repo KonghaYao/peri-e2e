@@ -73,8 +73,10 @@ describe("H01–H04 async shell output and ownership lifecycle", () => {
           expect(pid).toBeGreaterThan(0);
           await assertStartedOnce(ctx, name);
           if (entry.id === "H01") {
-            const statuses = await programStatuses(tui, "parent-idle-shell-still-live");
-            expect(statuses.at(-1)).toBe("idle");
+            await expect.poll(async () => {
+              const statuses = await programStatuses(tui, "parent-idle-shell-still-live");
+              return { sawWorking: statuses.includes("working"), latest: statuses.at(-1) };
+            }, { timeout: 10_000 }).toEqual({ sawWorking: true, latest: "idle" });
             await tui.command("tasks");
             const panel = await tui.waitFor(ctx.checked((screen: string) => screen.includes("Background") && screen.includes(binding.task(name))), "real live Shell row in Tasks panel");
             expect(panel).toContain("1");

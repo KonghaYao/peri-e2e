@@ -171,7 +171,8 @@ describe("真实同后端多会话的录放归属", () => {
       await tui?.save("failure").catch(() => {});
       await tui?.stop();
       if (peer) await writeFile(path.join(world.evidence, "failure-acp.json"), JSON.stringify(await peer.diagnostics(), null, 2));
-      await peer?.close();
+      // The success path already closes strictly. Keep draining other resources after a failure.
+      await peer?.close().catch(() => {});
       if (proxy) { await writeFile(path.join(world.evidence, "failure-proxy.json"), JSON.stringify(proxy.snapshot(currentRun), null, 2)); await proxy.close(); }
       await closeUpstream();
     }

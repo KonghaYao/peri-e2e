@@ -202,7 +202,10 @@ export async function prepareReplaySessions(world: ReplayWorld, count = 1): Prom
     const code = await peer.close();
     if (code !== 0) throw new Error(`preparation exit ${code}: ${await peer.diagnostics()}`);
     return ids;
-  } finally { await peer.close(); }
+  } catch (error) {
+    await peer.close().catch(() => {});
+    throw error;
+  }
 }
 
 /** 必须在所有 world 进程退出后使用；复制现有存储，不改其 schema。 */

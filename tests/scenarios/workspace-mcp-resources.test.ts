@@ -156,8 +156,9 @@ async function runStdio(
     const diagnostics = await fixture.diagnostics();
     expect(exitCode, `stdio ACP 必须正常退出；${diagnostics}`).toBe(0);
     return { serverRequests, commandSnapshots, exitCode, diagnostics };
-  } finally {
-    await fixture.close();
+  } catch (error) {
+    await fixture.close().catch(() => {});
+    throw error;
   }
 }
 
