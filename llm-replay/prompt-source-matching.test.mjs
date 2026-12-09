@@ -14,8 +14,8 @@ const cassetteDir = path.join(e2eRoot, 'fixtures/replay-v2/U04/cassette');
 const worldDir = path.join(e2eRoot, 'fixtures/replay-v2/world');
 const RECIPE = 'sys.block1.main.t171';
 const SOURCE_LEAF = 'sys.block1.main.t171.prompt';
-// Peri #686 移除 ultra-adlc 后系统提示词缩短（29578→29503），冻结的 t171 tail 同步重锚。
-const OLD_TAIL_SHA256 = '32656ae1a030da9c140c0601c08ded16eac64a57fda5f412276113e122d53883';
+// Peri 新增 harness-audit builtin skill 后系统提示词增长（29503→29584），冻结的 t171 tail 同步重锚。
+const OLD_TAIL_SHA256 = 'ec5836eb65c0f0e950039202f28c9b3c250cdb10ce76caafecda1aaa950e760e';
 const UPDATED = 'This session runs inside the Peri terminal UI. SOURCE_UPDATED.';
 
 /** 用录制快照或改写的正文搭一个最小 checkout，避免单测依赖本机 Peri 仓库。 */

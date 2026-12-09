@@ -1,7 +1,7 @@
 {
   "v": 2,
-  "rawBytes": 52424,
-  "rawSha256": "a45a5672570b17adaed35c97827e4b3d0537038fbec306ca9674b48f9789181c",
+  "rawBytes": 52506,
+  "rawSha256": "5911d2e14af746b18608ef0ee225e40dcac13d098be40f476a619c76dbda8895",
   "parts": [
     "{\"model\":\"fixture-model\",\"max_tokens\":32000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"B09_FALSE_BACKGROUND\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"B09-write-explicit\",\"name\":\"Write\",\"input\":{\"content\":\"B09_explicit_FILE\\n\",\"file_path\":\"b09-explicit.txt\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"id\":\"B09-write-explicit\",\"tool_use_id\":\"B09-write-explicit\",\"content\":[{\"type\":\"text\",\"text\":\"Wrote 1 line b09-explicit.txt\\n[Execution status: completed]\"}],\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":",
     {
@@ -19,5 +19,5 @@
     },
     "}"
   ],
-  "canonicalSha256": "e3dc673061455eaa02a81829527beac3c4e3fe310e6902a9bc42507b3cb68fbe"
+  "canonicalSha256": "6e5fb1e596efc94af8775c7c1d8603a86a4b9af85c3e773409231e4375c915b0"
 }
