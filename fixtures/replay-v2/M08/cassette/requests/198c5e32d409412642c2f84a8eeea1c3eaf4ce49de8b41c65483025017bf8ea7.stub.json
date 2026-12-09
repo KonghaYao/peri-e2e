@@ -1,7 +1,7 @@
 {
   "v": 2,
-  "rawBytes": 84714,
-  "rawSha256": "e6dcda9fe467bb8d03d29d0ff604639a0babd68d43aae128bc84c47e055bf915",
+  "rawBytes": 84796,
+  "rawSha256": "ef0be3e3498a8956d777db5d07cbe96af7b6928dfc9f42b0cf0385389cab28a8",
   "parts": [
     "{\"model\":\"fixture-model\",\"max_tokens\":32000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Run M08 invalid regex and recovery.\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"<system-reminder version=\\\"1\\\" category=\\\"capability\\\" source=\\\"mcp\\\" kind=\\\"connection_summary\\\" severity=\\\"info\\\" delivery=\\\"configurable\\\" audiences=\\\"[&quot;model&quot;,&quot;tui&quot;,&quot;diagnostics&quot;]\\\" summary=\\\"&quot;MCP: 1 connected, 0 failed, 0 disabled&quot;\\\" metadata=\\\"{}\\\">MCP: 1 connected, 0 failed, 0 disabled\\n- peri (connected, 21 tools)\\n\\n已直接注入的 system MCP 工具按原始名称调用；其余 MCP 工具经 tool search 发现，名称格式为 mcp__&lt;server&gt;__&lt;tool&gt;。</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":",
     {
@@ -19,5 +19,5 @@
     },
     ",\"thinking\":{\"type\":\"enabled\",\"budget_tokens\":10000},\"output_config\":{\"effort\":\"medium\"}}"
   ],
-  "canonicalSha256": "3ef22bdf1e79b340e88477939e36e3cae175cd8622d10ccbbd82811eebd9d308"
+  "canonicalSha256": "f5295affc94dff560de9237ac6c947b117783546e7f3634e1f73390155b9b652"
 }

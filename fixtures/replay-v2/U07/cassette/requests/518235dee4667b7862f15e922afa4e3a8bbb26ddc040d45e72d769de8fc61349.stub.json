@@ -1,7 +1,7 @@
 {
   "v": 2,
-  "rawBytes": 85199,
-  "rawSha256": "146da85a574c437f4c056b7d10520abf05a809f77be28481970162a275ca1e60",
+  "rawBytes": 85281,
+  "rawSha256": "a4fff14a7a4e26d953f07311d22f0da8eb2eb469c8e0ead60cabf1f083e53673",
   "parts": [
     "{\"model\":\"fixture-model\",\"max_tokens\":32000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"RUN_SINGLE_CHOICE\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"<system-reminder version=\\\"1\\\" category=\\\"capability\\\" source=\\\"mcp\\\" kind=\\\"connection_summary\\\" severity=\\\"info\\\" delivery=\\\"configurable\\\" audiences=\\\"[&quot;model&quot;,&quot;tui&quot;,&quot;diagnostics&quot;]\\\" summary=\\\"&quot;MCP: 1 connected, 0 failed, 0 disabled&quot;\\\" metadata=\\\"{}\\\">MCP: 1 connected, 0 failed, 0 disabled\\n- peri (connected, 21 tools)\\n\\n已直接注入的 system MCP 工具按原始名称调用；其余 MCP 工具经 tool search 发现，名称格式为 mcp__&lt;server&gt;__&lt;tool&gt;。</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"single-question\",\"name\":\"AskUserQuestion\",\"input\":{\"questions\":[{\"header\":\"SINGLE_TARGET\",\"question\":\"Choose SINGLE_TARGET\",\"multiSelect\":false,\"options\":[{\"label\":\"Alpha\",\"description\":\"First option\"},{\"label\":\"Beta\",\"description\":\"Second option\"},{\"label\":\"Gamma\",\"description\":\"Third option\"}]}]}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"id\":\"single-question\",\"tool_use_id\":\"single-question\",\"content\":[{\"type\":\"text\",\"text\":\"[问: SINGLE_TARGET]\\n回答: Beta\"}],\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":",
     {
@@ -19,5 +19,5 @@
     },
     "}"
   ],
-  "canonicalSha256": "9cfefa9485446aef0cad084ccb01f0d59342505396adf6d86ada5ab6e5d03004"
+  "canonicalSha256": "57070adbf331b70fe87ab9d7234614ebc257d8a9dfb8f6132c8b38a7cc082d41"
 }

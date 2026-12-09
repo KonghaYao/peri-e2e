@@ -1,7 +1,7 @@
 {
   "v": 2,
-  "rawBytes": 52562,
-  "rawSha256": "37a53dbde191ba84352ec8a152862738a355252ac57ceae16118dd1d9319b3d2",
+  "rawBytes": 52644,
+  "rawSha256": "11f4ca685b872479fc685b94616ef91388f817c3145ebc7e764c99541bdc52d8",
   "parts": [
     "{\"model\":\"fixture-model\",\"max_tokens\":32000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"A05_RECOVER_CHILD_TASK\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"A05-failed-read\",\"name\":\"Read\",\"input\":{\"file_path\":\"a05-does-not-exist.txt\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"id\":\"A05-failed-read\",\"tool_use_id\":\"A05-failed-read\",\"content\":[{\"type\":\"text\",\"text\":\"MCP 服务器 \\\"peri\\\" 工具 \\\"Read\\\" 调用失败: tool `Read` failed to execute; Error: File not found at a05-does-not-exist.txt\\nRecovery: File not found. Verify file_path or locate the file with Glob.\\n[Execution status: failed]\"}],\"is_error\":true,\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":",
     {
@@ -19,5 +19,5 @@
     },
     "}"
   ],
-  "canonicalSha256": "8f519cb446095df2d80a73c4876ef2add21a4ac720c255e7b8c5ab7c9af2761c"
+  "canonicalSha256": "2359f0faa24d4a63a6173e633950d8e833c71a1db99f1a1e5bd82f116ca5ddbb"
 }

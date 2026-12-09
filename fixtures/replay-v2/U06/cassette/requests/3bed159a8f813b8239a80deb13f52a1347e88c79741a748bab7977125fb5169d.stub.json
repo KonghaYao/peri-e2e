@@ -1,7 +1,7 @@
 {
   "v": 2,
-  "rawBytes": 84857,
-  "rawSha256": "6a0e91494e6e9ae5b2211d9d8a3b0f7e2ca0ca6072b32f0f1a766cc7b78c1642",
+  "rawBytes": 84939,
+  "rawSha256": "fc6fc6ede2f7772287a486663988efcdcef3660b36d790c819925ea419a5a195",
   "parts": [
     "{\"model\":\"fixture-model\",\"max_tokens\":32000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"<system-reminder>[Context has been compacted. The summary below replaces history. For each active skill in Recovery resources whose body was archived, including preloads, use SkillTool by exact name before any other tool call. Its body is authoritative. If a reload fails, follow its guidance (DiscoverSkillsTool when directed) or report it cannot be recovered. A newer explicit user instruction takes precedence. Wait for needed results. Check state only if it can change the next action.]\\n\\nThis session continues from a previous conversation. Below is a summary of the prior dialogue.\\n\\nCOMPACT_SUMMARY_KEPT: The prior completed task recorded the seed value 731.</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"CONTINUE_AFTER_COMPACT\",\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":",
     {
@@ -19,5 +19,5 @@
     },
     ",\"thinking\":{\"type\":\"enabled\",\"budget_tokens\":10000},\"output_config\":{\"effort\":\"medium\"}}"
   ],
-  "canonicalSha256": "ec34591eb770d4bbfed34bd34327231202fceb194aadab5f934131b9b4ed27f2"
+  "canonicalSha256": "5348d93fc7e7a1045229218adbc7d4b94d33d67c4533f3d5e385ae7e358a9d71"
 }

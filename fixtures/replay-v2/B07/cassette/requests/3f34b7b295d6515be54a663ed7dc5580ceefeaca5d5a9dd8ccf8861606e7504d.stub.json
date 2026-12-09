@@ -1,7 +1,7 @@
 {
   "v": 2,
-  "rawBytes": 53325,
-  "rawSha256": "92f1f085a21b8717f56401c70d3b598b718f93bb2195153169da97e6d3616274",
+  "rawBytes": 53407,
+  "rawSha256": "900b8f7cba6dca707b2e1b6ed6fe1e2bfdfb09c08a5344d3ebdc94a7a6cad04f",
   "parts": [
     "{\"model\":\"fixture-model\",\"max_tokens\":32000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"B07_FIRST_RUN\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"B07-first-write\",\"name\":\"Write\",\"input\":{\"content\":\"B07_FIRST_FILE\\n\",\"file_path\":\"b07-first.txt\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"id\":\"B07-first-write\",\"tool_use_id\":\"B07-first-write\",\"content\":[{\"type\":\"text\",\"text\":\"Wrote 1 line b07-first.txt\\n[Execution status: completed]\"}],\"is_error\":false}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"B07_FIRST_CHILD_REPORT\"}]},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"B07_RESUMED_RUN\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"B07-child-read\",\"name\":\"Read\",\"input\":{\"file_path\":\"b07-first.txt\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"id\":\"B07-child-read\",\"tool_use_id\":\"B07-child-read\",\"content\":[{\"type\":\"text\",\"text\":\"     1\\tB07_FIRST_FILE\\n     2\\t\\n[Execution status: completed]\"}],\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"B07-resumed-write\",\"name\":\"Write\",\"input\":{\"content\":\"B07_HISTORY_REUSED\\n\",\"file_path\":\"b07-resumed.txt\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"id\":\"B07-resumed-write\",\"tool_use_id\":\"B07-resumed-write\",\"content\":[{\"type\":\"text\",\"text\":\"Wrote 1 line b07-resumed.txt\\n[Execution status: completed]\"}],\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":",
     {
@@ -19,5 +19,5 @@
     },
     "}"
   ],
-  "canonicalSha256": "d17369a7fe45f3ef7ddc7a43d3a0d99417a0f40387e4553841cf9cb5c1486b5d"
+  "canonicalSha256": "dd96ed4d4d66eb599ba4171c023c3a55a03fdd61f10b88748a703978bbad5270"
 }
