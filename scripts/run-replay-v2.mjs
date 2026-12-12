@@ -1,4 +1,5 @@
 import { spawn } from 'node:child_process';
+import { checkReplayTemp, prepareReplayRun } from './replay-run.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -13,9 +14,12 @@ if (!record && !process.env.PERI_SOURCE_ROOT) {
   throw new Error('replay requires PERI_SOURCE_ROOT pointing at the Peri checkout that built PERI_BINARY');
 }
 
+await checkReplayTemp();
+const run = await prepareReplayRun(directory, record ? 'record' : 'replay');
+console.log(`Replay results: ${run.PERI_E2E_REPLAY_RESULTS}`);
 const child = spawn(process.execPath, [path.join(directory, 'node_modules/vitest/vitest.mjs'), 'run', '--config', 'vitest.replay-v2.config.ts', ...args], {
   cwd: directory,
-  env: { ...process.env, PERI_E2E_REPLAY_MODE: record ? 'record' : 'replay' },
+  env: { ...process.env, ...run },
   stdio: 'inherit',
 });
 for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => child.kill(signal));

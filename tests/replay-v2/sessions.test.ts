@@ -95,6 +95,13 @@ describe("replay v2 · sessions and terminal lifecycle", () => {
         let tui = await ctx.startTui("B", { label: "seed" }); await tui.prompt("B_SEED_HISTORY");
         await waitForTurnReply(tui, ctx.world, ctx.sessionIds.B!, "B_HISTORY_ANCHOR", "B initial history");
         await ctx.proxy.waitFor(ctx.runId, (s: any) => s.active === 0 && s.calls.length === 1);
+        // Title generation runs independently of the assistant reply. The
+        // next process must be able to select B by its committed title.
+        await expect.poll(() => {
+          const db = new DatabaseSync(path.join(ctx.world.home, ".peri", "threads", "threads.db"), { readOnly: true });
+          try { return db.prepare("SELECT title FROM threads WHERE id = ?").get(ctx.sessionIds.B!)?.title; }
+          finally { db.close(); }
+        }, { timeout: 10_000 }).toBe("B_SEED_HISTORY");
         ctx.identity.finish(ctx.sessionIds.B!); await tui.stop();
         tui = await ctx.startTui("A", { label: "switching" });
         ctx.identity.arm(ctx.sessionIds.A!, "active-a"); await tui.prompt("A_STREAM_IN_BACKGROUND");
@@ -199,7 +206,18 @@ describe("replay v2 · sessions and terminal lifecycle", () => {
       const narrow = await tui.waitFor((s) => s.includes("DRAFT_SURVIVES_RESIZE") && s.includes("LAYOUT_REPLY_END") && s.split("\n").some((line) => /^\s*─{35,45} RENDER_LONG_MARKDOWN\s*$/.test(line)), "draft and reflowed composer at narrow width");
       expect(narrow.split("\n")).toHaveLength(24);
       expect(ctx.requests).toHaveLength(1); await tui.save("narrow-draft");
-      await tui.resize(120, 40); await tui.waitFor((s) => s.includes("DRAFT_SURVIVES_RESIZE"), "draft restored at wide width");
+      await tui.resize(120, 40);
+      // xterm can reflow the old draft before Peri handles SIGWINCH. Require
+      // the new wide composer and its footer before sending the only Enter.
+      const wide = await tui.waitFor(ctx.checked((screen: string) => {
+        const lines = screen.split("\n");
+        const header = lines.findIndex((line) => /^\s*─{80,} RENDER_LONG_MARKDOWN\s*$/u.test(line));
+        return header >= 0 && /^\s*❯\s+DRAFT_SURVIVES_RESIZE\s*$/u.test(lines[header + 1] ?? "")
+          && lines.slice(header + 2).some((line) => line.trimEnd().length > 64 && line.includes("/: commands"));
+      }), "wide composer redraw with the original unsent draft");
+      expect(wide.split("\n")).toHaveLength(40);
+      expect(ctx.requests).toHaveLength(1);
+      await tui.save("wide-draft");
       ctx.identity.arm(ctx.sessionIds.root!, "resized-input"); await tui.key("Enter");
       await waitForTurnReply(tui, ctx.world, ctx.sessionIds.root!, "RESIZED_INPUT_CONSUMED", "draft submits once");
       await ctx.proxy.waitFor(ctx.runId, (s: any) => s.active === 0 && s.calls.length === 2);

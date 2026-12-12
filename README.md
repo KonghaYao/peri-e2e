@@ -27,7 +27,21 @@ npm ci
 | `PERI_SOURCE_ROOT` | Peri checkout 绝对路径；离线回放必须显式设置，且必须与 `PERI_BINARY` 同次构建，用于读取交互式会话的客户端提示词正文。`world:sync` / `world-check` 与 replay 单测中的 world-check 用例同样必须设置。legacy helper 在未设置时才尝试本仓父目录 |
 | `PERI_E2E_REPLAY_FIXTURES` | 可选，覆盖 fixture 根目录（默认 `fixtures/replay-v2`） |
 | `PERI_E2E_REPLAY_RESULTS` | 可选，覆盖报告根目录（默认 `results/replay-v2/<invocation>`） |
-| `PERI_E2E_REPLAY_INVOCATION` | 可选，命名一次回放运行 |
+| `PERI_E2E_REPLAY_INVOCATION` | 可选，命名一次回放运行，所有 worker 共享 |
+| `TMPDIR` | 使用仓库外的可写目录，避免 Peri 把封存场景判为 Git 项目 |
+
+### 检查本轮结果
+
+`npm run e2e:replay` 启动时输出报告根目录，并写入 `replay-invocation.json`。
+每次执行都会生成新的 `attempt`。即使重复使用运行名，旧的成功报告也不能填补本次缺失的场景。
+每个场景先发布 `running`，清理完成后原子更新 `report.json`，中断后可以据此定位未完成的场景。
+全量运行结束后执行 `node scripts/check-replay-catalog.mjs --results "$PERI_E2E_REPLAY_RESULTS"`
+（设置该变量或替换为本轮实际路径）。须同时确认 Vitest 和目录核验均成功。
+定向调试只执行部分场景，不能计作一次全量验收。请为并行运行分配不同目录，以免覆盖诊断证据。
+
+M06 使用启动回执和 Monitor 声明的 1 秒轮询周期，控制停止响应的释放时机。它仍然对真实任务终态、
+进程退出、第二次停止结果和通知位置逐项断言。若产品轮询周期发生变化，应同步检查
+`tests/replay-v2/monitor-stop-window.ts` 并复跑 M06。诊断时可查看报告的 `monitor-stop-release` 观察项。
 
 二进制解析顺序：`PERI_BINARY` → `PERI_E2E_BINARY` →
 `PERI_SOURCE_ROOT/target/debug/peri`。replay-v2 的请求匹配需要二进制与源码根来自

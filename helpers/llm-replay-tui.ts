@@ -225,6 +225,9 @@ export class ReplayTui {
   private running = false;
   private disposed = false;
   private lastScreen = "";
+  private screenSequence = -1;
+  private stopping?: Promise<void>;
+  private readonly waiters = new Set<() => void>();
   private readonly terminal: Terminal;
   private readonly child: ChildProcessWithoutNullStreams;
   private pendingOutput: Promise<void> = Promise.resolve();
@@ -248,11 +251,11 @@ export class ReplayTui {
     });
     this.running = true;
     this.closed = new Promise((resolve) => this.child.once("close", () => {
-      if (this.exitCode === undefined) this.bridgeFailure ??= new Error(`PTY bridge closed: ${this.stderr}`);
+      if (this.exitCode === undefined) this.fail(new Error(`PTY bridge closed: ${this.stderr}`));
       resolve();
     }));
-    this.child.on("error", (error) => { this.bridgeFailure = error; });
-    this.child.stdin.on("error", (error) => { if (this.running) this.bridgeFailure = error; });
+    this.child.on("error", (error) => this.fail(error));
+    this.child.stdin.on("error", (error) => { if (this.running) this.fail(error); });
     this.child.stderr.on("data", (chunk) => { this.stderr = (this.stderr + String(chunk)).slice(-16_384); });
     const lines = createInterface({ input: this.child.stdout });
     lines.on("line", (line) => {
@@ -264,20 +267,26 @@ export class ReplayTui {
           const sequence = ++this.receivedOutput;
           this.pendingOutput = this.pendingOutput.then(() => new Promise<void>((resolve) => this.terminal.write(bytes, () => {
             this.parsedOutput = sequence;
+            this.notify();
             resolve();
           })));
         } else if (message.type === "resized") {
           const pending = this.resizeReplies.get(message.id);
+          if (!pending && !this.running) return;
           if (!pending) throw new Error("unexpected PTY resize acknowledgement");
           clearTimeout(pending.timer);
           this.resizeReplies.delete(message.id);
           pending.resolve(this.receivedOutput);
         } else if (message.type === "exit") {
           this.exitCode = message.code;
+          this.interrupt(new Error(`Peri exited (${this.exitCode}) during PTY resize`));
         }
-      } catch (error) { this.bridgeFailure = error instanceof Error ? error : new Error(String(error)); }
+      } catch (error) { this.fail(error); }
     });
-    this.terminal.onData((data) => this.input(data));
+    this.terminal.onData((data) => {
+      if (!this.running || this.exitCode !== undefined) return;
+      try { this.input(data); } catch (error) { this.fail(error); }
+    });
     this.control({
       command: [REPLAY_BINARY, "--resume", options.sessionId, "--permission-mode", options.permissionMode ?? "bypass", "--config-file", path.join(world.home, ".peri/settings.json"), ...(options.args ?? [])],
       cwd: world.work, env: { ...replayEnvironment(world, options), ...options.env }, cols, rows,
@@ -289,7 +298,36 @@ export class ReplayTui {
     try {
       await tui.waitFor(options.ready ?? ((screen) => screen.includes(options.modelLabel ?? "fixture-model") && screen.includes("/: commands")), "TUI ready", 60_000);
       return tui;
-    } catch (error) { await tui.save("startup-failed"); await tui.stop(); throw error; }
+    } catch (error) {
+      // Evidence I/O must not orphan the PTY or replace the startup failure.
+      await tui.save("startup-failed").catch(() => {});
+      await tui.stop().catch(() => {});
+      throw error;
+    }
+  }
+
+  private notify(): void {
+    for (const wake of this.waiters) wake();
+  }
+
+  private interrupt(error: Error): void {
+    for (const reply of this.resizeReplies.values()) {
+      clearTimeout(reply.timer);
+      reply.reject(error);
+    }
+    this.resizeReplies.clear();
+    this.notify();
+  }
+
+  private fail(error: unknown): void {
+    this.bridgeFailure ??= error instanceof Error ? error : new Error(String(error));
+    this.interrupt(this.bridgeFailure);
+  }
+
+  private assertLive(): void {
+    if (!this.running) throw new Error("PTY stopped");
+    if (this.bridgeFailure) throw this.bridgeFailure;
+    if (this.exitCode !== undefined) throw new Error(`Peri exited (${this.exitCode})`);
   }
 
   private control(message: unknown): void {
@@ -298,13 +336,16 @@ export class ReplayTui {
   }
 
   private input(value: string): void {
-    if (this.running && this.exitCode === undefined) this.control({ type: "input", data: Buffer.from(value).toString("base64") });
+    this.assertLive();
+    this.control({ type: "input", data: Buffer.from(value).toString("base64") });
   }
 
   async screen(): Promise<string> {
     if (this.disposed) return this.lastScreen;
     await this.pendingOutput;
     if (this.bridgeFailure) throw this.bridgeFailure;
+    if (this.disposed || this.screenSequence === this.parsedOutput) return this.lastScreen;
+    this.screenSequence = this.parsedOutput;
     const buffer = this.terminal.buffer.active;
     this.lastScreen = Array.from({ length: this.terminal.rows }, (_, row) =>
       buffer.getLine(buffer.viewportY + row)?.translateToString(true, 0, this.terminal.cols) ?? "").join("\n");
@@ -339,16 +380,20 @@ export class ReplayTui {
   async resize(cols: number, rows: number): Promise<void> {
     if (!Number.isInteger(cols) || !Number.isInteger(rows) || cols < 10 || rows < 5) throw new Error("invalid terminal dimensions");
     await this.pendingOutput;
+    this.assertLive();
+    // TIOCSWINSZ with unchanged dimensions does not trigger SIGWINCH.
+    if (this.terminal.cols === cols && this.terminal.rows === rows) return;
     this.terminal.resize(cols, rows);
+    this.screenSequence = -1;
     const id = ++this.controlSequence;
     const acknowledged = new Promise<number>((resolve, reject) => {
       const timer = setTimeout(() => {
-        this.resizeReplies.delete(id);
-        reject(new Error("PTY resize acknowledgement timed out"));
+        this.fail(new Error("PTY resize acknowledgement timed out"));
       }, 10_000);
       this.resizeReplies.set(id, { resolve, reject, timer });
+      try { this.control({ type: "resize", id, cols, rows }); }
+      catch (error) { this.fail(error); }
     });
-    this.control({ type: "resize", id, cols, rows });
     const beforeRedraw = await acknowledged;
     await this.waitFor(() => this.parsedOutput > beforeRedraw, "application redraw after PTY resize", 10_000);
   }
@@ -356,8 +401,9 @@ export class ReplayTui {
   async prompt(text: string): Promise<void> {
     if (text.includes("\n")) throw new Error("prompt() accepts one line; multiline paste needs its own input test");
     await this.key("C-u");
+    const beforeInput = this.receivedOutput;
     this.input(text);
-    await this.waitFor((screen) => screen.includes(text), "typed prompt is visible", 10_000);
+    await this.waitFor((screen) => this.parsedOutput > beforeInput && screen.includes(text), "typed prompt is visible", 10_000);
     await this.key("Enter");
   }
 
@@ -370,9 +416,17 @@ export class ReplayTui {
     await this.waitFor(popupVisible, "slash completion menu is visible");
     const beforeSelection = this.receivedOutput;
     await this.key("Enter");
-    // UI commands open their panel on selection; agent commands first complete the editor text.
-    const screen = await this.waitFor((value) => this.parsedOutput > beforeSelection && !popupVisible(value), "slash selection is rendered and completion closes");
     const inEditor = (value: string) => value.split("\n").some((line) => new RegExp(`^\\s*❯\\s+/${command}\\s*$`, "u").test(line));
+    // Peri resolves local panels on selection. A split redraw can contain both
+    // the new panel and the stale editor. Enter there would cancel a live task.
+    const panel = command.replace(/^ui:/, "");
+    if (["tasks", "threads", "history", "plugin"].includes(panel)) {
+      await this.waitFor((value) => this.parsedOutput > beforeSelection && !popupVisible(value)
+        && !inEditor(value) && (panel !== "tasks" || value.includes("─ Tasks ─")),
+      `/${command} panel replaces the command editor`);
+      return;
+    }
+    const screen = await this.waitFor((value) => this.parsedOutput > beforeSelection && !popupVisible(value), "slash selection is rendered and completion closes");
     if (inEditor(screen)) {
       const beforeSubmit = this.receivedOutput;
       await this.key("Enter");
@@ -381,14 +435,29 @@ export class ReplayTui {
   }
 
   async waitFor(predicate: (screen: string) => boolean, description: string, timeoutMs = 30_000): Promise<string> {
-    const deadline = Date.now() + timeoutMs;
-    while (Date.now() < deadline) {
+    const deadline = performance.now() + timeoutMs;
+    for (;;) {
       const screen = await this.screen();
+      if (!this.running) throw new Error(`${description}: PTY stopped`);
       if (predicate(screen)) return screen;
-      if (this.exitCode !== undefined) throw new Error(`${description}: Peri exited (${this.exitCode})\n${screen}`);
-      await new Promise((resolve) => setTimeout(resolve, 25));
+      if (this.exitCode !== undefined && this.screenSequence === this.receivedOutput) {
+        throw new Error(`${description}: Peri exited (${this.exitCode})\n${screen}`);
+      }
+      const left = deadline - performance.now();
+      if (left <= 0) throw new Error(`${description}: timed out after ${timeoutMs}ms\n${screen}`);
+      if (this.screenSequence !== this.parsedOutput) continue;
+      // Wake on parsed data, including the final frame. An idle terminal still
+      // needs bounded probes for external conditions such as proxy failures.
+      await new Promise<void>((resolve) => {
+        const wake = () => {
+          clearTimeout(timer);
+          this.waiters.delete(wake);
+          resolve();
+        };
+        const timer = setTimeout(wake, Math.min(left, 25));
+        this.waiters.add(wake);
+      });
     }
-    throw new Error(`${description}: timed out after ${timeoutMs}ms\n${this.lastScreen}`);
   }
 
   async save(name: string): Promise<void> {
@@ -397,19 +466,26 @@ export class ReplayTui {
     await writeFile(path.join(this.world.evidence, `${this.label}-${name}.pty`), Buffer.concat(this.rawOutput));
   }
 
-  async stop(): Promise<void> {
-    if (!this.running) return;
-    if (this.exitCode === undefined && this.child.stdin.writable) this.control({ type: "stop" });
+  stop(): Promise<void> {
+    return this.stopping ??= this.shutdown();
+  }
+
+  private async shutdown(): Promise<void> {
     this.running = false;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    await Promise.race([this.closed, new Promise<void>((resolve) => {
-      timer = setTimeout(() => { this.child.kill("SIGKILL"); resolve(); }, 5000);
-    })]);
-    if (timer) clearTimeout(timer);
-    await this.pendingOutput;
-    await this.screen().catch(() => {});
-    this.terminal.dispose();
-    this.disposed = true;
+    this.interrupt(new Error("PTY stopped"));
+    // The bridge treats EOF like stop and reaps its child. Wait for close even
+    // on escalation, otherwise a following run can race a still-live process.
+    this.child.stdin.end();
+    const timer = setTimeout(() => this.child.kill("SIGKILL"), 5000);
+    try {
+      await this.closed;
+      await this.pendingOutput;
+      await this.screen();
+    } finally {
+      clearTimeout(timer);
+      this.terminal.dispose();
+      this.disposed = true;
+    }
   }
 }
 

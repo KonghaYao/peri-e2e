@@ -4,6 +4,7 @@ import { expect, it } from "vitest";
 import { runReplayScenario } from "../../helpers/llm-replay-suite.js";
 import { agentProvider, expectResult, text, tools, type Reply } from "./agents-fixture.js";
 import { assertExited } from "./async-shell-fixture.js";
+import { waitForMonitorStopWindow } from "./monitor-stop-window.js";
 import {
   MonitorBindings, bodyText, closeMonitorPanel, configureMonitor, discoverMonitor, jsonResult, monitorCall, monitorCommand, monitorDone,
   monitorFile, monitorGate, monitorTool, noMonitorFile, portableMonitorTools, requestBody, startMonitorTui,
@@ -156,7 +157,8 @@ it("M08 invalid monitor regex has no side effects and the same session can recov
 
 it("M06 monitor_stop terminates the process tree and remains idempotent after terminal settlement", { timeout: 120_000 }, async () => {
   const spec = { id: "M06-start", alias: "m06", command: monitorCommand("m06", "tree") }; let binding: MonitorBindings;
-  const settledGate = monitorCall("start", "reason:5");
+  const stopGate = monitorCall("start", "reason:4"), settledGate = monitorCall("start", "reason:5");
+  let receiptAt: number | undefined;
   await runReplayScenario({ id: "M06", title: "monitor_stop 真正退出进程树，重复停止不改变终态或追加迟到事件", configVersion: "monitor-stop-2",
     configure: configureMonitor, portableTools: portableMonitorTools,
     upstream: async () => agentProvider((call, body): Reply => {
@@ -177,7 +179,18 @@ it("M06 monitor_stop terminates the process tree and remains idempotent after te
       if (call.execution === "start" && call.call === "reason:9") return text("M06_STOP_VERIFIED");
       throw new Error(`unexpected M06 ${JSON.stringify(call)}`);
     }),
-    runOptions(ctx) { binding = new MonitorBindings(ctx, [spec]); return { onRequest: binding.onRequest, requestRules: binding.requestRules, gates: [{ identity: settledGate, afterBytes: 0 }] }; },
+    runOptions(ctx) {
+      binding = new MonitorBindings(ctx, [spec]);
+      return {
+        async onRequest(observation: Parameters<MonitorBindings["onRequest"]>[0]) {
+          const { owner, execution, call } = observation.context;
+          if (owner === "root" && execution === "start" && call === "reason:3") receiptAt ??= performance.now();
+          await binding.onRequest(observation);
+        },
+        requestRules: binding.requestRules,
+        gates: [stopGate, settledGate].map((identity) => ({ identity, afterBytes: 0 })),
+      };
+    },
     async run(ctx) {
       const tui = await startMonitorTui(ctx); ctx.identity.arm(ctx.sessionIds.root!, "start"); await tui.prompt("Run M06 process-tree monitor.");
       await monitorDone(ctx, tui, "M06_PARENT_IDLE");
@@ -186,7 +199,16 @@ it("M06 monitor_stop terminates the process tree and remains idempotent after te
       await tui.command("tasks");
       await tui.waitFor(ctx.checked((screen: string) => screen.includes("monitor") && /\[(?:Running|running)\]/u.test(screen)), "monitor is present before stop");
       await tui.save("monitor-before-stop-panel"); await closeMonitorPanel(ctx, tui);
-      await tui.prompt("Stop M06 monitor twice and verify its retained final event."); await ctx.run.waitReached(settledGate, { timeout: 30_000 });
+      await tui.prompt("Stop M06 monitor twice and verify its retained final event.");
+      await ctx.run.waitReached(stopGate, { timeout: 30_000 });
+      if (receiptAt === undefined) throw new Error("missing monitor_start receipt before stop");
+      // Monitor advertises a 1 s tasks/get cadence. The sealed exchange expects
+      // the cancellation reminder between requests 5 and 6. Hold response 4
+      // away from the poll boundary, never move or drop the actual reminder.
+      const window = await waitForMonitorStopWindow(receiptAt);
+      ctx.observe("monitor-stop-release", window);
+      ctx.run.release(stopGate);
+      await ctx.run.waitReached(settledGate, { timeout: 30_000 });
       await assertExited(pids);
       const ledgerAtExit = await readFile(path.join(ctx.world.work, "m06.ledger"), "utf8");
       await tui.command("tasks");

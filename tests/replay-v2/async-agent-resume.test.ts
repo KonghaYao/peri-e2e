@@ -86,8 +86,11 @@ describe("B06–B09 active send, resumed executions, rejected definitions and fo
         const thread = actors.children.get("worker");
         actors.arm("turn-2"); await tui.prompt("Execute B07 resumed run.");
         await ctx.run.waitReached(resumed, { timeout: 30_000 }); await completed(ctx, tui, "B07_RESUMED_WAITING");
-        await tui.command("tasks"); await tui.waitFor(healthy(ctx, (screen) => screen.includes("B07_RESUMED_RUN")), "resumed task owns new prompt in Tasks panel");
+        await tui.command("tasks");
+        await tui.waitFor(healthy(ctx, (screen) => screen.includes("─ Tasks ─") && /\[running\]\s+B07_RESUMED_RUN/iu.test(screen)),
+          "resumed task owns a running row in the Tasks panel");
         await tui.save("resumed-task-live"); await tui.key("Escape");
+        await tui.waitFor(healthy(ctx, (screen) => !screen.includes("─ Tasks ─")), "Tasks panel closes before the resumed child is released", 10_000);
         await assertOsc(tui, "working", "resumed-live-child"); ctx.run.release(resumed);
         await completed(ctx, tui, "B07_RESUMED_RUN_COMPLETE"); await assertOsc(tui, "done", "resumed-child-done");
         expect(actors.children.get("worker")).toBe(thread); expect(persistedTrace(ctx).children).toHaveLength(1);

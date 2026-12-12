@@ -71,6 +71,8 @@ interface ScenarioManifest {
 }
 
 export interface ReplayScenarioReport {
+  invocation: string;
+  attempt: string;
   version: 2;
   id: string;
   title: string;
@@ -151,15 +153,25 @@ export async function runReplayScenario(definition: ReplayScenarioDefinition): P
   const fixtureDirectory = path.join(fixtureRoot, definition.id);
   const reportRoot = path.resolve(process.env.PERI_E2E_REPLAY_RESULTS ?? path.join(e2eRoot, "results/replay-v2", invocationId));
   const world = await createReplayWorld();
-  // 隔离环境必须在进程启动前存在；不放进 createReplayWorld 的文本，避免改变 fixture 指纹。
-  await Promise.all(["tmp", "state", "runtime"].map((name) =>
-    mkdir(path.join(world.home, name), { recursive: true, mode: 0o700 })));
+  // restoreSeed replaces home, including any directories created before it.
+  const ensureRuntime = () => Promise.all(["tmp", "state", "runtime"].map(async (name) => {
+    const dir = path.join(world.home, name);
+    await mkdir(dir, { recursive: true, mode: 0o700 });
+    await chmod(dir, 0o700);
+  }));
   world.evidence = path.join(reportRoot, definition.id);
   await mkdir(world.evidence, { recursive: true });
   const report: ReplayScenarioReport = {
+    invocation: invocationId, attempt: process.env.PERI_E2E_REPLAY_ATTEMPT ?? invocationId,
     version: 2, id: definition.id, title: definition.title, mode, status: "failed", world, fixtureDirectory,
     timings: { preparationMs: 0, proxyBootMs: 0, driverMs: 0, scenarioMs: 0, cleanupMs: 0, totalMs: 0 }, observations: [],
   };
+  const publishReport = async (status: ReplayScenarioReport["status"] | "running") => {
+    const temporary = path.join(world.evidence, `.report-${randomUUID()}.tmp`);
+    await writeFile(temporary, JSON.stringify({ ...report, status }, null, 2), { flag: "wx" });
+    await rename(temporary, path.join(world.evidence, "report.json"));
+  };
+  await publishReport("running");
   let proxy: any;
   let upstream: any;
   let staging: string | undefined;
@@ -191,6 +203,7 @@ export async function runReplayScenario(definition: ReplayScenarioDefinition): P
         invocation: invocationId, startedAt: new Date().toISOString(), world: world.root }, null, 2));
       staging = path.join(fixtureRoot, `.record-${definition.id}-${randomUUID()}`);
       await mkdir(staging);
+      await ensureRuntime();
       await definition.configure?.(world);
       manifest = {
         version: 2, id: definition.id, title: definition.title,
@@ -205,6 +218,7 @@ export async function runReplayScenario(definition: ReplayScenarioDefinition): P
       if (manifest.configurationFingerprint !== configurationFingerprint) throw new Error("fixture configuration changed or lacks a fingerprint; explicit re-record required");
       if (JSON.stringify(manifest.sessionNames) !== JSON.stringify(definition.sessionNames ?? ["root"])) throw new Error("scenario session topology changed; explicit re-record required");
       await restoreSeed(world, path.join(fixtureDirectory, "seed"), manifest.seed);
+      await ensureRuntime();
     }
     const ids = await prepareReplaySessions(world, manifest.sessionNames.length);
     const sessionIds = Object.fromEntries(manifest.sessionNames.map((alias, index) => [alias, ids[index]!]));
@@ -343,7 +357,11 @@ export async function runReplayScenario(definition: ReplayScenarioDefinition): P
     report.timings.scenarioMs = scenarioStarted === undefined ? 0 : cleanupStarted - scenarioStarted;
     report.timings.cleanupMs = performance.now() - cleanupStarted;
     report.timings.totalMs = performance.now() - started;
-    await writeFile(path.join(world.evidence, "report.json"), JSON.stringify(report, null, 2));
+    try { await publishReport(report.status); }
+    catch (error) {
+      if (!primaryFailure) throw error;
+      console.error(`Cannot publish failure evidence for ${definition.id}`, error);
+    }
     console.log(`REPLAY_CASE ${definition.id} ${mode} ${report.status} prep=${report.timings.preparationMs.toFixed(0)}ms run=${report.timings.scenarioMs.toFixed(0)}ms evidence=${world.evidence}`);
     if (!primaryFailure && cleanupErrors.length) throw new AggregateError(cleanupErrors, "scenario cleanup failed");
   }
