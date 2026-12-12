@@ -94,6 +94,21 @@ export async function expandCollapsedGroup(tui: TranscriptTui, title: RegExp): P
   );
 }
 
+/** PTY may split one redraw after the first ▾ but before the shifted rows.
+ * Compare only arrow positions and labels, so animations do not block clicks. */
+async function settledGroupLayout(tui: TranscriptTui, initial: string): Promise<string> {
+  const deadline = performance.now() + 10_000;
+  let layout = JSON.stringify(arrowRows(initial));
+  while (performance.now() < deadline) {
+    await new Promise((resolve) => setTimeout(resolve, 25));
+    const screen = await tui.screen();
+    const next = JSON.stringify(arrowRows(screen));
+    if (next === layout) return screen;
+    layout = next;
+  }
+  throw new Error("transcript group rows kept moving before the next click");
+}
+
 /**
  * 逐组点击当前视口内的折叠组，直到没有组行 `▸`；每次等待同名组行出现 `▾`。
  *
@@ -101,7 +116,7 @@ export async function expandCollapsedGroup(tui: TranscriptTui, title: RegExp): P
  * 展开成员留给需要卡体证据的用例用 [`expandGroupMember`]。
  */
 export async function expandCollapsedGroups(tui: TranscriptTui, limit = 16): Promise<string> {
-  let screen = await tui.screen();
+  let screen = await settledGroupLayout(tui, await tui.screen());
   for (let clicked = 0; ; clicked++) {
     const target = collapsedGroupRows(screen)[0];
     if (!target) return screen;
@@ -110,11 +125,15 @@ export async function expandCollapsedGroups(tui: TranscriptTui, limit = 16): Pro
     }
     const before = expandedCount(screen, target.title);
     await tui.clickAt(target.column, target.row + 1);
-    screen = await tui.waitFor(
+    const expanded = await tui.waitFor(
       (next) => expandedCount(next, target.title) > before,
       `transcript group ${target.title} expands to ▾`,
       10_000,
     );
+    screen = await settledGroupLayout(tui, expanded);
+    if (expandedCount(screen, target.title) <= before) {
+      throw new Error(`transcript group ${target.title} did not remain expanded after redraw`);
+    }
   }
 }
 

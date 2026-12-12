@@ -149,8 +149,12 @@ it("H11 v5 Bash default is foreground while explicit true remains background", {
       expect(await readFile(path.join(ctx.world.work, "h11.foreground"), "utf8")).toBe("H11_FG_FILE\n");
       const body = JSON.parse(ctx.requests[0]!.request.body.toString());
       expect(body.tools.find((entry: any) => entry.name === "Bash").input_schema.properties.run_in_background.default).toBe(false);
-      const statuses = await programStatuses(tui, "default-foreground-explicit-background");
-      expect(statuses.at(-1)).toBe("idle");
+      // Persisting the reply and emitting the idle OSC are separate operations.
+      // Keep the background job gated until the parent actually transitions.
+      await expect.poll(async () => {
+        const statuses = await programStatuses(tui, "default-foreground-explicit-background");
+        return { sawWorking: statuses.includes("working"), latest: statuses.at(-1) };
+      }, { timeout: 10_000 }).toEqual({ sawWorking: true, latest: "idle" });
       await releaseShell(ctx, "h11");
       await finished(ctx, tui, "H11_BACKGROUND_SETTLED"); ctx.identity.finish(ctx.sessionIds.root!);
       expect(await readFile(path.join(ctx.world.work, "h11.background"), "utf8")).toBe("H11_BACKGROUND_FILE\n");

@@ -99,25 +99,35 @@ jobs:
           PERI_SOURCE_ROOT: ${{ github.workspace }}/peri-src
         run: npm run e2e:replay:world-check
 
-      - name: Check replay catalog
-        run: node scripts/check-replay-catalog.mjs
+      - name: Check replay catalog and allocate clean results
+        id: replay_paths
+        run: |
+          node scripts/check-replay-catalog.mjs
+          results="$(mktemp -d "$RUNNER_TEMP/peri-replay.XXXXXXXX")"
+          echo "results=$results" >> "$GITHUB_OUTPUT"
 
       - name: Run offline replay
+        id: replay
         env:
           PERI_BINARY: ${{ github.workspace }}/peri-src/target/debug/peri
           PERI_SOURCE_ROOT: ${{ github.workspace }}/peri-src
-          PERI_E2E_REPLAY_RESULTS: ${{ github.workspace }}/results/replay-v2/ci
+          PERI_E2E_REPLAY_RESULTS: ${{ steps.replay_paths.outputs.results }}
+          PERI_E2E_REPLAY_INVOCATION: ci-${{ github.run_id }}-${{ github.run_attempt }}
+          TMPDIR: ${{ runner.temp }}
         run: npm run e2e:replay
 
-      # Vitest 对 skip 仍以 0 退出；用每个场景落盘的 report.json 复核实际执行数。
+      # 同时保留原始退出码与缺失、未完成或过期报告的清单。
       - name: Check replay results catalog
-        run: node scripts/check-replay-catalog.mjs --results results/replay-v2/ci
+        if: ${{ !cancelled() && (steps.replay.outcome == 'success' || steps.replay.outcome == 'failure') }}
+        env:
+          RESULTS: ${{ steps.replay_paths.outputs.results }}
+        run: node scripts/check-replay-catalog.mjs --results "$RESULTS"
 
       - name: Upload replay evidence on failure
-        if: failure()
+        if: failure() && steps.replay_paths.outputs.results != ''
         uses: actions/upload-artifact@v4
         with:
-          name: replay-results
-          path: results/replay-v2
+          name: replay-results-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.replay_paths.outputs.results }}
           retention-days: 7
-          if-no-files-found: ignore
+          if-no-files-found: warn

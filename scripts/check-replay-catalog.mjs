@@ -111,9 +111,24 @@ for (const id of fixtures) {
 }
 
 // ---- 实际执行报告（--results） ----
+function completedOffline(proxy) {
+  return proxy?.mode === 'replay' && proxy.finalized === true && proxy.passed === true
+    && proxy.upstreamCalls === 0 && proxy.active === 0
+    && proxy.pendingCleanup === 0 && proxy.pendingDurable === 0
+    && Array.isArray(proxy.errors) && proxy.errors.length === 0
+    && Array.isArray(proxy.missing) && proxy.missing.length === 0;
+}
+
 let results = null;
 if (values.results) {
   const resultsRoot = path.resolve(e2eRoot, values.results);
+  let run;
+  try {
+    run = JSON.parse(await readFile(path.join(resultsRoot, 'replay-invocation.json'), 'utf8'));
+    if (run?.mode !== 'replay' || !run?.attempt || !run?.invocation) errors.push('运行标识缺失或不属于离线回放');
+  } catch (error) {
+    errors.push(`缺少本轮 replay-invocation.json：${error.message}`);
+  }
   const reports = [];
   for (const id of [...idFiles.keys()].sort()) {
     if (blocked[id]) continue;
@@ -125,18 +140,37 @@ if (values.results) {
       errors.push(`场景 ${id} 缺少可读的 report.json（未执行或被 skip）：${error.message}`);
       continue;
     }
+    if (!report || typeof report !== 'object') {
+      errors.push(`场景 ${id} 的 report.json 不是对象`);
+      continue;
+    }
+    if (report.attempt !== run?.attempt || report.invocation !== run?.invocation) {
+      errors.push(`场景 ${id} 的报告不属于本次运行`);
+    }
+    if (report.status === 'passed' && !completedOffline(report.proxy)) {
+      errors.push(`场景 ${id} 缺少已完成且上游调用为零的离线代理证据`);
+    }
     if (report.id !== id) errors.push(`场景 ${id} 的 report.json id 为 ${report.id}`);
-    if (report.status !== 'passed') errors.push(`场景 ${id} 执行结果为 ${report.status}`);
+    if (report.status !== 'passed') {
+      // Print the matcher location even if a control gate hid the original exception.
+      // Do not dump request bodies or environment values into the CI log.
+      const cause = report.proxy?.errors?.[0];
+      const detail = [cause?.code, cause?.details?.path].filter((value) => typeof value === 'string').join(' ');
+      errors.push(`场景 ${id} 执行结果为 ${report.status}${detail ? ` (${detail})` : ''}`);
+    }
     if (report.mode !== 'replay') errors.push(`场景 ${id} 执行模式为 ${report.mode}`);
     reports.push(id);
   }
-  const resultEntries = (await readdir(resultsRoot, { withFileTypes: true }))
+  const resultEntries = (await readdir(resultsRoot, { withFileTypes: true }).catch((error) => {
+    errors.push(`无法读取结果目录：${error.message}`);
+    return [];
+  }))
     .filter((entry) => entry.isDirectory() && !entry.name.startsWith('.'))
     .map((entry) => entry.name);
   for (const id of resultEntries) {
-    if (!idFiles.has(id) && !blocked[id]) errors.push(`结果目录 ${id} 没有对应的业务场景测试`);
+    if (!idFiles.has(id) || blocked[id]) errors.push(`结果目录 ${id} 没有对应的业务场景测试`);
   }
-  results = { directory: resultsRoot, reports: reports.length };
+  results = { directory: resultsRoot, attempt: run?.attempt, reports: reports.length };
 }
 
 const report = {
