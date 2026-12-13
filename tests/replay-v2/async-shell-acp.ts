@@ -3,18 +3,19 @@ import path from "node:path";
 import { expect } from "vitest";
 import type { ReplayScenarioContext } from "../../helpers/llm-replay-suite.js";
 import { replayEnvironment, startReplaySessionPeers } from "../../helpers/llm-replay-tui.js";
+import { queuedRequest, stopReasons, type ReplayTool } from "../../helpers/llm-replay-acp.js";
 
 /** Queue-backed ACP sessions; every turn is correlated with its actual input and completion. */
-export async function shellAcp(ctx: ReplayScenarioContext) {
+export async function shellAcp(ctx: ReplayScenarioContext, toolsByAlias?: Record<string, readonly ReplayTool[]>) {
   const notifications: any[] = [];
   const group = await startReplaySessionPeers({
     world: ctx.world,
     sessionIds: ctx.sessionIds,
     env: replayEnvironment(ctx.world, { proxy: ctx.proxy.url, run: ctx.runId }),
     clientMeta: {
-      "peri.userInputQueue": true, "peri.agentEvent": true, "peri.agentEventDone": true, "peri.systemReminder": true,
+      "peri.userInputQueue": true, "peri.agentEvent": true, "peri.unstableEvent": true, "peri.systemReminder": true,
     },
-    notifications,
+    notifications, toolsByAlias,
     serverRequestLabel: "undeclared shell fixture server request",
   });
   const peer = group.peer;
@@ -23,7 +24,7 @@ export async function shellAcp(ctx: ReplayScenarioContext) {
   const healthy = () => expect(ctx.proxy.snapshot(ctx.runId).errors).toEqual([]);
   const text = (alias: string) => JSON.stringify(notifications.filter(message => message.params?.sessionId === ctx.sessionIds[alias]));
   const events = (alias: string) => notifications.filter(message => message.method === "peri/agent_event" && message.params?.sessionId === ctx.sessionIds[alias])
-    .map(message => JSON.parse(message.params.event_json));
+    .map(message => message.params.event);
   return {
     peer, notifications, text, events,
     async enqueue(alias: string, execution: string, content: string, continued = false) {
@@ -47,7 +48,7 @@ export async function shellAcp(ctx: ReplayScenarioContext) {
       await expect.poll(() => {
         healthy();
         const tail = notifications.slice(attempt.offset).filter(message => message.method === "peri/agent_event" && message.params?.sessionId === ctx.sessionIds[alias])
-          .map(message => JSON.parse(message.params.event_json));
+          .map(message => message.params.event);
         return { marker: text(alias).includes(marker), suspended: tail.some(event => event.type === "turn_suspended") };
       }, { timeout: 30_000 }).toEqual({ marker: true, suspended: true });
     },
@@ -56,11 +57,8 @@ export async function shellAcp(ctx: ReplayScenarioContext) {
       const sessionId = ctx.sessionIds[alias]!;
       await expect.poll(() => {
         healthy();
-        const starts = notifications.slice(attempt.offset).filter(message => message.method === "peri/agent_event" && message.params?.sessionId === sessionId)
-          .map(message => JSON.parse(message.params.event_json)).filter(event => event.type === "user_input_run_started" && event.value.generation === attempt.generation);
-        expect(starts.length).toBeLessThanOrEqual(1);
-        const requestId = starts[0]?.value.request_id;
-        return notifications.filter(message => message.method === "peri/agent_event_done" && message.params?.sessionId === sessionId && requestId && message.params.requestId === requestId).map(message => message.params.stopReason);
+        const requestId = queuedRequest(notifications.slice(attempt.offset), sessionId, attempt.generation);
+        return requestId ? stopReasons(notifications, sessionId, requestId) : [];
       }, { timeout: 30_000 }).toEqual(["end_turn"]);
       await this.settled(alias, marker);
       ctx.identity.finish(sessionId);

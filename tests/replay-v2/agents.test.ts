@@ -113,10 +113,14 @@ describe("A01–A06 real Agent delegation through recorded HTTP and offline TUI 
         context.run.release(heldLeft);
         await waitCompletedCall(context, heldLeft);
         context.run.release(heldRoot);
-        await completed(context, tui, "A02_BOTH_RESULTS_CORRECTLY_OWNED");
-        // 组展开后成员保持折叠；两个同名 child 的完成态按常驻任务区行计数。
-        const expanded = await expandCollapsedGroups(tui);
-        expect((expanded.match(/✔\s+agent\s+A02_IDENTICAL_CHILD_TASK/gu) ?? []).length).toBe(2);
+        // 任务区的完成行只保留 3 秒。与父回复并行取证，逐组展开可能跨过这段时间。
+        const doneCount = (screen: string) => (screen.match(/✔\s+agent\s+A02_IDENTICAL_CHILD_TASK/gu) ?? []).length;
+        const [tasks] = await Promise.all([
+          tui.waitFor(healthy(context, (screen) => doneCount(screen) >= 2), "both A02 children show completed together"),
+          completed(context, tui, "A02_BOTH_RESULTS_CORRECTLY_OWNED"),
+        ]);
+        expect(doneCount(tasks)).toBe(2);
+        await expandCollapsedGroups(tui);
         for (const alias of ["left", "right"]) {
           await assertFile(context, `a02-${alias}.txt`, `A02_${alias.toUpperCase()}_SIDE_EFFECT\n`);
           const trace = assertChildTrace(context, actors, alias, `A02-${alias}`, `a02-${alias}.txt`, `A02_${alias.toUpperCase()}_REPORT`);

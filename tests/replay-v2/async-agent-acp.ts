@@ -5,37 +5,36 @@ import type { ReplayScenarioContext } from "../../helpers/llm-replay-suite.js";
 import { REPLAY_BINARY, replayEnvironment } from "../../helpers/llm-replay-tui.js";
 import { startStdioAcpFixture } from "../../helpers/stdio-acp-fixture.js";
 import type { AgentIdentities } from "./async-agent-fixture.js";
+import { cancelParams, initializeReplay, queuedRequest, replayPermissions, starts, stopReasons, type ReplayTool } from "../../helpers/llm-replay-acp.js";
 
 /** Real JSON-RPC server, with the same temporary store later reopened by PTY. */
-export async function startBackgroundAcp(ctx: ReplayScenarioContext, actors: AgentIdentities) {
+export async function startBackgroundAcp(ctx: ReplayScenarioContext, actors: AgentIdentities, tools: readonly ReplayTool[]) {
   const notifications: any[] = [];
+  const sessionId = ctx.sessionIds.root!;
+  const permitted = replayPermissions(sessionId, tools);
   const peer = await startStdioAcpFixture({ binary: REPLAY_BINARY, cwd: ctx.world.work, home: ctx.world.home,
     env: replayEnvironment(ctx.world, { proxy: ctx.proxy.url, run: ctx.runId }),
     onNotification: (message) => notifications.push(message), onServerRequest() {},
-    handleServerRequest(request) { return { error: { code: -32601, message: `unexpected async-agent server request: ${request.method}` } }; },
+    handleServerRequest(request) { return permitted(request) ?? { error: { code: -32601, message: `unexpected async-agent server request: ${request.method}` } }; },
   });
   let closed = false;
-  const sessionId = ctx.sessionIds.root!;
   const healthy = () => {
     expect(ctx.proxy.snapshot(ctx.runId).errors).toEqual([]);
     expect(ctx.upstream?.errors ?? []).toEqual([]);
   };
   const events = () => notifications.filter((message) => message.method === "peri/agent_event" && message.params?.sessionId === sessionId)
-    .map((message) => JSON.parse(message.params.event_json));
-  const executions = () => [...new Map(events().filter((event) => event.type === "execution_started" || event.type === "user_input_run_started")
-    .map((event) => [event.value.request_id, event.value])).values()];
-  const activeExecutions = () => executions().filter((execution) => !notifications.some((message) => message.method === "peri/agent_event_done"
-    && message.params?.sessionId === sessionId && message.params?.requestId === execution.request_id));
+    .map((message) => message.params.event);
+  const executions = () => starts(notifications, sessionId);
+  const activeExecutions = () => executions().filter(run => !stopReasons(notifications, sessionId, run.requestId).length);
   const snapshot = async () => {
     const response = await peer.call("session/input/snapshot", { sessionId }); expect(response.error, JSON.stringify(response)).toBeUndefined(); return response.result;
   };
   const done = async (requestId: string, reason = "end_turn", timeout = 30_000) => {
-    await expect.poll(() => { healthy(); return notifications.filter((message) => message.method === "peri/agent_event_done"
-      && message.params?.sessionId === sessionId && message.params?.requestId === requestId).map((message) => message.params.stopReason); }, { timeout }).toEqual([reason]);
+    await expect.poll(() => { healthy(); return stopReasons(notifications, sessionId, requestId); }, { timeout }).toEqual([reason]);
   };
   try {
-    expect((await peer.call("initialize", { protocolVersion: 1, clientCapabilities: { _meta: { "peri.userInputQueue": true, "peri.agentEvent": true, "peri.agentEventDone": true } } })).error).toBeUndefined();
-    const loaded = await peer.call("session/load", { sessionId, cwd: ctx.world.work, mcpServers: [] }); expect(loaded.error, JSON.stringify(loaded)).toBeUndefined();
+    await initializeReplay(peer, { "peri.agentEvent": true, "peri.unstableEvent": true });
+    const loaded = await peer.call("session/resume", { sessionId, cwd: ctx.world.work, mcpServers: [] }); expect(loaded.error, JSON.stringify(loaded)).toBeUndefined();
   } catch (error) {
     await peer.close().catch(() => {});
     throw error;
@@ -49,21 +48,17 @@ export async function startBackgroundAcp(ctx: ReplayScenarioContext, actors: Age
       expect(response.error, JSON.stringify(response)).toBeUndefined();
       let requestId: string | undefined;
       await expect.poll(() => { healthy();
-        const starts = notifications.slice(offset).filter((message) => message.method === "peri/agent_event" && message.params?.sessionId === sessionId)
-          .map((message) => JSON.parse(message.params.event_json)).filter((event) => event.type === "user_input_run_started" && event.value.generation === before.generation);
-        expect(starts.length).toBeLessThanOrEqual(1); requestId = starts[0]?.value.request_id; return requestId;
+        requestId = queuedRequest(notifications.slice(offset), sessionId, before.generation);
+        return requestId;
       }, { timeout: 30_000 }).toBeDefined();
       return { requestId: requestId!, generation: before.generation, inputId };
     },
     async cancel(requestId?: string) {
       const active = activeExecutions();
-      const execution = requestId ? active.find((entry) => entry.request_id === requestId) : active.at(-1);
-      const target = execution?.request_id;
-      expect(target, "an actual current execution must exist to cancel").toBeDefined();
-      // Match AcpTuiClient::cancel: only mailbox-managed input runs use targeted cancellation.
-      // Internal continuations are external attempts and use the current-session Stop contract.
-      const managed = events().some((event) => event.type === "user_input_run_started" && event.value.request_id === target);
-      peer.notify("session/cancel", managed ? { sessionId, generation: execution.generation, requestId: target } : { sessionId });
+      const execution = requestId ? active.find(entry => entry.requestId === requestId) : active.at(-1);
+      if (!execution) throw new Error("an actual current execution must exist to cancel");
+      const target = execution.requestId;
+      peer.notify("session/cancel", execution.kind === "queued" ? cancelParams(sessionId, execution) : { sessionId });
       await done(target, "cancelled");
     },
     async completedTask(marker: string) {

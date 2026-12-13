@@ -9,6 +9,7 @@ import {
   createReplayWorld, prepareReplaySessions, replayEnvironment, ReplayTui,
   startReplaySessionPeers, syntheticRequestEvidence, type ReplayWorld,
 } from "../../helpers/llm-replay-tui.js";
+import { queuedRequest, stopReasons } from "../../helpers/llm-replay-acp.js";
 
 const bindingModule = new URL("../../llm-replay/request-bindings.mjs", import.meta.url).href;
 const identity = (owner = "root", call = "reason:1", attempt = 1) => ({ owner, execution: "turn-1", call, attempt, purpose: "reason" });
@@ -77,15 +78,10 @@ async function startSessions(ctx: ReplayScenarioContext) {
     async done(alias: string) {
       const sessionId = ctx.sessionIds[alias]!;
       const attempt = attempts.get(alias)!;
-      let requestId: string | undefined;
       await expect.poll(() => {
         healthy();
-        const starts = notifications.slice(attempt.offset).filter((message) => message.method === "peri/agent_event" && message.params?.sessionId === sessionId)
-          .map((message) => JSON.parse(message.params.event_json)).filter((event) => event.type === "user_input_run_started" && event.value.generation === attempt.generation);
-        expect(starts.length).toBeLessThanOrEqual(1);
-        requestId = starts[0]?.value.request_id;
-        return notifications.filter((message) => message.method === "peri/agent_event_done" && message.params?.sessionId === sessionId &&
-          requestId !== undefined && message.params?.requestId === requestId).map((message) => message.params.stopReason);
+        const requestId = queuedRequest(notifications.slice(attempt.offset), sessionId, attempt.generation);
+        return requestId ? stopReasons(notifications, sessionId, requestId) : [];
       }, { timeout: 30_000 }).toEqual(["end_turn"]);
       await expect.poll(async () => {
         healthy();

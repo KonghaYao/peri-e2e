@@ -9,6 +9,7 @@ import type { Terminal } from "@xterm/headless";
 import { startStdioAcpFixture } from "./stdio-acp-fixture.js";
 // 保持在 import 列表末尾：指纹取自 createReplayWorld.toString() 的编译文本，新增前置 import 会改变该文本并触发 fingerprint 门。
 import { accessSync, constants as fsConstants, existsSync } from "node:fs";
+import { initializeReplay, replayPermissions, type ReplayTool } from "./llm-replay-acp.js";
 
 const E2E_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const periSourceRoot = process.env.PERI_SOURCE_ROOT ? path.resolve(process.env.PERI_SOURCE_ROOT) : undefined;
@@ -107,6 +108,7 @@ export async function startReplaySessionPeers(options: {
   clientMeta: Record<string, unknown>;
   notifications: any[];
   serverRequestLabel: string;
+  toolsByAlias?: Record<string, readonly ReplayTool[]>;
 }) {
   const declared = Object.entries(options.sessionIds).filter((entry): entry is [string, string] => typeof entry[1] === "string");
   if (!declared.length) throw new Error("session peer group requires at least one session");
@@ -133,21 +135,19 @@ export async function startReplaySessionPeers(options: {
   };
   try {
     for (const [alias, sessionId] of declared) {
+      const permitted = replayPermissions(sessionId, options.toolsByAlias?.[alias] ?? []);
       const peer = await startStdioAcpFixture({
         binary: REPLAY_BINARY, cwd: options.world.work, home: options.world.home, env: options.env,
         onNotification: (message) => options.notifications.push(message), onServerRequest() {},
         handleServerRequest(request) {
-          return { error: { code: -32601, message: `${options.serverRequestLabel} ${request.method}` } };
+          return permitted(request) ?? { error: { code: -32601, message: `${options.serverRequestLabel} ${request.method}` } };
         },
       });
       const entry: SessionPeerEntry = { alias, sessionId, peer, open: false };
       entries.push(entry);
-      const initialized = await peer.call("initialize", {
-        protocolVersion: 1, clientCapabilities: { _meta: options.clientMeta },
-      });
-      if (initialized.error) throw new Error(`${alias} initialize: ${JSON.stringify(initialized)}`);
-      const loaded = await peer.call("session/load", { sessionId, cwd: options.world.work, mcpServers: [] });
-      if (loaded.error) throw new Error(`${alias} session/load: ${JSON.stringify(loaded)}`);
+      await initializeReplay(peer, options.clientMeta);
+      const loaded = await peer.call("session/resume", { sessionId, cwd: options.world.work, mcpServers: [] });
+      if (loaded.error) throw new Error(`${alias} session/resume: ${JSON.stringify(loaded)}`);
       entry.open = true;
     }
   } catch (error) {
@@ -189,8 +189,7 @@ export async function prepareReplaySessions(world: ReplayWorld, count = 1): Prom
   });
   const ids: string[] = [];
   try {
-    const initialized = await peer.call("initialize", { protocolVersion: 1, clientCapabilities: { _meta: { "peri.userInputQueue": true } } });
-    if (initialized.error || initialized.result?.protocolVersion !== 1) throw new Error(`initialize: ${JSON.stringify(initialized)}`);
+    await initializeReplay(peer);
     for (let index = 0; index < count; index++) {
       const created = await peer.call("session/new", { cwd: world.work });
       if (created.error || typeof created.result?.sessionId !== "string") throw new Error(`session/new: ${JSON.stringify(created)}`);

@@ -3,11 +3,11 @@ import { writeFile } from "node:fs/promises";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { ScenarioIdentity } from "../../helpers/llm-replay-identity.js";
-import { startStdioAcpFixture } from "../../helpers/stdio-acp-fixture.js";
 import {
   checkpointReplayWorld, createReplayWorld, FIXTURE_MODEL_ORIGIN, prepareReplaySessions,
-  REPLAY_BINARY, replayEnvironment, ReplayTui, restoreReplayWorld, syntheticRequestEvidence,
+  startReplaySessionPeers, replayEnvironment, ReplayTui, restoreReplayWorld, syntheticRequestEvidence,
 } from "../../helpers/llm-replay-tui.js";
+import { queuedRequest, stopReasons } from "../../helpers/llm-replay-acp.js";
 
 const proxyModuleUrl = new URL("../../llm-replay/proxy.mjs", import.meta.url).href;
 
@@ -49,7 +49,7 @@ describe("真实同后端多会话的录放归属", () => {
     const closeUpstream = () => new Promise<void>((resolve) => { upstream.closeAllConnections(); upstream.close(() => resolve()); });
     const cassetteDir = path.join(world.root, "cassette");
     let proxy: any;
-    let peer: Awaited<ReturnType<typeof startStdioAcpFixture>> | undefined;
+    let group: Awaited<ReturnType<typeof startReplaySessionPeers>> | undefined;
     let tui: ReplayTui | undefined;
     let currentRun = "";
     try {
@@ -68,30 +68,25 @@ describe("真实同后端多会话的录放归属", () => {
           ...(mode === "replay" ? { gates: [{ identity: key("A"), afterBytes: 0 }, { identity: key("B"), afterBytes: 0 }] } : {}),
         });
         const notifications: any[] = [];
-        peer = await startStdioAcpFixture({ binary: REPLAY_BINARY, cwd: world.work, home: world.home,
+        group = await startReplaySessionPeers({
+          world, sessionIds: { A: sessionA, B: sessionB }, notifications, clientMeta: {},
           env: replayEnvironment(world, { proxy: proxy.url, run: currentRun }),
-          onNotification: (message) => notifications.push(message), onServerRequest() {},
-          handleServerRequest(request) { return { error: { code: -32601, message: `unexpected server request ${request.method}` } }; },
+          serverRequestLabel: "unexpected multi-session server request",
         });
-        const initialized = await peer.call("initialize", { protocolVersion: 1, clientCapabilities: { _meta: { "peri.userInputQueue": true } } });
-        expect(initialized.error).toBeUndefined();
-        for (const sessionId of [sessionA, sessionB]) {
-          const loaded = await peer.call("session/load", { sessionId, cwd: world.work, mcpServers: [] });
-          expect(loaded.error, JSON.stringify(loaded)).toBeUndefined();
-        }
+        const { peer } = group;
         const inputIds = new Map([
           [sessionA!, "00000000-0000-0000-0000-000000000001"],
           [sessionB!, "00000000-0000-0000-0000-000000000002"],
         ]);
         const generations = new Map<string, string>();
         const enqueue = async (sessionId: string) => {
-          const before = await peer!.call("session/input/snapshot", { sessionId });
+          const before = await peer.call("session/input/snapshot", { sessionId });
           expect(before.error).toBeUndefined();
           expect(before.result.activeRequestId).toBeUndefined();
           expect(before.result.items).toEqual([]);
           generations.set(sessionId, before.result.generation);
           identities.arm(sessionId, "turn-1");
-          const receipt = await peer!.call("session/input/enqueue", {
+          const receipt = await peer.call("session/input/enqueue", {
             sessionId, generation: before.result.generation,
             commandId: `enqueue-${inputIds.get(sessionId)}`, inputId: inputIds.get(sessionId),
             content: "IDENTICAL_USER_PROMPT", originalDraft: "IDENTICAL_USER_PROMPT",
@@ -99,22 +94,12 @@ describe("真实同后端多会话的录放归属", () => {
           expect(receipt.error, JSON.stringify(receipt)).toBeUndefined();
         };
         const waitDone = async (sessionId: string) => {
-          // Enqueue acknowledges admission only. Pair the real run-start notification with its done event.
-          let requestId: string | undefined;
           await expect.poll(() => {
-            const starts = notifications.filter((message) => message.method === "peri/agent_event" && message.params?.sessionId === sessionId)
-              .map((message) => JSON.parse(message.params.event_json))
-              .filter((event) => event.type === "user_input_run_started" && event.value.generation === generations.get(sessionId));
-            expect(starts.length).toBeLessThanOrEqual(1);
-            requestId = starts[0]?.value.request_id;
-            return requestId ? notifications.find((message) => message.method === "peri/agent_event_done"
-              && message.params?.sessionId === sessionId && message.params?.requestId === requestId) : undefined;
-          }, { timeout: 30_000 }).toBeDefined();
-          const done = notifications.find((message) => message.method === "peri/agent_event_done"
-            && message.params?.sessionId === sessionId && message.params?.requestId === requestId);
-          expect(done.params.stopReason).toBe("end_turn");
+            const requestId = queuedRequest(notifications, sessionId, generations.get(sessionId)!);
+            return requestId ? stopReasons(notifications, sessionId, requestId) : [];
+          }, { timeout: 30_000 }).toEqual(["end_turn"]);
           await expect.poll(async () => {
-            const current = await peer!.call("session/input/snapshot", { sessionId, generation: generations.get(sessionId) });
+            const current = await peer.call("session/input/snapshot", { sessionId, generation: generations.get(sessionId) });
             expect(current.error).toBeUndefined();
             return { ...current.result, activeRequestId: current.result.activeRequestId ?? null };
           }, { timeout: 30_000 }).toMatchObject({ activeRequestId: null, items: [], terminalItems: [{ inputId: inputIds.get(sessionId), state: "delivered" }] });
@@ -151,7 +136,7 @@ describe("真实同后端多会话的录放归属", () => {
           const closed = await peer.call("session/close", { sessionId });
           expect(closed.error).toBeUndefined();
         }
-        expect(await peer.close()).toBe(0); peer = undefined;
+        await group.close(); group = undefined;
         const summary = await proxy.completeRun(currentRun);
         expect(summary.calls.filter((call: any) => call.identity.purpose === "reason")).toHaveLength(2);
         if (mode === "replay") expect(summary.upstreamCalls).toBe(0);
@@ -170,9 +155,9 @@ describe("真实同后端多会话的录放归属", () => {
     } finally {
       await tui?.save("failure").catch(() => {});
       await tui?.stop();
-      if (peer) await writeFile(path.join(world.evidence, "failure-acp.json"), JSON.stringify(await peer.diagnostics(), null, 2));
+      if (group) await writeFile(path.join(world.evidence, "failure-acp.json"), JSON.stringify(await group.diagnostics(), null, 2));
       // The success path already closes strictly. Keep draining other resources after a failure.
-      await peer?.close().catch(() => {});
+      await group?.close().catch(() => {});
       if (proxy) { await writeFile(path.join(world.evidence, "failure-proxy.json"), JSON.stringify(proxy.snapshot(currentRun), null, 2)); await proxy.close(); }
       await closeUpstream();
     }

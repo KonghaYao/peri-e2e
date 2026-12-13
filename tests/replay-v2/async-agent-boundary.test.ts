@@ -12,10 +12,11 @@ describe("B10–B12 actual TurnDone, continuation cancellation and process resta
   it("B10 [slow] child completion after the actual 120 second handoff TurnDone starts a fresh automatic execution", { timeout: 240_000 }, async () => {
     let actors: AgentIdentities;
     const child = identity("worker", "reason:1");
+    const spawns = [delegate("B10-spawn", "B10_WAIT_BEYOND_PARENT_TURN", true)];
     await runReplayScenario({ id: "B10", title: "真实 120 秒 bounded handoff TurnDone 后 child 回调无需用户新输入", configVersion: CONFIG_VERSION, requestTimeoutMs: 180_000,
       configure: configureBackground,
       upstream: async () => backgroundProvider((call, body) => {
-        if (call.owner === "root" && call.execution === "turn-1" && call.call === "reason:1") return tools(delegate("B10-spawn", "B10_WAIT_BEYOND_PARENT_TURN", true));
+        if (call.owner === "root" && call.execution === "turn-1" && call.call === "reason:1") return tools(...spawns);
         if (call.owner === "root" && call.execution === "turn-1" && call.call === "reason:2") return text("B10_PARENT_WAITING_FOR_HANDOFF");
         if (call.owner === "worker" && call.call === "reason:1") return tools(write("B10-write", "b10-after-turn.txt", "B10_AFTER_TURN_DONE\n"));
         if (call.owner === "worker" && call.call === "reason:2") return text("B10_CHILD_FINISHED_AFTER_TURN_DONE");
@@ -27,7 +28,7 @@ describe("B10–B12 actual TurnDone, continuation cancellation and process resta
       }),
       runOptions(ctx) { const built = options(ctx, [{ tool: "B10-spawn", alias: "worker", background: true }], [child]); actors = built.actors; return built.proxy; },
       async run(ctx) {
-        const acp = await startBackgroundAcp(ctx, actors);
+        const acp = await startBackgroundAcp(ctx, actors, spawns);
         let primaryFailure: unknown;
         try {
           const first = await acp.enqueue("turn-1", "Execute B10 without any second user prompt.", "00000000-0000-0000-0000-000000001001");
@@ -60,10 +61,11 @@ describe("B10–B12 actual TurnDone, continuation cancellation and process resta
   it("B11 cancelling the automatic continuation suppresses later automatic wakes until explicit user input", async () => {
     let actors: AgentIdentities;
     const first = identity("first", "reason:1"), second = identity("second", "reason:1"), parent = rootCall("reason:2"), continuation = rootCall("reason:1", "continuation");
+    const spawns = [delegate("B11-first", "B11_FIRST_WORK", true), delegate("B11-second", "B11_SECOND_WORK", true)];
     await runReplayScenario({ id: "B11", title: "停止自动续跑后晚到 child 不复活父回合，显式输入后只消费一次", configVersion: CONFIG_VERSION,
       configure: configureBackground,
       upstream: async () => backgroundProvider((call, body) => {
-        if (call.owner === "root" && call.execution === "turn-1" && call.call === "reason:1") return tools(delegate("B11-first", "B11_FIRST_WORK", true), delegate("B11-second", "B11_SECOND_WORK", true));
+        if (call.owner === "root" && call.execution === "turn-1" && call.call === "reason:1") return tools(...spawns);
         if (call.owner === "root" && call.execution === "turn-1" && call.call === "reason:2") return text("B11_FORBIDDEN_CANCELLED_PARENT_TAIL");
         if (["first", "second"].includes(call.owner) && call.call === "reason:1") return tools(write(`B11-write-${call.owner}`, `b11-${call.owner}.txt`, `B11_${call.owner}_FILE\n`));
         if (["first", "second"].includes(call.owner) && call.call === "reason:2") return text(`B11_${call.owner}_REPORT`);
@@ -79,7 +81,7 @@ describe("B10–B12 actual TurnDone, continuation cancellation and process resta
       runOptions(ctx) { const built = options(ctx, [{ tool: "B11-first", alias: "first", background: true }, { tool: "B11-second", alias: "second", background: true }],
         [first, second, parent, continuation]); actors = built.actors; return built.proxy; },
       async run(ctx) {
-        const acp = await startBackgroundAcp(ctx, actors);
+        const acp = await startBackgroundAcp(ctx, actors, spawns);
         let primaryFailure: unknown;
         try {
           const initial = await acp.enqueue("turn-1", "Execute B11 first turn.", "00000000-0000-0000-0000-000000001101");

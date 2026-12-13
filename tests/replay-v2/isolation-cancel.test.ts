@@ -4,6 +4,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { runReplayScenario } from "../../helpers/llm-replay-suite.js";
 import { replayEnvironment, startReplaySessionPeers } from "../../helpers/llm-replay-tui.js";
+import { cancelParams, completions, queuedRequest, stopReasons } from "../../helpers/llm-replay-acp.js";
 
 const PREFIX_A = "I03_A_VISIBLE_BEFORE_CANCEL";
 const FORBIDDEN_A = "I03_A_FORBIDDEN_LATE_SUFFIX";
@@ -103,12 +104,7 @@ describe("I03 — one cancelled session does not cancel its peer or its next exe
           let requestId: string | undefined;
           await expect.poll(() => {
             assertHealthy();
-            const starts = notifications.slice(offset)
-              .filter((message) => message.method === "peri/agent_event" && message.params?.sessionId === ctx.sessionIds[alias])
-              .map((message) => JSON.parse(message.params.event_json))
-              .filter((value) => value.type === "user_input_run_started" && value.value.generation === initial.generation);
-            expect(starts.length).toBeLessThanOrEqual(1);
-            requestId = starts[0]?.value.request_id;
+            requestId = queuedRequest(notifications.slice(offset), ctx.sessionIds[alias]!, initial.generation);
             return requestId;
           }, { timeout: 30_000 }).toBeTypeOf("string");
           return { alias, inputId, generation: initial.generation as string, requestId: requestId! };
@@ -117,8 +113,7 @@ describe("I03 — one cancelled session does not cancel its peer or its next exe
         const waitDone = async (attempt: Attempt, stopReason: "cancelled" | "end_turn") => {
           await expect.poll(() => {
             assertHealthy();
-            return eventsFor(attempt.alias).filter((message) => message.method === "peri/agent_event_done"
-              && message.params?.requestId === attempt.requestId).map((message) => message.params.stopReason);
+            return stopReasons(notifications, ctx.sessionIds[attempt.alias]!, attempt.requestId);
           }, { timeout: 30_000 }).toEqual([stopReason]);
           await expect.poll(async () => {
             const current = await snapshot(attempt.alias);
@@ -138,19 +133,19 @@ describe("I03 — one cancelled session does not cancel its peer or its next exe
           expect(textFor("B")).not.toContain(DONE_B);
           expect(ctx.proxy.snapshot(ctx.runId).calls.filter((call: any) => call.state === "streaming")).toHaveLength(2);
 
-          peer.notify("session/cancel", { sessionId: ctx.sessionIds.A, generation: firstA.generation, requestId: firstA.requestId });
+          peer.notify("session/cancel", cancelParams(ctx.sessionIds.A!, firstA));
           await waitDone(firstA, "cancelled");
           await ctx.proxy.waitFor(ctx.runId, (state: any) => state.calls.some((call: any) => call.identity.owner === "A"
             && call.identity.execution === "turn-1" && call.terminal === "client_abort"), { timeout: 30_000 });
           expect((await snapshot("B")).activeRequestId).toBe(firstB.requestId);
-          expect(eventsFor("B").filter((message) => message.method === "peri/agent_event_done")).toEqual([]);
+          expect(stopReasons(notifications, ctx.sessionIds.B!)).toEqual([]);
           ctx.observe("A_cancel_did_not_cancel_B", { a: firstA, b: firstB, proxy: ctx.proxy.snapshot(ctx.runId) });
 
           const secondA = await enqueue("A", "turn-2", "I03_START_NEW_A", "00000000-0000-0000-0000-000000000303");
           expect(secondA.requestId).not.toBe(firstA.requestId);
           await ctx.run.waitReached(identity("A", "turn-2"), { timeout: 30_000 });
           // An old targeted Stop arrives after the replacement execution has started.
-          peer.notify("session/cancel", { sessionId: ctx.sessionIds.A, generation: firstA.generation, requestId: firstA.requestId });
+          peer.notify("session/cancel", cancelParams(ctx.sessionIds.A!, firstA));
           // The ordered snapshot roundtrip acknowledges that the notification was processed.
           expect((await snapshot("A")).activeRequestId).toBe(secondA.requestId);
           expect((await snapshot("B")).activeRequestId).toBe(firstB.requestId);
@@ -183,8 +178,8 @@ describe("I03 — one cancelled session does not cancel its peer or its next exe
           ctx.observe("isolated_completion", { calls, notifications });
           await group.close(); peersClosed = true;
           const completionOrder = (left: string[], right: string[]) => JSON.stringify(left).localeCompare(JSON.stringify(right));
-          expect(notifications.filter((message) => message.method === "peri/agent_event_done")
-            .map((message) => [message.params.sessionId, message.params.requestId, message.params.stopReason]).sort(completionOrder)).toEqual([
+          expect(completions(notifications)
+            .map(end => [end.sessionId, end.requestId, end.stopReason]).sort(completionOrder)).toEqual([
             [ctx.sessionIds.A!, firstA.requestId, "cancelled"],
             [ctx.sessionIds.A!, secondA.requestId, "end_turn"],
             [ctx.sessionIds.B!, firstB.requestId, "end_turn"],

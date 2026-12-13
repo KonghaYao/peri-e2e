@@ -5,9 +5,11 @@ import { runReplayScenario } from "../../helpers/llm-replay-suite.js";
 import { agentProvider, expectResult, resultText, text, tool, tools, type Reply } from "./agents-fixture.js";
 import { shellAcp } from "./async-shell-acp.js";
 import {
-  ShellBindings, absent, assertExited, assertStartedOnce, configureShell, fileReady,
+  ShellBindings, type ShellSpec, absent, assertExited, assertStartedOnce, configureShell, fileReady,
   gatedCommand, processExists, releaseShell, requestText, resultFromBody, shellCall, startShellTui,
 } from "./async-shell-fixture.js";
+
+const background = ({ id, command }: ShellSpec) => tool(id, "Bash", { command, run_in_background: true });
 
 it("H07 another session cannot cancel an owned shell; both owners still finish and restore isolated TUI histories", { timeout: 150_000 }, async () => {
   const specs = ["A", "B"].map(alias => ({ id: `H07-${alias}`, alias, command: gatedCommand(`h07-${alias}`, `printf 'H07_${alias}_REAL_OUTPUT\\n'; printf '${alias}\\n' > h07-${alias}.result`) }));
@@ -17,7 +19,7 @@ it("H07 another session cannot cancel an owned shell; both owners still finish a
     upstream: async () => agentProvider((call, body): Reply => {
       const alias = call.owner; const other = alias === "A" ? "B" : "A"; const spec = specs.find(item => item.alias === alias)!;
       expect(requestText(body)).not.toContain(`H07_${other}_REAL_OUTPUT`);
-      if (call.execution === "start" && call.call === "reason:1") return tools(tool(spec.id, "Bash", { command: spec.command, run_in_background: true }));
+      if (call.execution === "start" && call.call === "reason:1") return tools(background(spec));
       if (call.execution === "start" && call.call === "reason:2") { expectResult(body, spec.id, "Background task started:"); return text(`H07_${alias}_WAITING`); }
       if (call.execution === "start" && call.call === "reason:3") {
         const result = resultFromBody(body, binding.task(alias))!; expect(result.state).toBe("succeeded");
@@ -31,7 +33,8 @@ it("H07 another session cannot cancel an owned shell; both owners still finish a
     }),
     runOptions(ctx) { binding = new ShellBindings(ctx, specs); return { onRequest: binding.onRequest }; },
     async run(ctx) {
-      const acp = await shellAcp(ctx); let closed = false;
+      const acp = await shellAcp(ctx, Object.fromEntries(specs.map(spec => [spec.alias, [background(spec)]])));
+      let closed = false;
       try {
         for (const alias of ["A", "B"]) { await acp.enqueue(alias, "start", `Start session ${alias}'s H07 shell.`); await acp.suspended(alias, `H07_${alias}_WAITING`); }
         const pids = await Promise.all(["A", "B"].map(async alias => Number(await fileReady(ctx, `h07-${alias}.pid`))));
@@ -76,7 +79,7 @@ it("H08 shell completion while the next user turn is busy joins that turn once w
   await runReplayScenario({ id: "H08", title: "下一用户回合进行中时 Shell 完成，通知恰好一次合入活动执行", configVersion: "shell-busy-turn-1",
     configure: configureShell,
     upstream: async () => agentProvider((call, body): Reply => {
-      if (call.execution === "start" && call.call === "reason:1") return tools(tool(spec.id, "Bash", { command, run_in_background: true }));
+      if (call.execution === "start" && call.call === "reason:1") return tools(background(spec));
       if (call.execution === "start" && call.call === "reason:2") { expectResult(body, spec.id, "Background task started:"); return text("H08_PARENT_IDLE"); }
       if (call.execution === "start" && call.call === "reason:3") {
         expect(resultFromBody(body, binding.task("h08"))).toBeUndefined();
@@ -91,7 +94,7 @@ it("H08 shell completion while the next user turn is busy joins that turn once w
     }),
     runOptions(ctx) { binding = new ShellBindings(ctx, [spec]); return { onRequest: binding.onRequest, gates: [{ identity: shellCall("reason:3", "start"), afterBytes: 0 }] }; },
     async run(ctx) {
-      const acp = await shellAcp(ctx); let closed = false;
+      const acp = await shellAcp(ctx, { root: [background(spec)] }); let closed = false;
       try {
         await acp.enqueue("root", "start", "Start H08 background process."); await acp.suspended("root", "H08_PARENT_IDLE");
         const pid = Number(await fileReady(ctx, "h08.pid")); expect(await processExists(pid)).toBe(true);
@@ -127,13 +130,13 @@ it("H10 closing the owning session reaps Shells; reloading its store does not re
   await runReplayScenario({ id: "H10", title: "关闭会话清理后台进程，重载独立 session store 不复活旧 Shell", configVersion: "shell-close-restart-1",
     configure: configureShell,
     upstream: async () => agentProvider((call, body): Reply => {
-      if (call.execution === "start" && call.call === "reason:1") return tools(tool(spec.id, "Bash", { command, run_in_background: true }));
+      if (call.execution === "start" && call.call === "reason:1") return tools(background(spec));
       if (call.execution === "start" && call.call === "reason:2") { expectResult(body, spec.id, "Background task started:"); return text("H10_HISTORY_BEFORE_CLOSE"); }
       throw new Error(`unexpected H10 resurrection or wake ${JSON.stringify(call)}`);
     }),
     runOptions(ctx) { binding = new ShellBindings(ctx, [spec]); return { onRequest: binding.onRequest }; },
     async run(ctx) {
-      const acp = await shellAcp(ctx); let closed = false;
+      const acp = await shellAcp(ctx, { root: [background(spec)] }); let closed = false;
       try {
         await acp.enqueue("root", "start", "Start H10 shell, then close the owning session."); await acp.suspended("root", "H10_HISTORY_BEFORE_CLOSE");
         const pid = Number(await fileReady(ctx, "h10.pid")); expect(await processExists(pid)).toBe(true);

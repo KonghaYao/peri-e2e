@@ -26,6 +26,7 @@ import { buildPeriForE2e } from "../../helpers/build.js";
  */
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { spawn } from "node:child_process";
+import { initializeReplay, queuedRequest, stopReasons } from "../../helpers/llm-replay-acp.js";
 import { startStdioAcpFixture } from "../../helpers/stdio-acp-fixture.js";
 import {
   FX_AGENT,
@@ -84,6 +85,18 @@ interface StdioRun {
   diagnostics: string;
 }
 
+// Agent starts asynchronously. Match its receipt to the completion actually
+// delivered to the parent, not the identical plain reply produced by the parent.
+function childReplyDelivered(world: World) {
+  const taskId = collectToolResults(world).filter(result => !result.isError)
+    .map(result => /Background task (bg-[a-f0-9-]+) started/.exec(result.text)?.[1]).find(Boolean);
+  return !!taskId && world.requests.some(({ isMain, body }) => isMain &&
+    body?.messages?.some((message: any) => message.role === "user" &&
+      Array.isArray(message.content) && message.content.some((block: any) =>
+        block.type === "text" && block.text.includes('source="subagent" kind="completed"') &&
+        block.text.includes(taskId) && block.text.includes(MODEL_REPLY))));
+}
+
 /** stdio ACP 路径：真实 binary，`peri acp --cwd`，initialize → session/new → prompt。 */
 async function runStdio(
   world: World,
@@ -92,6 +105,8 @@ async function runStdio(
 ): Promise<StdioRun> {
   const serverRequests: StdioRun["serverRequests"] = [];
   const commandSnapshots: string[][] = [];
+  let sessionId: string | undefined;
+  const states: Array<{ method?: string; params?: any }> = [];
   const fixture = await startStdioAcpFixture({
     binary: PERI_BIN,
     cwd: world.work,
@@ -99,6 +114,7 @@ async function runStdio(
     env: isolatedEnv(world),
     onNotification(message) {
       if (message.method === "session/update") {
+        if (message.params?.update?.sessionUpdate === "state_update") states.push(message);
         const commands = message.params?.update?.availableCommands;
         if (Array.isArray(commands)) {
           commandSnapshots.push(commands.map((command: any) => command.name));
@@ -110,12 +126,19 @@ async function runStdio(
     },
     handleServerRequest(message) {
       if (message.method === "session/request_permission") {
-        const outcome =
-          permission === "approve"
-            ? { outcome: "selected", optionId: "allow_once" }
-            : permission === "reject"
-              ? { outcome: "selected", optionId: "reject_once" }
-              : { outcome: "cancelled" };
+        // Tool admission precedes the separate, content-bound MCP activation.
+        const subject = message.params?.subject;
+        const call = subject?.toolCall;
+        const input = call?.rawInput;
+        const invited = call?.name === "Agent" && input?.subagent_type === `mcp__${FX_SERVER}__${FX_AGENT}`
+          && input?.prompt === SUBAGENT_PROMPT;
+        const activation = call?.name === "MCP Agent activation"
+          && input?.uri?.includes(`agent://remote/${FX_AGENT}`);
+        const known = sessionId && message.params?.sessionId === sessionId
+          && subject?.type === "tool_call" && permission !== "none" && (invited || activation);
+        const outcome = known
+          ? { outcome: "selected", optionId: activation && permission === "reject" ? "reject_once" : "allow_once" }
+          : { outcome: "cancelled" };
         return { result: { outcome } };
       }
       return {
@@ -124,20 +147,12 @@ async function runStdio(
     },
   });
   try {
-    const initialize = await fixture.call("initialize", {
-      protocolVersion: 1,
-      clientCapabilities: {
-        _meta: { "peri.userInputQueue": true },
-      },
-    }, 30_000);
-    expect(initialize.result?.protocolVersion, "initialize 应答 protocolVersion").toBe(1);
-    expect(initialize.result?.agentCapabilities?._meta?.["peri.userInputQueue"],
-      "initialize must negotiate the actual user input queue capability before session/new",
-    ).toBe(true);
+    await initializeReplay(fixture);
     const created = await fixture.call("session/new", { cwd: world.work }, 60_000);
-    const sessionId = created.result?.sessionId as string;
+    sessionId = created.result?.sessionId as string;
     expect(sessionId, "session/new 返回 sessionId").toBeTruthy();
-    await new Promise((resolve) => setTimeout(resolve, 1200));
+    const snapshot = await fixture.call("session/input/snapshot", { sessionId });
+    expect(snapshot.error).toBeUndefined();
     const response = await fixture.call("session/prompt", {
       sessionId,
       prompt: [{ type: "text", text: prompt }],
@@ -149,7 +164,14 @@ async function runStdio(
     expect(serverRequests.every((request) => request.method === "session/request_permission"),
       "当前 ACP 不得请求旧 SDK 执行准入或其他未支持的反向方法",
     ).toBe(true);
-    await new Promise((resolve) => setTimeout(resolve, 500));
+    expect(response.result?.messageId).toBeTypeOf("string");
+    await expect.poll(() => {
+      const request = queuedRequest(states, sessionId!, snapshot.result.generation);
+      return request ? stopReasons(states, sessionId!, request) : [];
+    }, { timeout: 180_000 }).toEqual(["end_turn"]);
+    if (permission === "approve") {
+      await expect.poll(() => childReplyDelivered(world), { timeout: 30_000 }).toBe(true);
+    }
     const closed = await fixture.call("session/close", { sessionId }, 60_000);
     expect(closed.error, "session/close 必须正常结清当前会话").toBeUndefined();
     const exitCode = await fixture.close();
@@ -256,11 +278,12 @@ describe("workspace MCP resources：真实二进制验收（print / stdio）", (
 
     // 批准面：session/request_permission（内容绑定批准；stdio ACP 可编程裁决）
     const permission = approvedRun.serverRequests.find(
-      (request) => request.method === "session/request_permission",
+      (request) => request.method === "session/request_permission"
+        && request.params?.subject?.toolCall?.name === "MCP Agent activation",
     );
     expect(permission, "批准面必须到达客户端").toBeTruthy();
-    expect(permission!.params?.toolCall?.title).toBe("MCP Agent activation");
-    expect(permission!.params?.toolCall?.rawInput?.uri).toContain(`agent://remote/${FX_AGENT}`);
+    expect(permission!.params?.subject?.toolCall?.title).toBe("MCP Agent activation");
+    expect(permission!.params?.subject?.toolCall?.rawInput?.uri).toContain(`agent://remote/${FX_AGENT}`);
     // 激活读取：fixture 收到 agent 定义 resources/read（批准前的激活读取，如实登记：
     // mcp_activation 先 activate（读定义）再向客户端发批准请求）。
     const approvedWire = await fixtureWireLines(approved.fixtureLog);
@@ -277,21 +300,22 @@ describe("workspace MCP resources：真实二进制验收（print / stdio）", (
       JSON.stringify(subagentRequest!.body.messages).includes(SUBAGENT_PROMPT),
       "子代理请求携带任务文本",
     ).toBe(true);
-    // 父会话收到成功 tool_result（子代理回执：child_thread_id + 子代理回复文本）
+    // 先确认异步启动回执，再核对同一任务的完成通知。
     const approvedResults = collectToolResults(approved);
     expect(
       approvedResults.some((result) => !result.isError && result.text.includes("child_thread_id")),
       "批准后父会话收到子代理成功回执",
     ).toBe(true);
     expect(
-      approvedResults.some((result) => !result.isError && result.text.includes(MODEL_REPLY)),
+      childReplyDelivered(approved),
       "子代理运行结果（模型回复）回传父会话",
     ).toBe(true);
 
     const rejected = await world({ toolPlan });
     const rejectedRun = await runStdio(rejected, "please delegate", "reject");
     expect(
-      rejectedRun.serverRequests.some((request) => request.method === "session/request_permission"),
+      rejectedRun.serverRequests.some((request) => request.method === "session/request_permission"
+        && request.params?.subject?.toolCall?.name === "MCP Agent activation"),
       "拒绝路径同样先到达批准面",
     ).toBe(true);
     // 拒绝后不启动：无子代理请求
