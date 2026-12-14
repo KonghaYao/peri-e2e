@@ -116,6 +116,7 @@ cassette `formatVersion` 为 2 时，请求正文不再各存一份完整 system
 - U04 fresh tail 的提示词正文拆分是一次性迁移：`node scripts/migrate-prompt-source.mjs` 默认 dry-run，要求录制 tail 中的正文与 `PERI_SOURCE_ROOT` 当前字节逐字一致且位置唯一，并证明 raw/canonical/response 哈希不变后才在 `--apply` 时替换 world 与 cassette `worldRefs`。
 - 历史 cassette 里完全字面量的 stub 用 `npm run e2e:replay:migrate-refs -- --dry-run` 迁移。脚本逐条断言 raw/canonical/response 三类字节等价，只允许 world 新增 leaf/recipe，响应文件原样复制；迁移与替换都在 staging 中完成并支持回滚。
 - 遗留的整体工具数组 leaf（`tools.sha256.*`）用 `node scripts/migrate-tool-leaves.mjs --write` 迁移为 `tools.anthropic.*` recipe；脚本只允许旧 leaf 与 recipe 在 Bash description 上不同，并同步更新 stub 哈希、seal 文件哈希与 `requestMeta`，默认 dry-run。
+- 源派生 leaf 经 `world:sync` 变化后，cassette 里仍记录同步前 world 派生值的 stub 用 `node scripts/reanchor-source-leaves.mjs` 重锚：默认 dry-run，`--apply` 才写盘；脚本用 `--baseline-ref`（默认同步前提交）重建旧 world，逐条证明录制 `rawSha256`/`canonicalSha256` 等于旧 world 渲染值，且只允许 `isSyncedWorldLeaf` 变化并与当前 Peri 源等值、stub 引用结构不变，然后用当前 world 重算 stub 的 `rawBytes`/`rawSha256`/`canonicalSha256` 与 seal 的 `requestMeta`，响应字节与 stub 字面量不变；可重复执行，已锚定项不再改写。
 - `e2e:replay:record` 必须基于已封存的共享 world（缺失时先 `world:sync`）。录制使用 `.lock-world` 串行化，结束时先校验 staging world 与 cassette，再原子替换 world、最后发布 cassette；新 stub 出现 literal 或 block0 落到 `sys.sha256.*` 会直接失败。同内容重复录制不会改写 world。
 - `e2e:replay:verify` 默认 `--drift-policy=strict`：任何 worldDrift 都失败。CI 使用 `--drift-policy=source-anchored --peri-root <peri>`，只放行 `world-mapping.mjs` 中映射且当前 world 字节与源派生字节完全相等的 leaf；其余映射差异或未映射差异仍失败。报告中的 `approvedDrift` 列出录制哈希、当前哈希与源哈希。
 
