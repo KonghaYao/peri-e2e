@@ -1,7 +1,7 @@
 {
   "v": 2,
-  "rawBytes": 85654,
-  "rawSha256": "9d2add237f9d638808366e4c3c49d19130d04c4cff3af8b9ddabd54f7224a104",
+  "rawBytes": 85645,
+  "rawSha256": "3652e9c48d948a4d6c9c106bbb08a3bfb983bf18c0edba618dbf4d31d7dcbf32",
   "parts": [
     "{\"model\":\"fixture-model\",\"max_tokens\":32000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Run H03 background shell.\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"<system-reminder version=\\\"1\\\" category=\\\"capability\\\" source=\\\"mcp\\\" kind=\\\"connection_summary\\\" severity=\\\"info\\\" delivery=\\\"configurable\\\" audiences=\\\"[&quot;model&quot;,&quot;tui&quot;,&quot;diagnostics&quot;]\\\" summary=\\\"&quot;MCP: 1 connected, 0 failed, 0 disabled&quot;\\\" metadata=\\\"{}\\\">MCP: 1 connected, 0 failed, 0 disabled\\n- peri (connected, 21 tools)\\n\\n已直接注入的 system MCP 工具按原始名称调用；其余 MCP 工具经 tool search 发现，名称格式为 mcp__&lt;server&gt;__&lt;tool&gt;。</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"H03-bash\",\"name\":\"Bash\",\"input\":{\"command\":\"printf '%s\\\\n' \\\"$$\\\" > h03.pid; printf 'started\\\\n' >> h03.starts; for i in {1..6000}; do [ -f h03.release ] && break; sleep 0.01; done; [ -f h03.release ] || exit 70; cat payload.txt; printf 'H03_ACTUAL_STDERR\\\\n' >&2; printf 'H03_SIDE_EFFECT\\\\n' > h03.result; exit 0\",\"run_in_background\":true}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"id\":\"H03-bash\",\"tool_use_id\":\"H03-bash\",\"content\":[{\"type\":\"text\",\"text\":\"Background task started: mcp-01a1eddc-a7f8-7ed0-be19-eb1f4d198a00. Its completion result will be delivered to the initiating session when it arrives; the delivered result is recorded at that point.\\n[Execution status: running, task_id: mcp-01a1eddc-a7f8-7ed0-be19-eb1f4d198a00]\"}],\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":",
     {
@@ -19,5 +19,5 @@
     },
     "}"
   ],
-  "canonicalSha256": "ce72ce1d7a3fe091c45dd1171c18e30db194da0ac3094022503f76fffe5d26a7"
+  "canonicalSha256": "9c569b2822e95b7ea5fbb9e1a3b9bb5e83b90155989decf9d2b4ab25514291aa"
 }
