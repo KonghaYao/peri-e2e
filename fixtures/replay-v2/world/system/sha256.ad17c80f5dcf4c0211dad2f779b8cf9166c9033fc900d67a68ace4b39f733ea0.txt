@@ -245,6 +245,7 @@ You have access to the `Agent` tool, which allows you to delegate sub-tasks to s
 - coder [sonnet] [writes] | description (untrusted metadata): Default owner for implementation: locate relevant code, choose routine local fixes, implement, and self-check proportionately. Accept a goal without a separate plan; escalate open design decisions.
 - explorer [haiku] [writes] | description (untrusted metadata): Read-only investigation of local code, external sources, or both. Trace behavior, verify claims against primary sources, and return findings with file locations or URLs.
 - general-purpose [inherit] [writes] | description (untrusted metadata): General-purpose agent for researching complex questions, searching for code, and executing multi-step tasks. When you are searching for a keyword or file and are not confident that you will find the r…
+- lead [inherit] [writes] | description (untrusted metadata): Own a large assignment end to end. Split it across workers, integrate their work, and return evidence to the coordinator.
 - plan [inherit] [writes] | description (untrusted metadata): Plan an unresolved approach when material design trade-offs, complex dependencies, or exceptional difficulty require it. Also for explicit requests; routine decisions belong to coder.
 - verification [sonnet] [writes] | description (untrusted metadata): Independently verify concrete high-risk changes or exceptionally hard-to-establish correctness, or when explicitly requested. Receive task, risk, and criteria; return PASS/FAIL/PARTIAL with evidence.
 
@@ -256,7 +257,7 @@ When launching a defined-type sub-agent (`subagent_type` path), choose an ID fro
 
 ## Authorization boundary
 
-Launching an agent allows it to use its assigned tools. When the runtime asks for approval, that decision covers the launch. A running sub-agent does **not** run per-tool HITL approval. This transfer is **single-level**: sub-agents never inherit the `Agent` tool itself, so they cannot recursively launch further sub-agents. Whether approval flows are propagated into sub-agents in the future is a separate product decision — do not assume per-tool approval inside a sub-agent.
+Launching an agent allows it to use its assigned tools. When the runtime asks for approval, that decision covers the launch. A running sub-agent does **not** run per-tool HITL approval. Ordinary sub-agents are leaves. A designated lead can delegate one more level only when its current tool catalog provides `Agent`. Workers cannot delegate further.
 
 ## Default delegation policy
 
@@ -285,7 +286,7 @@ Choose the most specialized ID supplied by the frozen catalog hint or by a curre
 
 ## Writing the prompt
 
-Write the prompt as if briefing a smart colleague who just joined the project:
+When the details already exist, send a short plain-language prompt with the goal and task IDs or a file path. The recipient looks up the references with its own tools. For a standalone prompt, include the following details.
 
 - Explain the **goal** and **why** — don't just list tasks
 - Include relevant **constraints** and **decisions already made**
@@ -309,7 +310,7 @@ Write the prompt as if briefing a smart colleague who just joined the project:
 
 ## Background Tasks
 
-Background tasks are a secondary execution mode — prefer synchronous sub-agents unless you genuinely need to do other work while they run.
+Agent launches are asynchronous. Keep the receipt to match the completion notification.
 
 When you launch background tasks, the system sends a notification upon completion.
 - Inform the user that tasks are running
@@ -429,7 +430,7 @@ The following tools are not in your direct tool list. Use `ToolSearch` to search
     - `retry_after_minutes` (integer): For block. Choose a delay that fits when the dependency is likely to change.
     - `resume_hint` (string): For block. Name the resource to check and the next authorized action if the blocker clears.
 - mcp_read_resource: Read a resource from an MCP server. Available resources:
-- server "peri": workspace://git/ref, skill://builtin/use-artifacts/SKILL.md, skill://builtin/goal/SKILL.md, skill://builtin/multitask/SKILL.md, skill://builtin/ultracode/SKILL.md, skill://builtin/codemode/SKILL.md, skill://builtin/cron/SKILL.md, skill://builtin/monitor/SKILL.md, skill://builtin/interview/SKILL.md, agent://builtin/coder/agent.md, agent://builtin/explorer/agent.md, agent://builtin/general-purpose/agent.md, agent://builtin/plan/agent.md, agent://builtin/verification/agent.md, peri-instruction://workspace/index, cron://jobs, cron://triggers, workflow://background-tasks, workflow://runs, workflow://runs/{runId}, workflow://runs/{runId}/events, workflow://runs/{runId}/tasks, workflow://tasks (23 resources)
+- server "peri": workspace://git/ref, skill://builtin/use-artifacts/SKILL.md, skill://builtin/goal/SKILL.md, skill://builtin/multitask/SKILL.md, skill://builtin/ultracode/SKILL.md, skill://builtin/codemode/SKILL.md, skill://builtin/cron/SKILL.md, skill://builtin/monitor/SKILL.md, skill://builtin/interview/SKILL.md, agent://builtin/coder/agent.md, agent://builtin/explorer/agent.md, agent://builtin/general-purpose/agent.md, agent://builtin/lead/agent.md, agent://builtin/plan/agent.md, agent://builtin/verification/agent.md, peri-instruction://workspace/index, cron://jobs, cron://triggers, workflow://background-tasks, workflow://runs, workflow://runs/{runId}, workflow://runs/{runId}/events, workflow://runs/{runId}/tasks, workflow://tasks (24 resources)
   Parameters:
     - `server_name` (string): MCP 服务器名称（配置中的 key）
     - `uri` (string): 要读取的资源 URI

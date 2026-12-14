@@ -1,7 +1,7 @@
 {
   "v": 2,
-  "rawBytes": 85465,
-  "rawSha256": "fc2e067cda98a837b4a0d79d11903dd346a6dcce631a1056cc9445b2e67dc50f",
+  "rawBytes": 85681,
+  "rawSha256": "f6c3db4bf9b7ef56c14a2d97fa7cab8051afc418f9b1de6307d476e12e5ead7b",
   "parts": [
     "{\"model\":\"fixture-model\",\"max_tokens\":32000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Run H04 background shell.\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"<system-reminder version=\\\"1\\\" category=\\\"capability\\\" source=\\\"mcp\\\" kind=\\\"connection_summary\\\" severity=\\\"info\\\" delivery=\\\"configurable\\\" audiences=\\\"[&quot;model&quot;,&quot;tui&quot;,&quot;diagnostics&quot;]\\\" summary=\\\"&quot;MCP: 1 connected, 0 failed, 0 disabled&quot;\\\" metadata=\\\"{}\\\">MCP: 1 connected, 0 failed, 0 disabled\\n- peri (connected, 21 tools)\\n\\n已直接注入的 system MCP 工具按原始名称调用；其余 MCP 工具经 tool search 发现，名称格式为 mcp__&lt;server&gt;__&lt;tool&gt;。</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"H04-bash\",\"name\":\"Bash\",\"input\":{\"command\":\"printf '%s\\\\n' \\\"$$\\\" > h04.pid; printf 'started\\\\n' >> h04.starts; for i in {1..6000}; do [ -f h04.release ] && break; sleep 0.01; done; [ -f h04.release ] || exit 70; printf 'H04_ACTUAL_STDOUT\\\\n'; printf 'H04_ACTUAL_STDERR\\\\n' >&2; printf 'H04_SIDE_EFFECT\\\\n' > h04.result; exit 0\",\"run_in_background\":false,\"timeout\":1}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"id\":\"H04-bash\",\"tool_use_id\":\"H04-bash\",\"content\":[{\"type\":\"text\",\"text\":\"Background task started: mcp-01a1eddc-bc02-7870-b79a-6c887421aee5. Its completion result will be delivered to the initiating session when it arrives; the delivered result is recorded at that point.\\n[Execution status: running, task_id: mcp-01a1eddc-bc02-7870-b79a-6c887421aee5]\"}],\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":",
     {
@@ -19,5 +19,5 @@
     },
     "}"
   ],
-  "canonicalSha256": "2624a7191379896a871ebc7ae8276764e2ff5625030578003f6205094273a8e8"
+  "canonicalSha256": "3d01dccc38da6fafd493063bcb0e5b6ca8aa3f5e15f59c6108a9d0467ed97e2b"
 }

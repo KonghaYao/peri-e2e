@@ -1,7 +1,7 @@
 {
   "v": 2,
-  "rawBytes": 85543,
-  "rawSha256": "1ad4ab1f0333dacbde6198673a3748da840f7b96106756ec3bf5c90ed4ff65bf",
+  "rawBytes": 85759,
+  "rawSha256": "44ac3f491691ad2b59e29da149e34cf26ee0c1107af7a8bef93a258481cd5d46",
   "parts": [
     "{\"model\":\"fixture-model\",\"max_tokens\":32000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Execute B10 without any second user prompt.\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"<system-reminder version=\\\"1\\\" category=\\\"capability\\\" source=\\\"mcp\\\" kind=\\\"connection_summary\\\" severity=\\\"info\\\" delivery=\\\"configurable\\\" audiences=\\\"[&quot;model&quot;,&quot;tui&quot;,&quot;diagnostics&quot;]\\\" summary=\\\"&quot;MCP: 1 connected, 0 failed, 0 disabled&quot;\\\" metadata=\\\"{}\\\">MCP: 1 connected, 0 failed, 0 disabled\\n- peri (connected, 21 tools)\\n\\n已直接注入的 system MCP 工具按原始名称调用；其余 MCP 工具经 tool search 发现，名称格式为 mcp__&lt;server&gt;__&lt;tool&gt;。</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"B10-spawn\",\"name\":\"Agent\",\"input\":{\"prompt\":\"B10_WAIT_BEYOND_PARENT_TURN\",\"run_in_background\":true,\"subagent_type\":\"replay-worker\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"id\":\"B10-spawn\",\"tool_use_id\":\"B10-spawn\",\"content\":[{\"type\":\"text\",\"text\":\"Background task bg-01a1edd9-c124-7ff0-ac42-ea3d5bde6681 started. You will be notified when it completes. You can continue with other tasks in the meantime.\\nchild_thread_id: 01a1edd9-c124-7ff0-ac42-ea2fdeb27db3 (resume with Agent(resume_thread_id: 01a1edd9-c124-7ff0-ac42-ea2fdeb27db3))\\nWhile active, include a non-empty prompt to send supplemental instructions; omit prompt only when resuming a non-active thread.\"}],\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":",
     {
@@ -19,5 +19,5 @@
     },
     "}"
   ],
-  "canonicalSha256": "ef52dfa18cbbaa232d63744e2649c2bc91cf1e25616838e65aeeeaadd5930769"
+  "canonicalSha256": "2f3f5d16cbfe94a8795aed1b7f8633f52423dc04f2c5031186498a8602eedafe"
 }

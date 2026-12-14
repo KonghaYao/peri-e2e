@@ -1,7 +1,7 @@
 {
   "v": 2,
-  "rawBytes": 52417,
-  "rawSha256": "3d1438d872466806bdb9a9d575496090a6876b7ef311b2b5f8888c79d4e0577f",
+  "rawBytes": 52448,
+  "rawSha256": "c81b7c225745b76d3a6a6d3956ad39a51f3e2bd9f843ce8aee8c6a4f0034c3b6",
   "parts": [
     "{\"model\":\"fixture-model\",\"max_tokens\":32000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"A06_SHARED_FILE_CHILD\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"A06-child-write\",\"name\":\"Write\",\"input\":{\"content\":\"A06_CHILD_AFTER_PARENT\\n\",\"file_path\":\"a06-shared.txt\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"id\":\"A06-child-write\",\"tool_use_id\":\"A06-child-write\",\"content\":[{\"type\":\"text\",\"text\":\"Wrote 1 line a06-shared.txt\\n[Execution status: completed]\"}],\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":",
     {
@@ -19,5 +19,5 @@
     },
     "}"
   ],
-  "canonicalSha256": "aaa693bee6f86d4431d0af356738b63472843c68ce8dc18f3f281ba3c981afd8"
+  "canonicalSha256": "ee40278d6a78ec736bf580fa20a85a83b802686acbe8daa87a7c70677fe00392"
 }
