@@ -1,7 +1,7 @@
 {
   "v": 2,
-  "rawBytes": 86004,
-  "rawSha256": "8422bdb09d57b192f28b640e30d062c9eb1dc6f48df4c2adfb28363ca7a318fa",
+  "rawBytes": 87462,
+  "rawSha256": "071b97ded6c562bf71b86c7e531ac7b4f4c0452f8b9b155f282739096f9decd5",
   "parts": [
     "{\"model\":\"fixture-model\",\"max_tokens\":32000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"T02_BUSINESS_CASE\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"<system-reminder version=\\\"1\\\" category=\\\"capability\\\" source=\\\"mcp\\\" kind=\\\"connection_summary\\\" severity=\\\"info\\\" delivery=\\\"configurable\\\" audiences=\\\"[&quot;model&quot;,&quot;tui&quot;,&quot;diagnostics&quot;]\\\" summary=\\\"&quot;MCP: 1 connected, 0 failed, 0 disabled&quot;\\\" metadata=\\\"{}\\\">MCP: 1 connected, 0 failed, 0 disabled\\n- peri (connected, 21 tools)\\n\\n已直接注入的 system MCP 工具按原始名称调用；其余 MCP 工具经 tool search 发现，名称格式为 mcp__&lt;server&gt;__&lt;tool&gt;。</system-reminder>\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"t02-read-before\",\"name\":\"Read\",\"input\":{\"file_path\":\"/tmp/peri-wire-e2e-B44Wg2/work/config.txt\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"id\":\"t02-read-before\",\"tool_use_id\":\"t02-read-before\",\"content\":[{\"type\":\"text\",\"text\":\"     1\\tmode=old\\n     2\\tkeep=stable\\n     3\\t\\n[Execution status: completed]\"}],\"is_error\":false}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"t02-edit\",\"name\":\"Edit\",\"input\":{\"file_path\":\"/tmp/peri-wire-e2e-B44Wg2/work/config.txt\",\"new_string\":\"mode=new\",\"old_string\":\"mode=old\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"id\":\"t02-edit\",\"tool_use_id\":\"t02-edit\",\"content\":[{\"type\":\"text\",\"text\":\"Replaced 1 line to config.txt\\n[Execution status: completed]\"}],\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"t02-read-after\",\"name\":\"Read\",\"input\":{\"file_path\":\"/tmp/peri-wire-e2e-B44Wg2/work/config.txt\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"id\":\"t02-read-after\",\"tool_use_id\":\"t02-read-after\",\"content\":[{\"type\":\"text\",\"text\":\"     1\\tmode=new\\n     2\\tkeep=stable\\n     3\\t\\n[Execution status: completed]\"}],\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":",
     {
@@ -19,5 +19,5 @@
     },
     "}"
   ],
-  "canonicalSha256": "a1df10edb3b7ab2128f67ce6f170553603b34293fd66c1b6c5c0bbefe0f61b60"
+  "canonicalSha256": "0fb4e5ad48bf319a7bc4e5a9795d2eede51aa13c97eeedb1641ee6e6d2c80853"
 }

@@ -1,7 +1,7 @@
 {
   "v": 2,
-  "rawBytes": 86404,
-  "rawSha256": "ed7ac0dbe4871646f41897579535f1275a0ffb88ad48424f8ba290c33bcb28f5",
+  "rawBytes": 87862,
+  "rawSha256": "aa9d4ac5a829b61d6e1842f4d03b1aa8abcbfbe9215e115a053c10ff086e285e",
   "parts": [
     "{\"model\":\"fixture-model\",\"max_tokens\":32000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Execute A02.\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"<system-reminder version=\\\"1\\\" category=\\\"capability\\\" source=\\\"mcp\\\" kind=\\\"connection_summary\\\" severity=\\\"info\\\" delivery=\\\"configurable\\\" audiences=\\\"[&quot;model&quot;,&quot;tui&quot;,&quot;diagnostics&quot;]\\\" summary=\\\"&quot;MCP: 1 connected, 0 failed, 0 disabled&quot;\\\" metadata=\\\"{}\\\">MCP: 1 connected, 0 failed, 0 disabled\\n- peri (connected, 21 tools)\\n\\n已直接注入的 system MCP 工具按原始名称调用；其余 MCP 工具经 tool search 发现，名称格式为 mcp__&lt;server&gt;__&lt;tool&gt;。</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"A02-left\",\"name\":\"Agent\",\"input\":{\"prompt\":\"A02_IDENTICAL_CHILD_TASK\",\"run_in_background\":true,\"subagent_type\":\"replay-worker\"}},{\"type\":\"tool_use\",\"id\":\"A02-right\",\"name\":\"Agent\",\"input\":{\"prompt\":\"A02_IDENTICAL_CHILD_TASK\",\"run_in_background\":true,\"subagent_type\":\"replay-worker\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"id\":\"A02-left\",\"tool_use_id\":\"A02-left\",\"content\":[{\"type\":\"text\",\"text\":\"Background task bg-01a1edd7-b682-70f0-9970-4086399c2def started. You will be notified when it completes. You can continue with other tasks in the meantime.\\nchild_thread_id: 01a1edd7-b682-70f0-9970-407e9704c2bd (resume with Agent(resume_thread_id: 01a1edd7-b682-70f0-9970-407e9704c2bd))\\nWhile active, include a non-empty prompt to send supplemental instructions; omit prompt only when resuming a non-active thread.\"}],\"is_error\":false},{\"type\":\"tool_result\",\"id\":\"A02-right\",\"tool_use_id\":\"A02-right\",\"content\":[{\"type\":\"text\",\"text\":\"Background task bg-01a1edd7-b683-7e70-bb4b-a0d0a23fdee5 started. You will be notified when it completes. You can continue with other tasks in the meantime.\\nchild_thread_id: 01a1edd7-b683-7e70-bb4b-a0c37b18d7ee (resume with Agent(resume_thread_id: 01a1edd7-b683-7e70-bb4b-a0c37b18d7ee))\\nWhile active, include a non-empty prompt to send supplemental instructions; omit prompt only when resuming a non-active thread.\"}],\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":",
     {
@@ -19,5 +19,5 @@
     },
     "}"
   ],
-  "canonicalSha256": "4be6d40ecbd05e42da8fa3e8d873b2224288a4517bd216802e18d2580f4a12f6"
+  "canonicalSha256": "cb89a3bea9c228ee08c72360e74b754209029f203412832e76490235c2dac06a"
 }

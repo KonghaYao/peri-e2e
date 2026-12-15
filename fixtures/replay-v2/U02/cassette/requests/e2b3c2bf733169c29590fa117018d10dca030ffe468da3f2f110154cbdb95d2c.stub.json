@@ -1,7 +1,7 @@
 {
   "v": 2,
-  "rawBytes": 84958,
-  "rawSha256": "d6c7b268905bc4e1a34f3b773e505a1865470f678df863a50cfb69e58a43b20b",
+  "rawBytes": 86416,
+  "rawSha256": "801a83677527dbd8395a02d5b73e35f0b791430e238e08a9746e021f4d2a629d",
   "parts": [
     "{\"model\":\"fixture-model\",\"max_tokens\":32000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"B_SEED_HISTORY\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"<system-reminder version=\\\"1\\\" category=\\\"capability\\\" source=\\\"mcp\\\" kind=\\\"connection_summary\\\" severity=\\\"info\\\" delivery=\\\"configurable\\\" audiences=\\\"[&quot;model&quot;,&quot;tui&quot;,&quot;diagnostics&quot;]\\\" summary=\\\"&quot;MCP: 1 connected, 0 failed, 0 disabled&quot;\\\" metadata=\\\"{}\\\">MCP: 1 connected, 0 failed, 0 disabled\\n- peri (connected, 21 tools)\\n\\n已直接注入的 system MCP 工具按原始名称调用；其余 MCP 工具经 tool search 发现，名称格式为 mcp__&lt;server&gt;__&lt;tool&gt;。</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"B_HISTORY_ANCHOR\"}]},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"B_CONTINUE_IN_FOCUS\",\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":",
     {
@@ -19,5 +19,5 @@
     },
     "}"
   ],
-  "canonicalSha256": "8e84e16fd3ec5dde842bb9487f503bd6b95a4b434ff5991f266f984bf974493b"
+  "canonicalSha256": "8b10770d5fc7d308f4affd7a8e88e741355cdbfc8c48ad6f284f1e6da6aacb96"
 }

@@ -1,7 +1,7 @@
 {
   "v": 2,
-  "rawBytes": 86321,
-  "rawSha256": "155b768e2ad8f4169fde7945346a823ad7c91fc2d84c66778665c169980d9926",
+  "rawBytes": 87779,
+  "rawSha256": "6eba3b129b691c4496ee505c69fb6f45a85b9b2cf8c673c8c7d8a4fd7ca7da98",
   "parts": [
     "{\"model\":\"fixture-model\",\"max_tokens\":32000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Run both H06 shells in parallel.\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"<system-reminder version=\\\"1\\\" category=\\\"capability\\\" source=\\\"mcp\\\" kind=\\\"connection_summary\\\" severity=\\\"info\\\" delivery=\\\"configurable\\\" audiences=\\\"[&quot;model&quot;,&quot;tui&quot;,&quot;diagnostics&quot;]\\\" summary=\\\"&quot;MCP: 1 connected, 0 failed, 0 disabled&quot;\\\" metadata=\\\"{}\\\">MCP: 1 connected, 0 failed, 0 disabled\\n- peri (connected, 21 tools)\\n\\n已直接注入的 system MCP 工具按原始名称调用；其余 MCP 工具经 tool search 发现，名称格式为 mcp__&lt;server&gt;__&lt;tool&gt;。</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"H06-a\",\"name\":\"Bash\",\"input\":{\"command\":\"printf '%s\\\\n' \\\"$$\\\" > h06-a.pid; printf 'started\\\\n' >> h06-a.starts; for i in {1..6000}; do [ -f h06-a.release ] && break; sleep 0.01; done; [ -f h06-a.release ] || exit 70; printf 'H06_A_OUTPUT\\\\n'; printf 'a\\\\n' > h06-a.result\",\"run_in_background\":true}},{\"type\":\"tool_use\",\"id\":\"H06-b\",\"name\":\"Bash\",\"input\":{\"command\":\"printf '%s\\\\n' \\\"$$\\\" > h06-b.pid; printf 'started\\\\n' >> h06-b.starts; for i in {1..6000}; do [ -f h06-b.release ] && break; sleep 0.01; done; [ -f h06-b.release ] || exit 70; printf 'H06_B_OUTPUT\\\\n'; printf 'b\\\\n' > h06-b.result\",\"run_in_background\":true}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"id\":\"H06-a\",\"tool_use_id\":\"H06-a\",\"content\":[{\"type\":\"text\",\"text\":\"Background task started: mcp-01a1eddd-6c8e-7533-a80d-f48c08d0e897. Its completion result will be delivered to the initiating session when it arrives; the delivered result is recorded at that point.\\n[Execution status: running, task_id: mcp-01a1eddd-6c8e-7533-a80d-f48c08d0e897]\"}],\"is_error\":false},{\"type\":\"tool_result\",\"id\":\"H06-b\",\"tool_use_id\":\"H06-b\",\"content\":[{\"type\":\"text\",\"text\":\"Background task started: mcp-01a1eddd-6c8d-7763-95b7-90d88a53a59b. Its completion result will be delivered to the initiating session when it arrives; the delivered result is recorded at that point.\\n[Execution status: running, task_id: mcp-01a1eddd-6c8d-7763-95b7-90d88a53a59b]\"}],\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":",
     {
@@ -19,5 +19,5 @@
     },
     "}"
   ],
-  "canonicalSha256": "325658a3193ef276a3637576479b1a4593e05c50c58d0fcbe2ba178003177dee"
+  "canonicalSha256": "b86ec515befc5b315990cc382505c7b868e7060f914f291c5c7b20dce3137c21"
 }
