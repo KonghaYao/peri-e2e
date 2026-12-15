@@ -1,7 +1,7 @@
 {
   "v": 2,
-  "rawBytes": 87073,
-  "rawSha256": "84bc6cb66a340d9b9c3cb12111509866207f5da48060850d76a86450db9fc984",
+  "rawBytes": 87151,
+  "rawSha256": "cce9df0b08440092f65cd4035484b82d255c9b59d73e2451d4b13631327aa088",
   "parts": [
     "{\"model\":\"fixture-model\",\"max_tokens\":32000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Start H10 shell, then close the owning session.\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"<system-reminder version=\\\"1\\\" category=\\\"capability\\\" source=\\\"mcp\\\" kind=\\\"connection_summary\\\" severity=\\\"info\\\" delivery=\\\"configurable\\\" audiences=\\\"[&quot;model&quot;,&quot;tui&quot;,&quot;diagnostics&quot;]\\\" summary=\\\"&quot;MCP: 1 connected, 0 failed, 0 disabled&quot;\\\" metadata=\\\"{}\\\">MCP: 1 connected, 0 failed, 0 disabled\\n- peri (connected, 21 tools)\\n\\n已直接注入的 system MCP 工具按原始名称调用；其余 MCP 工具经 tool search 发现，名称格式为 mcp__&lt;server&gt;__&lt;tool&gt;。</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"H10-bash\",\"name\":\"Bash\",\"input\":{\"command\":\"printf '%s\\\\n' \\\"$$\\\" > h10.pid; printf 'started\\\\n' >> h10.starts; for i in {1..6000}; do [ -f h10.release ] && break; sleep 0.01; done; [ -f h10.release ] || exit 70; printf 'H10_FORBIDDEN_AFTER_CLOSE\\\\n' > h10.late\",\"run_in_background\":true}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"id\":\"H10-bash\",\"tool_use_id\":\"H10-bash\",\"content\":[{\"type\":\"text\",\"text\":\"Background task started: mcp-01a1eddc-310e-7e82-86fa-43535a715280. Its completion result will be delivered to the initiating session when it arrives; the delivered result is recorded at that point.\\n[Execution status: running, task_id: mcp-01a1eddc-310e-7e82-86fa-43535a715280]\"}],\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":",
     {
@@ -19,5 +19,5 @@
     },
     "}"
   ],
-  "canonicalSha256": "313da0dc124ecf7e8d9ae3349fa28dba8277d72b99eb553dec8ddf7c9062a7b7"
+  "canonicalSha256": "45f9af7eef489ee977e14a6a03eeebc50463bfb143b2e6f80f08051bd74caaf0"
 }

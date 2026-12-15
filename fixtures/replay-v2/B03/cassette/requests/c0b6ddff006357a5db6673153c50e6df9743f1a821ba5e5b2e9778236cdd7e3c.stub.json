@@ -1,7 +1,7 @@
 {
   "v": 2,
-  "rawBytes": 52419,
-  "rawSha256": "bbfa8e4792a3eb633c6e4b38d2d14074f708464ce2e517b2b7f9d3c3e2b54511",
+  "rawBytes": 52497,
+  "rawSha256": "fe25c2cbab56f1d25b9627f46fa6d7d2255446977465bb3f8f18e1ad192c887f",
   "parts": [
     "{\"model\":\"fixture-model\",\"max_tokens\":32000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"B03_INDEPENDENT_WORK\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"B03-write\",\"name\":\"Write\",\"input\":{\"content\":\"B03_SURVIVED_PARENT_CANCEL\\n\",\"file_path\":\"b03.txt\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"id\":\"B03-write\",\"tool_use_id\":\"B03-write\",\"content\":[{\"type\":\"text\",\"text\":\"Wrote 1 line b03.txt\\n[Execution status: completed]\"}],\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":",
     {
@@ -19,5 +19,5 @@
     },
     "}"
   ],
-  "canonicalSha256": "ab3a27296d68e9ee232650d6c10e6d6a52a2504b3b2d825a5fc2ed9f33f00fae"
+  "canonicalSha256": "57fd38d952a645b97ebd7740bd92041019caf3f9c478aaa7139ed22e01e55798"
 }

@@ -1,7 +1,7 @@
 {
   "v": 2,
-  "rawBytes": 52430,
-  "rawSha256": "a2c7df664ec5eac82eee26f5c27fc7fcd3625f20cbaca73c657ec17f9e3eb3f6",
+  "rawBytes": 52508,
+  "rawSha256": "6172fbf2263d1a9de9806a76c3514a170110fd7c49aa18970bb6ef5949c5f755",
   "parts": [
     "{\"model\":\"fixture-model\",\"max_tokens\":32000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"B07_FIRST_RUN\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"B07-first-write\",\"name\":\"Write\",\"input\":{\"content\":\"B07_FIRST_FILE\\n\",\"file_path\":\"b07-first.txt\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"id\":\"B07-first-write\",\"tool_use_id\":\"B07-first-write\",\"content\":[{\"type\":\"text\",\"text\":\"Wrote 1 line b07-first.txt\\n[Execution status: completed]\"}],\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":",
     {
@@ -19,5 +19,5 @@
     },
     "}"
   ],
-  "canonicalSha256": "f347c872f3d466ce16f30ea4a3d66aa4b693ecd92d19d868af0a26c79a75723e"
+  "canonicalSha256": "5aa3309ce0d1fa07b362f6a0c79e7b622cf46fe94eab1e56ba4559df1042de05"
 }

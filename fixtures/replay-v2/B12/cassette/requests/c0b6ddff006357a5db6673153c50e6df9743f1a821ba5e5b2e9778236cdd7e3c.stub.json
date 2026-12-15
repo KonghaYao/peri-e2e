@@ -1,7 +1,7 @@
 {
   "v": 2,
-  "rawBytes": 52430,
-  "rawSha256": "d236d2d16e9acef87a63324cf1efc0ac4b6095cc36f9447532b88869731f5f37",
+  "rawBytes": 52508,
+  "rawSha256": "9c093e3d51bc4f86708e0f958c2684b640f2713f2583d5474f5231c7a9ea3de6",
   "parts": [
     "{\"model\":\"fixture-model\",\"max_tokens\":32000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"B12_COMPLETED_CHILD_HISTORY\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"B12-write\",\"name\":\"Write\",\"input\":{\"content\":\"B12_CHILD_WROTE_ONCE\\n\",\"file_path\":\"b12-once.txt\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"id\":\"B12-write\",\"tool_use_id\":\"B12-write\",\"content\":[{\"type\":\"text\",\"text\":\"Wrote 1 line b12-once.txt\\n[Execution status: completed]\"}],\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":",
     {
@@ -19,5 +19,5 @@
     },
     "}"
   ],
-  "canonicalSha256": "c6b0df3eaaa0b8d3f499ba67664093d714dd5a9c8b81ca54271d1f87452d7701"
+  "canonicalSha256": "e6a34ebc552739ffa8908a9ada2cb6c246894943de26ea410b8b91d2c9fa9867"
 }

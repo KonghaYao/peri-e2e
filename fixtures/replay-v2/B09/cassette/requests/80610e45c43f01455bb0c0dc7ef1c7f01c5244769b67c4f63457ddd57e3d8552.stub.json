@@ -1,7 +1,7 @@
 {
   "v": 2,
-  "rawBytes": 52451,
-  "rawSha256": "0673bd9e80a9c62fde1b10affc264e58d83762146a7570345679db0ee7b3e3a2",
+  "rawBytes": 52529,
+  "rawSha256": "719f06f1347d4f94b1c527ffa8574dcf2a3eb9693573220b325a53fc21fd227a",
   "parts": [
     "{\"model\":\"fixture-model\",\"max_tokens\":32000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"B09_OMITTED_BACKGROUND\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"B09-write-omitted\",\"name\":\"Write\",\"input\":{\"content\":\"B09_omitted_FILE\\n\",\"file_path\":\"b09-omitted.txt\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"id\":\"B09-write-omitted\",\"tool_use_id\":\"B09-write-omitted\",\"content\":[{\"type\":\"text\",\"text\":\"Wrote 1 line b09-omitted.txt\\n[Execution status: completed]\"}],\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":",
     {
@@ -19,5 +19,5 @@
     },
     "}"
   ],
-  "canonicalSha256": "6bded22a18ff0efd3031c499e542de51add5dfa922f2a77b1be157908736302d"
+  "canonicalSha256": "1c0c3381ce1e53d9b3dac68fd3dbbba6cceac695a3b0c7860b6b8947a402e690"
 }
