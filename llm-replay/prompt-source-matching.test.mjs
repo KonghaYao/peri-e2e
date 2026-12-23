@@ -17,7 +17,8 @@ const SOURCE_LEAF = 'sys.block1.main.t171.prompt';
 // Peri #686 移除 ultra-adlc 后系统提示词缩短（29578→29503），冻结的 t171 tail 同步重锚。
 // Peri #774 新增 builtin lead 后资源清单多出 agent://builtin/lead/agent.md（+31 字节），suffix 同步重锚。
 // Peri #782 新增 builtin build-teams 后技能目录与资源清单各多一段，suffix 同步重锚。
-const OLD_TAIL_SHA256 = '3351d7188c2bba5c7a06a4536bcab6d2d5614c1162c24299b8caeda6f6c1d37e';
+// Peri #847 改写主动 Skill 摘要及 SkillTool/DiscoverSkillsTool 描述后，suffix 同步重锚。
+const OLD_TAIL_SHA256 = 'a20e714e6e52da6a2e2065d2e825da21c920b59cce4131a3d803c7da107fda66';
 const UPDATED = 'This session runs inside the Peri terminal UI. SOURCE_UPDATED.';
 
 /** 用录制快照或改写的正文搭一个最小 checkout，避免单测依赖本机 Peri 仓库。 */

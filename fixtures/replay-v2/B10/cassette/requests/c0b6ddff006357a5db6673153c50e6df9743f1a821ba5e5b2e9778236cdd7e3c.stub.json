@@ -1,7 +1,7 @@
 {
   "v": 2,
-  "rawBytes": 52519,
-  "rawSha256": "6b4aa9c96d42d7a5bb195d224782d5c544808695d797a4db9b2075b07501b2a8",
+  "rawBytes": 54053,
+  "rawSha256": "4eafbcdb34639d0bf5481de3a2f3aeb3a8c5ba5b5aadbd0e2892707ceef62f4f",
   "parts": [
     "{\"model\":\"fixture-model\",\"max_tokens\":32000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"B10_WAIT_BEYOND_PARENT_TURN\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"B10-write\",\"name\":\"Write\",\"input\":{\"content\":\"B10_AFTER_TURN_DONE\\n\",\"file_path\":\"b10-after-turn.txt\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"id\":\"B10-write\",\"tool_use_id\":\"B10-write\",\"content\":[{\"type\":\"text\",\"text\":\"Wrote 1 line b10-after-turn.txt\\n[Execution status: completed]\"}],\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":",
     {
@@ -19,5 +19,5 @@
     },
     "}"
   ],
-  "canonicalSha256": "0971166f83f09e4c4c3fb31638a1b0163245befad2491c69b6737e2eb307ef49"
+  "canonicalSha256": "f2be7eaabb331c6183be97b2473bf54a7efc3bdd551084816714022f6c941b57"
 }

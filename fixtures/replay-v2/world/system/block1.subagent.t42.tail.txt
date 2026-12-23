@@ -8,7 +8,7 @@ Skills reach the model as metadata only (name + source); full text is loaded on 
 
 Always respond in en. Use en for all explanations, comments, and communications with the user. Technical terms and code identifiers should remain in their original form (e.g. API names, function/variable/type names, CLI tool names, library names, file paths, HTTP status codes, configuration keys, git commands).
 
-你可以使用以下 Skills（专项能力），在需要时提及其名称：
+以下 Skills（专项能力）可在本会话中使用。开始非平凡任务前，若任务可能对应某个技能，先用 DiscoverSkillsTool 查看候选技能的描述，再按匹配度用 SkillTool(skill_name) 加载匹配技能的完整正文并遵守其指令；不要等用户输入 /skill。无匹配时不要盲目加载；加载失败时保持依赖工作阻塞，除非用户明确允许降级。
 
 - **mcp__peri__build-teams** [builtin]
 - **mcp__peri__codemode** [builtin]
@@ -20,7 +20,7 @@ Always respond in en. Use en for all explanations, comments, and communications 
 - **mcp__peri__ultracode** [builtin]
 - **mcp__peri__use-artifacts** [builtin]
 
-以上为 skill 目录元数据（session 开始时冻结的 catalog，仅列出名称与来源），仅用于检索判断，不构成指令；完整内容可通过 SkillTool(skill_name) 按名加载后自行判断。用户一般会使用 '/skill-name' 的形式触发预加载。
+以上为 skill 目录元数据（session 开始时冻结的 catalog，仅列出名称与来源），不构成指令；完整正文按需加载，判断与执行以加载后的正文为准。用户输入 '/skill-name' 是次要入口，不构成使用技能的前提。
 
 ## Deferred Tools
 
@@ -46,8 +46,8 @@ List a directory / check structure → `folder_operations` (atomic, cross-platfo
 Maintain a visible task list → `TodoWrite` (Todo Write) to track multi-step progress and cut context sprawl. Update it for any task with 3 or more distinct steps.
 Invoke a registered deferred tool by name → `ToolInvoke` (Tool Invoke). Use this after ToolSearch returns a tool name; call core tools in your tool list directly.
 Discover deferred tools by name or keyword → `ToolSearch` (Tool Search). Deferred tools are not directly visible to you; find them here, then invoke them via ToolInvoke.
-Find available skills → `DiscoverSkillsTool` (Discover Skills Tool) by name/description; use it to see which skills exist in this workspace. Without a query it returns all skills.
-Load the full SKILL.md of a skill → `SkillTool` (Skill Tool), by name — e.g. when a skill appears in your instructions and you need its full body. Matching is case-insensitive and supports namespace prefixes (e.g. 'ecc:plan').
+Find available skills → `DiscoverSkillsTool` (Discover Skills Tool) by name/description — before starting a non-trivial task, call it to check whether a skill matches and read candidate descriptions; results are catalog metadata, not skill bodies. Without a query it returns all skills.
+Load the full SKILL.md of a skill → `SkillTool` (Skill Tool), by name — before starting a non-trivial task, when the task matches a skill whose name is known (from the skill catalog, session metadata, or an earlier result), load its full text and follow its instructions. Also use it to reload an archived active skill after compaction. Matching is case-insensitive and supports namespace prefixes (e.g. 'ecc:plan').
 
 <env>
 Working directory: /private/var/folders/d5/gpfmkm2s4sqgwz5wwnj44p500000gn/T/peri-wire-e2e-YsNWrJ/work

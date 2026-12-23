@@ -1,7 +1,7 @@
 {
   "v": 2,
-  "rawBytes": 52498,
-  "rawSha256": "6c3d1e84bc9aff6214bfb258f5adea99e1e4042946ca8a54b16cc9495c7ede64",
+  "rawBytes": 54032,
+  "rawSha256": "304ce34745f247523808a47b6587d6a2e9e5510fa1c850fc5a733210a0aa8e15",
   "parts": [
     "{\"model\":\"fixture-model\",\"max_tokens\":32000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"A01_CHILD_TASK\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"A01-write\",\"name\":\"Write\",\"input\":{\"content\":\"A01_CHILD_SIDE_EFFECT\\n\",\"file_path\":\"a01-child.txt\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"id\":\"A01-write\",\"tool_use_id\":\"A01-write\",\"content\":[{\"type\":\"text\",\"text\":\"Wrote 1 line a01-child.txt\\n[Execution status: completed]\"}],\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":",
     {
@@ -19,5 +19,5 @@
     },
     "}"
   ],
-  "canonicalSha256": "0377132e577e5583255ccd0089597815e0aaf3e91ca6edcab9d32bd69c753bff"
+  "canonicalSha256": "b4d1522713fe9b00c4ba68d0c0b2f061ee2439beea8c19d6550233855eb575fa"
 }
