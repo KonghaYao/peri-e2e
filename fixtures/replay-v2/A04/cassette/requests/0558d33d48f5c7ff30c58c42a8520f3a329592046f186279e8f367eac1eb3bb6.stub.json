@@ -1,7 +1,7 @@
 {
   "v": 2,
-  "rawBytes": 54248,
-  "rawSha256": "471fd1b3a5de8425515e3cca94b9eb22b7aa2da56cf257e1c027ba9450d13ee5",
+  "rawBytes": 53480,
+  "rawSha256": "9b2d4fb4706ec3dedd5dd24317aedf66f922a1a05b6d1bde5b69192c1d5607f6",
   "parts": [
     "{\"model\":\"fixture-model\",\"max_tokens\":32000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"A04_FIRST_CHILD_TASK\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"A04-write-first\",\"name\":\"Write\",\"input\":{\"content\":\"A04_FIRST_EXECUTION\\n\",\"file_path\":\"a04-first.txt\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"id\":\"A04-write-first\",\"tool_use_id\":\"A04-write-first\",\"content\":[{\"type\":\"text\",\"text\":\"Wrote 1 line a04-first.txt\\n[Execution status: completed]\"}],\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"A04_CHILD_FIRST_REPORT\"}]},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"A04_RESUMED_CHILD_TASK\",\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":",
     {
@@ -19,5 +19,5 @@
     },
     "}"
   ],
-  "canonicalSha256": "aba97e7c94d63c11f2c46b82fed3830bc347a5cec38ed2ef55259a579358c57b"
+  "canonicalSha256": "cb9d336b9433ec4e04da307f5228964d0e201bd132844cacd59e4c6699ba5f88"
 }

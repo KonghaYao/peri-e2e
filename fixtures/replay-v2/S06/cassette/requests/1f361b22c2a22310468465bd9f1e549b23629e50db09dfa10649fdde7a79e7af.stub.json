@@ -1,11 +1,11 @@
 {
   "v": 2,
-  "rawBytes": 88496,
-  "rawSha256": "224a9db6aa12e97110a7f8336fea2ee151fe93d69bc5b4b96302334054eac3f7",
+  "rawBytes": 86668,
+  "rawSha256": "8fb9cb231689a4f0f065b555bad2ed0806a5e30a7006760f0efef05e3e5ad9c1",
   "parts": [
     "{\"model\":\"fixture-model\",\"input\":[{\"type\":\"message\",\"role\":\"developer\",\"content\":[{\"type\":\"input_text\",\"text\":",
     {
-      "leaf": "sys.sha256.a4e3e4d809e34fb387bccc1a229290d2faa65ed10a67c6ada0c05d8ba7404c57",
+      "leaf": "sys.sha256.1f59f3bf65f3ced4855029c89f49849b5449a22d84bfa67cf162066d14ae293d",
       "as": "json-string"
     },
     "}]},{\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"S06_RESPONSES_WRITE\"}]},{\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"<system-reminder version=\\\"1\\\" category=\\\"capability\\\" source=\\\"mcp\\\" kind=\\\"connection_summary\\\" severity=\\\"info\\\" delivery=\\\"configurable\\\" audiences=\\\"[&quot;model&quot;,&quot;tui&quot;,&quot;diagnostics&quot;]\\\" summary=\\\"&quot;MCP: 1 connected, 0 failed, 0 disabled&quot;\\\" metadata=\\\"{}\\\">MCP: 1 connected, 0 failed, 0 disabled\\n- peri (connected, 21 tools)\\n\\n已直接注入的 system MCP 工具按原始名称调用；其余 MCP 工具经 tool search 发现，名称格式为 mcp__&lt;server&gt;__&lt;tool&gt;。</system-reminder>\"}]}],\"stream\":true,\"store\":false,\"include\":[\"reasoning.encrypted_content\"],\"tools\":",
@@ -14,5 +14,5 @@
     },
     ",\"tool_choice\":\"auto\",\"reasoning\":{\"effort\":\"medium\",\"summary\":\"auto\"},\"max_output_tokens\":32000}"
   ],
-  "canonicalSha256": "0a125af1464d79f01404a59585ca1aa08dda3aa04e35b9ab981587948b9c46d2"
+  "canonicalSha256": "be0723d2f4b9570a0adac634185748830267d7fd64da1045e61e6380373aa8a5"
 }

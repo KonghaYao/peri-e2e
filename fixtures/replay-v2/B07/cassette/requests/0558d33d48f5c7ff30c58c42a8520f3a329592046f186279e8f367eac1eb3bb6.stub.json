@@ -1,7 +1,7 @@
 {
   "v": 2,
-  "rawBytes": 54229,
-  "rawSha256": "da58d0d9b0fd9823316bd67353207c2d86e6d4e51e54c52762433f90c402264b",
+  "rawBytes": 53461,
+  "rawSha256": "3b645ccd3b7a9ced15d4d264134463691bc9810e515a3b60bb613989e1f7335d",
   "parts": [
     "{\"model\":\"fixture-model\",\"max_tokens\":32000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"B07_FIRST_RUN\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"B07-first-write\",\"name\":\"Write\",\"input\":{\"content\":\"B07_FIRST_FILE\\n\",\"file_path\":\"b07-first.txt\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"id\":\"B07-first-write\",\"tool_use_id\":\"B07-first-write\",\"content\":[{\"type\":\"text\",\"text\":\"Wrote 1 line b07-first.txt\\n[Execution status: completed]\"}],\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"B07_FIRST_CHILD_REPORT\"}]},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"B07_RESUMED_RUN\",\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":",
     {
@@ -19,5 +19,5 @@
     },
     "}"
   ],
-  "canonicalSha256": "399a724830a62e0c96b4c0b0b7760085615dfa6653f56aad7f7033c6df608b05"
+  "canonicalSha256": "4821214610ea46b83b2082ff02b72aff696d0d92c4c8af4eb2bf4edd912b5e9e"
 }

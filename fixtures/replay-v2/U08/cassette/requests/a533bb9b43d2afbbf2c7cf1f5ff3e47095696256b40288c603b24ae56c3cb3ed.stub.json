@@ -1,7 +1,7 @@
 {
   "v": 2,
-  "rawBytes": 88721,
-  "rawSha256": "151423bea53bc5e7a10379bbb8590967a12d2e6ebad503887a786cdd81e1d655",
+  "rawBytes": 86893,
+  "rawSha256": "cd8a341155c9c21b104633e09c10e7ae4ed2a3c82bf0d861ad035ab22d468f0c",
   "parts": [
     "{\"model\":\"fixture-model\",\"max_tokens\":32000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"RUN_MULTIPLE_CHOICE\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"<system-reminder version=\\\"1\\\" category=\\\"capability\\\" source=\\\"mcp\\\" kind=\\\"connection_summary\\\" severity=\\\"info\\\" delivery=\\\"configurable\\\" audiences=\\\"[&quot;model&quot;,&quot;tui&quot;,&quot;diagnostics&quot;]\\\" summary=\\\"&quot;MCP: 1 connected, 0 failed, 0 disabled&quot;\\\" metadata=\\\"{}\\\">MCP: 1 connected, 0 failed, 0 disabled\\n- peri (connected, 21 tools)\\n\\n已直接注入的 system MCP 工具按原始名称调用；其余 MCP 工具经 tool search 发现，名称格式为 mcp__&lt;server&gt;__&lt;tool&gt;。</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"multi-question\",\"name\":\"AskUserQuestion\",\"input\":{\"questions\":[{\"header\":\"MULTIPLE_TARGET\",\"question\":\"Choose MULTIPLE_TARGET\",\"multiSelect\":true,\"options\":[{\"label\":\"Alpha\",\"description\":\"First option\"},{\"label\":\"Beta\",\"description\":\"Second option\"},{\"label\":\"Gamma\",\"description\":\"Third option\"}]},{\"header\":\"SECOND_TARGET\",\"question\":\"Choose SECOND_TARGET\",\"multiSelect\":false,\"options\":[{\"label\":\"Alpha\",\"description\":\"First option\"},{\"label\":\"Beta\",\"description\":\"Second option\"},{\"label\":\"Gamma\",\"description\":\"Third option\"}]}]}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"id\":\"multi-question\",\"tool_use_id\":\"multi-question\",\"content\":[{\"type\":\"text\",\"text\":\"[问: MULTIPLE_TARGET]\\n回答: Alpha, Beta\\n\\n[问: SECOND_TARGET]\\n回答: Gamma\"}],\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":",
     {
@@ -19,5 +19,5 @@
     },
     "}"
   ],
-  "canonicalSha256": "99b91bb8e1d070c4f624dda02a4af6ebe3162116aced02bf78123c00a12edad2"
+  "canonicalSha256": "9e0642ac43c417ab023fdc58a493f20850dd5d121440d12030202fbaf1d5ac06"
 }

@@ -1,7 +1,7 @@
 {
   "v": 2,
-  "rawBytes": 54043,
-  "rawSha256": "b98dc46a70da7f8bf096e3db49b85776d04fb62c5889999c6ad460d820c9d64d",
+  "rawBytes": 53275,
+  "rawSha256": "623978d2455923dc04ccf12ec9ee2ccd26e66cd4e8cf2b89f7b1fd4db9b271c3",
   "parts": [
     "{\"model\":\"fixture-model\",\"max_tokens\":32000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"B11_FIRST_WORK\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"B11-write-first\",\"name\":\"Write\",\"input\":{\"content\":\"B11_first_FILE\\n\",\"file_path\":\"b11-first.txt\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"id\":\"B11-write-first\",\"tool_use_id\":\"B11-write-first\",\"content\":[{\"type\":\"text\",\"text\":\"Wrote 1 line b11-first.txt\\n[Execution status: completed]\"}],\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":",
     {
@@ -19,5 +19,5 @@
     },
     "}"
   ],
-  "canonicalSha256": "16f7b99b77e05ead2fa8ee6fbcf2bf6f2ad0a1fa199e65aea531f0ce781e69b5"
+  "canonicalSha256": "c596c9c08059a6e0145c09b46f51a071c67ca02c3694444fa1da072d30097833"
 }

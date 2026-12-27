@@ -1,7 +1,7 @@
 {
   "v": 2,
-  "rawBytes": 88676,
-  "rawSha256": "f12ffd6bfbee9f6cbc324e8e09e26ee427f584e7ecfc115f4b4bab8ca92259bf",
+  "rawBytes": 86848,
+  "rawSha256": "404b996e0b255fa14767292a8254a4325c2e496202f63e7313a7d2b587911914",
   "parts": [
     "{\"model\":\"fixture-model\",\"max_tokens\":32000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Start session B's H07 shell.\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"<system-reminder version=\\\"1\\\" category=\\\"capability\\\" source=\\\"mcp\\\" kind=\\\"connection_summary\\\" severity=\\\"info\\\" delivery=\\\"configurable\\\" audiences=\\\"[&quot;model&quot;,&quot;tui&quot;,&quot;diagnostics&quot;]\\\" summary=\\\"&quot;MCP: 1 connected, 0 failed, 0 disabled&quot;\\\" metadata=\\\"{}\\\">MCP: 1 connected, 0 failed, 0 disabled\\n- peri (connected, 21 tools)\\n\\n已直接注入的 system MCP 工具按原始名称调用；其余 MCP 工具经 tool search 发现，名称格式为 mcp__&lt;server&gt;__&lt;tool&gt;。</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"H07-B\",\"name\":\"Bash\",\"input\":{\"command\":\"printf '%s\\\\n' \\\"$$\\\" > h07-B.pid; printf 'started\\\\n' >> h07-B.starts; for i in {1..6000}; do [ -f h07-B.release ] && break; sleep 0.01; done; [ -f h07-B.release ] || exit 70; printf 'H07_B_REAL_OUTPUT\\\\n'; printf 'B\\\\n' > h07-B.result\",\"run_in_background\":true}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"id\":\"H07-B\",\"tool_use_id\":\"H07-B\",\"content\":[{\"type\":\"text\",\"text\":\"Background task started: mcp-01a1eddb-f124-7303-b439-c68640e784ef. Its completion result will be delivered to the initiating session when it arrives; the delivered result is recorded at that point.\\n[Execution status: running, task_id: mcp-01a1eddb-f124-7303-b439-c68640e784ef]\"}],\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":",
     {
@@ -19,5 +19,5 @@
     },
     "}"
   ],
-  "canonicalSha256": "8b65c2a476b2a01ba024607fc1be43d5cb64c625609292ae7e5c356360ffb1b2"
+  "canonicalSha256": "b4b22c40b7a8942459a5a9093dcba44ac7f2de42cd1fce944f0cc430673775c4"
 }

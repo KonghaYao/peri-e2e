@@ -40,7 +40,7 @@ The following tools are not in your direct tool list. Use `ToolSearch` to search
 - LoadMCP__plugin_fixture_plugin_fixture_449b82199ddc2ad0: On-demand loader for the dynamic MCP server plugin:fixture-plugin:fixture (plugin fixture-plugin@fixture-marketplace). Call it once to connect the server and make its tools available; it takes no arguments. Transport address, headers, environment and credentials come from trusted configuration.
 - goal: Track the user's goal across turns. Continue ordinary task work while the goal is active.
 - create: Record the requested outcome and how to verify it (one goal per session).
-- complete: Mark the goal achieved when concrete results meet the objective. A configured verifier checks the evidence.
+- complete: Mark the goal achieved when concrete results meet the objective. A configured verifier may add an advisory evidence note.
 - block: Use only when no authorized step can advance the goal. Give the dependency, choose a useful retry interval and leave a resume hint.
 - clear: Stop recovery and free the slot when the user abandons, resets or replaces the goal.
 - get: Read the stored objective or current status when needed for the next step.
@@ -69,11 +69,11 @@ Share generated HTML/Markdown as a public link → `artifact` (Artifact). The li
 List a directory / check structure → `folder_operations` (atomic, cross-platform, structured). Prefer `folder_operations` when entries are needed as data, `Bash ls -la` for quick one-shot human-readable output; avoid `mkdir`/`test -d` via `Bash`.
 Hand off independent or specialized tasks → `Agent` (Agent). Agent types and usage live in the SubAgent docs.
 Ask the user to decide → `AskUserQuestion` (Ask User Question): structured choices, 1 to 4 questions per call. Group every independent question into one call (3 questions in one call beats 3 separate calls; drop to 1 only when nothing else needs clarifying), and prefer `AskUserQuestion` to free-text hedging or guessing.
-Maintain a visible task list → `TodoWrite` (Todo Write) to track multi-step progress and cut context sprawl. Update it for any task with 3 or more distinct steps.
+Maintain a visible task list → `TodoWrite` (Todo Write) to track multi-step progress and cut context sprawl. Update it when tracking progress across multiple steps would help.
 Invoke a registered deferred tool by name → `ToolInvoke` (Tool Invoke). Use this after ToolSearch returns a tool name; call core tools in your tool list directly.
 Discover deferred tools by name or keyword → `ToolSearch` (Tool Search). Deferred tools are not directly visible to you; find them here, then invoke them via ToolInvoke.
-Find available skills → `DiscoverSkillsTool` (Discover Skills Tool) by name/description — before starting a non-trivial task, call it to check whether a skill matches and read candidate descriptions; results are catalog metadata, not skill bodies. Without a query it returns all skills.
-Load the full SKILL.md of a skill → `SkillTool` (Skill Tool), by name — before starting a non-trivial task, when the task matches a skill whose name is known (from the skill catalog, session metadata, or an earlier result), load its full text and follow its instructions. Also use it to reload an archived active skill after compaction. Matching is case-insensitive and supports namespace prefixes (e.g. 'ecc:plan').
+Find available skills → `DiscoverSkillsTool` (Discover Skills Tool) by name/description. Optional query filters by name or description (case-insensitive substring); without a query it returns all skills. Results are catalog metadata, not skill bodies.
+Load the full SKILL.md of a skill → `SkillTool` (Skill Tool), by name. Matching is case-insensitive and supports namespace prefixes (e.g. 'ecc:plan'). Reloads archived active skills after compaction.
 
 <env>
 Working directory: /tmp/peri-wire-e2e-lDlsJx/work

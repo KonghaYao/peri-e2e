@@ -43,11 +43,11 @@ Look up current information beyond your knowledge → `WebSearch` (Web Search). 
 Write a file → `Write` (full contents). Use `Write` for writing files, not `echo >`/`sed`/`awk`.
 Share generated HTML/Markdown as a public link → `artifact` (Artifact). The link expires in 7 or 30 days; use for dashboards, reports, and prototypes you want to share.
 List a directory / check structure → `folder_operations` (atomic, cross-platform, structured). Prefer `folder_operations` when entries are needed as data, `Bash ls -la` for quick one-shot human-readable output; avoid `mkdir`/`test -d` via `Bash`.
-Maintain a visible task list → `TodoWrite` (Todo Write) to track multi-step progress and cut context sprawl. Update it for any task with 3 or more distinct steps.
+Maintain a visible task list → `TodoWrite` (Todo Write) to track multi-step progress and cut context sprawl. Update it when tracking progress across multiple steps would help.
 Invoke a registered deferred tool by name → `ToolInvoke` (Tool Invoke). Use this after ToolSearch returns a tool name; call core tools in your tool list directly.
 Discover deferred tools by name or keyword → `ToolSearch` (Tool Search). Deferred tools are not directly visible to you; find them here, then invoke them via ToolInvoke.
-Find available skills → `DiscoverSkillsTool` (Discover Skills Tool) by name/description — before starting a non-trivial task, call it to check whether a skill matches and read candidate descriptions; results are catalog metadata, not skill bodies. Without a query it returns all skills.
-Load the full SKILL.md of a skill → `SkillTool` (Skill Tool), by name — before starting a non-trivial task, when the task matches a skill whose name is known (from the skill catalog, session metadata, or an earlier result), load its full text and follow its instructions. Also use it to reload an archived active skill after compaction. Matching is case-insensitive and supports namespace prefixes (e.g. 'ecc:plan').
+Find available skills → `DiscoverSkillsTool` (Discover Skills Tool) by name/description. Optional query filters by name or description (case-insensitive substring); without a query it returns all skills. Results are catalog metadata, not skill bodies.
+Load the full SKILL.md of a skill → `SkillTool` (Skill Tool), by name. Matching is case-insensitive and supports namespace prefixes (e.g. 'ecc:plan'). Reloads archived active skills after compaction.
 
 <env>
 Working directory: /tmp/peri-wire-e2e-yRWivH/work
