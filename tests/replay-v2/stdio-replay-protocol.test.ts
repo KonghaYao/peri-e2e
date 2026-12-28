@@ -1,18 +1,23 @@
 import { expect, it } from "vitest";
 import { cancelParams, initializeReplay, queuedRequest, replayPermissions, starts, stopReasons } from "../../helpers/llm-replay-acp.js";
 
-it("negotiates ACP v2 and rejects a missing queue or extensions capability", async () => {
-  let response = { "peri.extensions": true, "peri.userInputQueue": true };
+it("negotiates ACP v2 with event schema 2 and rejects missing capability or schema echo", async () => {
+  let response: Record<string, unknown> = { "peri.extensions": true, "peri.userInputQueue": true, "peri.eventSchema": 2 };
   const peer = { async call(method: string, params: any) {
     expect(method).toBe("initialize");
     expect(params).toMatchObject({ protocolVersion: 2, info: { name: "peri-e2e" }, capabilities: {
-      _meta: { "peri.extensions": true, "peri.userInputQueue": true },
+      _meta: { "peri.extensions": true, "peri.userInputQueue": true, "peri.eventSchema": 2 },
     } });
     return { result: { protocolVersion: 2, capabilities: { _meta: response } } };
   } };
   await initializeReplay(peer);
   for (const cap of ["peri.extensions", "peri.userInputQueue"]) {
-    response = { "peri.extensions": true, "peri.userInputQueue": true, [cap]: false };
+    response = { "peri.extensions": true, "peri.userInputQueue": true, "peri.eventSchema": 2, [cap]: false };
+    await expect(initializeReplay(peer)).rejects.toThrow("negotiation failed");
+  }
+  for (const schema of [undefined, 1, "2", null]) {
+    response = { "peri.extensions": true, "peri.userInputQueue": true,
+      ...(schema === undefined ? {} : { "peri.eventSchema": schema }) };
     await expect(initializeReplay(peer)).rejects.toThrow("negotiation failed");
   }
 });
@@ -39,6 +44,10 @@ it("matches only live root state updates to a queued request", () => {
   expect(stopReasons(messages, "root", "req")).toEqual([]);
   messages.push(update(idle, _meta));
   expect(stopReasons(messages, "root", "req")).toEqual(["end_turn"]);
+  messages.push(update(running, { ...queued, "peri.runKind": "continuation" }));
+  expect(starts(messages, "root")).toEqual([
+    { ...turn, kind: "queued" }, { ...turn, kind: "continuation" },
+  ]);
   expect(cancelParams("root", turn)).toEqual({
     sessionId: "root", _meta: { "peri.generation": "g1", "peri.requestId": "req" },
   });

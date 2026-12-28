@@ -49,7 +49,9 @@ export async function shellAcp(ctx: ReplayScenarioContext, toolsByAlias?: Record
         healthy();
         const tail = notifications.slice(attempt.offset).filter(message => message.method === "peri/agent_event" && message.params?.sessionId === ctx.sessionIds[alias])
           .map(message => message.params.event);
-        return { marker: text(alias).includes(marker), suspended: tail.some(event => event.type === "turn_suspended") };
+        return { marker: text(alias).includes(marker), suspended: tail.some(event => event.type === "attempt_suspended" &&
+          typeof event.value?.attempt_id === "string" && event.value.attempt_id.length > 0 &&
+          typeof event.value?.agent_id === "string" && event.value.agent_id.length > 0) };
       }, { timeout: 30_000 }).toEqual({ marker: true, suspended: true });
     },
     async done(alias: string, marker: string) {

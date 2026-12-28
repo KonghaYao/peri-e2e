@@ -4,15 +4,22 @@ import type { startStdioAcpFixture } from "./stdio-acp-fixture.js";
 type Peer = Awaited<ReturnType<typeof startStdioAcpFixture>>;
 type Notification = { method?: string; params?: any };
 
+const EVENT_SCHEMA_KEY = "peri.eventSchema";
+const EVENT_SCHEMA = 2;
+
 export async function initializeReplay(peer: Pick<Peer, "call">, meta: Record<string, unknown> = {}) {
-  const requested = { ...meta, "peri.extensions": true, "peri.userInputQueue": true };
+  const requested = {
+    ...meta, "peri.extensions": true, "peri.userInputQueue": true,
+    [EVENT_SCHEMA_KEY]: EVENT_SCHEMA,
+  };
   const reply = await peer.call("initialize", {
     protocolVersion: 2, info: { name: "peri-e2e", version: "2" },
     capabilities: { _meta: requested },
   });
   const agreed = reply.result?.capabilities?._meta;
-  if (reply.error || reply.result?.protocolVersion !== 2 ||
-      Object.keys(requested).some(key => agreed?.[key] !== true)) {
+  const echoed = Object.entries(requested).every(([key]) =>
+    key === EVENT_SCHEMA_KEY ? agreed?.[key] === EVENT_SCHEMA : agreed?.[key] === true);
+  if (reply.error || reply.result?.protocolVersion !== 2 || !echoed) {
     throw new Error(`ACP v2 replay negotiation failed: ${JSON.stringify(reply)}`);
   }
 }
@@ -34,7 +41,7 @@ export function starts(messages: Notification[], sessionId: string) {
     const run = live(message, sessionId, "running");
     const kind = run?.params._meta["peri.runKind"];
     const generation = run?.params._meta["peri.generation"];
-    return run && (kind === "queued" || kind === "execution") && typeof generation === "string" && generation
+    return run && (kind === "queued" || kind === "execution" || kind === "continuation") && typeof generation === "string" && generation
       ? [{ requestId: run.requestId, generation, kind }] : [];
   });
 }
