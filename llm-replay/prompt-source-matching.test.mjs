@@ -19,7 +19,8 @@ const SOURCE_LEAF = 'sys.block1.main.t171.prompt';
 // Peri #782 新增 builtin build-teams 后技能目录与资源清单各多一段，suffix 同步重锚。
 // Peri #847 改写主动 Skill 摘要及 SkillTool/DiscoverSkillsTool 描述后，suffix 同步重锚。
 // Peri #860 清理内置提示词与工具描述后，suffix 同步重锚。
-const OLD_TAIL_SHA256 = '0ba1e7e9df4c25b9a19e44a34493de83e2e75d27b2398e6a5880d703e9720a08';
+// Peri #870 调整 DiscoverMCP 工具描述与 MCP 自助更新提示后，suffix 同步重锚。
+const OLD_TAIL_SHA256 = 'ac3d4d17686de6f35f2f6398369b40a1da303f69984fac7185a53c5395b5a778';
 const UPDATED = 'This session runs inside the Peri terminal UI. SOURCE_UPDATED.';
 
 /** 用录制快照或改写的正文搭一个最小 checkout，避免单测依赖本机 Peri 仓库。 */
