@@ -11,7 +11,7 @@ import { launchPeri, sendPrompt, takePeriSnapshot } from "../../helpers/peri.js"
 import { judge } from "../../helpers/judge.js";
 import type { TmuxTester } from "tui-tester";
 
-const selectedOption = /^[ \t]*[◉◼] /mu;
+const selectedOption = /^[ \t]*(?:> )?[◉◼] /mu;
 
 async function sendInputAndWait(
   tester: TmuxTester,
