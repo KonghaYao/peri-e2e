@@ -3,7 +3,8 @@ import { DatabaseSync } from "node:sqlite";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { runReplayScenario } from "../../helpers/llm-replay-suite.js";
-import { expandCollapsedGroup } from "./transcript-groups.js";
+import type { ReplayTui } from "../../helpers/llm-replay-tui.js";
+import { readFile, writeFile } from "node:fs/promises";
 import { waitForTurnReply } from "./turn-evidence.js";
 
 function event(type: string, data: object): string { return `event: ${type}\ndata: ${JSON.stringify(data)}\n\n`; }
@@ -44,14 +45,26 @@ function titleFor(mapping: Record<string, string>) {
     return seed ? JSON.stringify({ title: mapping[seed] }) : null;
   };
 }
-async function chooseThread(tui: any, title: string): Promise<void> {
-  await tui.waitFor((s: string) => s.includes("Threads") && s.includes(title), "target thread listed");
-  await tui.key("Home");
-  const selected = (screen: string) => screen.split("\n").some((line: string) => line.includes(">") && line.includes(title));
-  // The two-row picker retains its selection across reopen; choose by the visible row identity.
-  await tui.waitFor((s: string) => s.split("\n").some((line: string) => /[>]/.test(line) && /A_STREAM_IN_BACKGROUND|B_SEED_HISTORY/.test(line)), "thread selection visible");
-  if (!selected(await tui.screen())) {
-    await tui.key("Down"); await tui.waitFor(selected, "target thread selected");
+async function waitForThreadTitle(world: { home: string }, thread: string, title: string) {
+  // The title request is independent of the reply and is not counted by the model proxy.
+  const db = new DatabaseSync(path.join(world.home, ".peri/threads/threads.db"), { readOnly: true });
+  try {
+    const query = db.prepare("SELECT title FROM threads WHERE id = ?");
+    await expect.poll(() => query.get(thread)?.title, { timeout: 10_000 }).toBe(title);
+  } finally { db.close(); }
+}
+async function chooseThread(tui: ReplayTui, title: string): Promise<void> {
+  const rows = (s: string) => s.split("\n").filter((line) => /A_STREAM_IN_BACKGROUND|B_SEED_HISTORY/.test(line) && /\d+ messages?\s*$/.test(line));
+  const selected = (line: string) => line.trimStart().startsWith(">");
+  // Reopening the picker preserves selection. Navigate from the rendered row, without racing Home.
+  const screen = await tui.waitFor((s: string) => s.includes("Threads") && rows(s).length === 2 && rows(s).some(selected), "both titled threads listed");
+  const visible = rows(screen);
+  const target = visible.findIndex((line) => line.includes(title));
+  expect(target).toBeGreaterThanOrEqual(0);
+  const current = visible.findIndex(selected);
+  if (target !== current) {
+    await tui.key(target < current ? "Up" : "Down");
+    await tui.waitFor((s: string) => rows(s).some((line) => selected(line) && line.includes(title)), "target thread selected");
   }
   await tui.save(`select-${title}`); await tui.key("Enter");
   await tui.waitFor((s: string) => !s.includes("Enter resume"), "thread picker closes after selecting the target");
@@ -95,11 +108,13 @@ describe("replay v2 · sessions and terminal lifecycle", () => {
         let tui = await ctx.startTui("B", { label: "seed" }); await tui.prompt("B_SEED_HISTORY");
         await waitForTurnReply(tui, ctx.world, ctx.sessionIds.B!, "B_HISTORY_ANCHOR", "B initial history");
         await ctx.proxy.waitFor(ctx.runId, (s: any) => s.active === 0 && s.calls.length === 1);
+        await waitForThreadTitle(ctx.world, ctx.sessionIds.B!, "B_SEED_HISTORY");
         ctx.identity.finish(ctx.sessionIds.B!); await tui.stop();
         tui = await ctx.startTui("A", { label: "switching" });
         ctx.identity.arm(ctx.sessionIds.A!, "active-a"); await tui.prompt("A_STREAM_IN_BACKGROUND");
         await ctx.run.waitReached(key("active-a", "A"));
         await tui.waitFor((s) => s.includes("A_STREAM_PREFIX"), "A prefix visible");
+        await waitForThreadTitle(ctx.world, ctx.sessionIds.A!, "A_STREAM_IN_BACKGROUND");
         await tui.command("threads"); await chooseThread(tui, "B_SEED_HISTORY");
         await tui.waitFor((s) => s.includes("B_HISTORY_ANCHOR") && !s.includes("A_STREAM_PREFIX"), "focused B history");
         // Peri load_session explicitly closes the old session; switching must cancel its transport.
@@ -128,23 +143,55 @@ describe("replay v2 · sessions and terminal lifecycle", () => {
       } });
   });
 
-  it("U03 queued inputs execute exactly once in user order", { timeout: 120_000 }, async () => {
+  it("U03 passive Steers wait for explicit dispatch and execute once in user order", { timeout: 120_000 }, async () => {
     await runReplayScenario({ id: "U03", title: "流式期间连续提交输入，按用户顺序各执行一次", upstream: async () => model((body) => {
       const text = JSON.stringify(body.messages);
       return { text: text.includes("QUEUE_THIRD_INPUT") ? "THIRD_QUEUE_REPLY" : text.includes("QUEUE_SECOND_INPUT") ? "SECOND_QUEUE_REPLY" : "FIRST_QUEUE_PREFIX", tail: text.includes("QUEUE_SECOND_INPUT") ? "" : " FIRST_QUEUE_DONE" };
     }), runOptions: () => ({ gates: [{ identity: key("first"), afterBytes: Buffer.byteLength(prefix("FIRST_QUEUE_PREFIX")) }] }), async run(ctx) {
-      const tui = await ctx.startTui("root"); ctx.identity.arm(ctx.sessionIds.root!, "first");
+      const root = ctx.sessionIds.root!;
+      const tui = await ctx.startTui("root"); ctx.identity.arm(root, "first");
       await tui.prompt("QUEUE_FIRST_INPUT"); await ctx.run.waitReached(key("first"));
       await tui.waitFor((s) => s.includes("FIRST_QUEUE_PREFIX"), "first active stream");
       await tui.prompt("QUEUE_SECOND_INPUT"); await tui.prompt("QUEUE_THIRD_INPUT");
-      expect(ctx.requests).toHaveLength(1); await tui.save("two-inputs-queued");
-      ctx.identity.queue(ctx.sessionIds.root!, "second"); ctx.identity.queue(ctx.sessionIds.root!, "third");
-      ctx.run.release(key("first"));
-      const screen = await waitForTurnReply(tui, ctx.world, ctx.sessionIds.root!, "THIRD_QUEUE_REPLY", "queued turns completed");
-      await ctx.proxy.waitFor(ctx.runId, (s: any) => s.active === 0 && s.calls.length === 3);
+      const markers = ["QUEUE_SECOND_INPUT", "QUEUE_THIRD_INPUT"];
+      const sendRow = (screen: string, marker: string) => screen.split("\n").findIndex((line) => line.includes(marker) && line.includes("↑"));
+      await tui.waitFor(ctx.checked((s) => s.includes("Pending 2") && markers.every((marker) => sendRow(s, marker) >= 0)), "both Steers can be sent while the first stream is active");
+      const db = new DatabaseSync(path.join(ctx.world.home, ".peri/threads/threads.db"), { readOnly: true });
+      let screen: string;
+      try {
+        const pending = db.prepare("SELECT id, original_draft FROM thread_mq WHERE thread_id = ? AND source = 'user_input' ORDER BY enqueued_at, id");
+        const inputs = pending.all(root);
+        expect(inputs.map((row) => row.original_draft)).toEqual(markers);
+        expect(ctx.requests).toHaveLength(1); await tui.save("two-inputs-queued");
+        ctx.run.release(key("first"));
+        // A text-only turn has no next tool boundary. Check the same pending IDs
+        // after it ends and after each click, before arming the next execution.
+        for (const [index, action] of ["second", "third"].entries()) {
+          const reply = index === 0 ? "FIRST_QUEUE_DONE" : "SECOND_QUEUE_REPLY";
+          const idle = await waitForTurnReply(tui, ctx.world, root, reply, "preceding turn settled", {
+            predicate: ctx.checked((s) => s.includes("Keep Going") && s.includes(`Pending ${2 - index}`)
+              && markers.slice(index).every((marker) => sendRow(s, marker) >= 0)),
+          });
+          await ctx.waitForCalls((s) => s.active === 0 && s.calls.length === index + 1);
+          ctx.identity.finish(root);
+          expect(pending.all(root)).toEqual(inputs.slice(index));
+          expect(ctx.requests).toHaveLength(index + 1);
+          await tui.save(`before-dispatch-${action}`);
+          const row = sendRow(idle, markers[index]!);
+          ctx.identity.arm(root, action);
+          await tui.clickAt(idle.split("\n")[row]!.indexOf("↑") + 1, row + 1);
+        }
+        screen = await waitForTurnReply(tui, ctx.world, root, "THIRD_QUEUE_REPLY", "queued turns completed", { predicate: ctx.checked(() => true) });
+        await ctx.waitForCalls((s) => s.active === 0 && s.calls.length === 3);
+        expect(pending.all(root)).toEqual([]);
+        const delivered = db.prepare("SELECT message_id FROM messages WHERE thread_id = ? AND role = 'user' ORDER BY rowid").all(root);
+        expect(delivered).toHaveLength(3);
+        expect(delivered.slice(1).map((row) => row.message_id)).toEqual(inputs.map((row) => row.id));
+      } finally { db.close(); }
       const bodies = ctx.requests.map(bodyOf).map((b: any) => JSON.stringify(b.messages));
       expect(bodies[0]).not.toContain("QUEUE_SECOND_INPUT"); expect(bodies[1]).toContain("QUEUE_SECOND_INPUT");
       expect(bodies[1]).not.toContain("QUEUE_THIRD_INPUT"); expect(bodies[2]).toContain("SECOND_QUEUE_REPLY");
+      expect(bodies[2]).toContain("QUEUE_THIRD_INPUT");
       expect(screen).toContain("SECOND_QUEUE_REPLY");
       expect(screen.indexOf("SECOND_QUEUE_REPLY")).toBeLessThan(screen.indexOf("THIRD_QUEUE_REPLY"));
       expect(new Set(ctx.requests.map((r: any) => r.context.execution)).size).toBe(3);
@@ -209,31 +256,122 @@ describe("replay v2 · sessions and terminal lifecycle", () => {
     } });
   });
 
-  it("U06 manual compaction records its auxiliary call and continuation consumes summary", { timeout: 120_000 }, async () => {
-    await runReplayScenario({ id: "U06", title: "手动 compact 辅助调用被录制，续聊使用已提交摘要", upstream: async () => model((body) => {
-      if (body.stream === false || !body.tools?.length) return { text: "COMPACT_SUMMARY_KEPT: The prior completed task recorded the seed value 731." };
-      return { text: JSON.stringify(body.messages).includes("CONTINUE_AFTER_COMPACT") ? "COMPACT_CONTINUATION_DONE" : "ORIGINAL_LONG_REPLY_731 " + "history detail ".repeat(300) };
-    }), async run(ctx) {
-      let tui = await ctx.startTui("root"); ctx.identity.arm(ctx.sessionIds.root!, "seed-history"); await tui.prompt("COMPACT_SEED_INPUT_731");
-      await waitForTurnReply(tui, ctx.world, ctx.sessionIds.root!, "history detail", "history seed completed");
-      await ctx.proxy.waitFor(ctx.runId, (s: any) => s.active === 0 && s.calls.length === 1); ctx.identity.finish(ctx.sessionIds.root!);
-      ctx.identity.arm(ctx.sessionIds.root!, "manual-compact", { purpose: "compact", call: "compact-command:0" });
-      await tui.command("compact");
-      // 压缩完成提示默认折进正文空档组：先等组行出现，展开后再核对提示文本。
-      await tui.waitFor(ctx.checked((s: string) => /▸\s+Note\b/u.test(s)), "compaction note is summarized in a collapsed group");
-      await expandCollapsedGroup(tui, /\bNote\b/u);
-      await tui.waitFor(ctx.checked((s: string) => /已压缩|压缩完成|compaction completed|Compacted/.test(s)), "manual compaction committed");
-      await ctx.proxy.waitFor(ctx.runId, (s: any) => s.active === 0 && s.calls.length === 2);
-      expect(ctx.requests[1].context.purpose).toBe("compact"); ctx.identity.finish(ctx.sessionIds.root!); await tui.save("compacted");
-      await tui.stop();
-      tui = await ctx.startTui("root", { label: "after-compact-restart" });
-      expect(ctx.requests).toHaveLength(2);
-      ctx.identity.arm(ctx.sessionIds.root!, "after-compact"); await tui.prompt("CONTINUE_AFTER_COMPACT");
-      await waitForTurnReply(tui, ctx.world, ctx.sessionIds.root!, "COMPACT_CONTINUATION_DONE", "compaction continuation complete");
-      await ctx.proxy.waitFor(ctx.runId, (s: any) => s.active === 0 && s.calls.length === 3);
-      const body = JSON.stringify(bodyOf(ctx.requests[2]).messages);
-      expect(body).toContain("COMPACT_SUMMARY_KEPT"); expect(body).not.toContain("history detail ".repeat(100));
-      ctx.identity.finish(ctx.sessionIds.root!); await tui.save("continued-after-compact");
-    } });
+  it("U06 async compaction overlaps Reason and its committed summary survives a fresh process", { timeout: 120_000 }, async () => {
+    const reason = key("pressure");
+    const compact = { ...reason, purpose: "compact", call: "compact:1:0:0" };
+    let pressureSubmitted = false;
+    await runReplayScenario({
+      id: "U06", title: "异步压缩与推理并发，重启后按原位置使用已提交摘要",
+      async configure(world) {
+        const file = path.join(world.home, ".peri/settings.json");
+        const settings = JSON.parse(await readFile(file, "utf8"));
+        // Exercise resident pressure underneath the context ceiling. The first
+        // reply exceeds the byte budget and remains a single closed replay unit.
+        settings.config.compact = {
+          auto_compact_enabled: true, auto_compact_threshold: 1,
+          max_resident_history_bytes: 32_768, summary_max_tokens: 16_000,
+        };
+        await writeFile(file, JSON.stringify(settings), { mode: 0o600 });
+      },
+      upstream: async () => model((body) => {
+        const messages = JSON.stringify(body.messages);
+        if (body.stream === false || !body.tools?.length) {
+          if (!messages.includes("ORIGINAL_LONG_REPLY_731")) throw new Error("unrelated summary input");
+          return { text: "<summary>COMPACT_SUMMARY_KEPT: The prior completed task recorded the seed value 731.</summary>" };
+        }
+        if (messages.includes("CONTINUE_AFTER_COMPACT")) {
+          if (!messages.includes("COMPACT_SUMMARY_KEPT")) throw new Error("missing committed summary on restart");
+          return { text: "COMPACT_CONTINUATION_DONE" };
+        }
+        if (messages.includes("KEEP_WORKING_DURING_COMPACT")) return { text: "PARALLEL_REASON_STARTED", tail: " PARALLEL_REASON_DONE" };
+        if (!messages.includes("COMPACT_SEED_INPUT_731")) throw new Error("unexpected U06 request");
+        // 68k+ characters leave the initial summary target at 8,000 tokens
+        // even when Compact caps it by the selected source's token estimate.
+        return { text: "ORIGINAL_LONG_REPLY_731\n" + ("history detail ".repeat(5) + "\n").repeat(900) + "COMPACT_SEED_DONE" };
+      }),
+      runOptions: (ctx) => ({
+        // Neither HTTP arrival order nor an additional user action identifies
+        // the worker. Both operations belong to the same armed user execution.
+        resolveContext: async (raw: any, run: any) => {
+          if (pressureSubmitted) {
+            expect(raw.owner).toBe(ctx.sessionIds.root);
+            const first = raw.purpose === "compact" ? compact : reason;
+            expect(raw).toMatchObject({ purpose: first.purpose, call: first.call, attempt: 1 });
+            ctx.identity.arm(raw.owner, "pressure", { purpose: first.purpose, call: first.call });
+            pressureSubmitted = false;
+          }
+          await ctx.identity.resolve(raw, run);
+        },
+        gates: [
+          { identity: compact, afterBytes: 0 },
+          { identity: reason, afterBytes: Buffer.byteLength(prefix("PARALLEL_REASON_STARTED")) },
+        ],
+      }),
+      async run(ctx) {
+        const owner = ctx.sessionIds.root!;
+        let tui = await ctx.startTui("root");
+        ctx.identity.arm(owner, "seed-history");
+        await tui.prompt("COMPACT_SEED_INPUT_731");
+        await waitForTurnReply(tui, ctx.world, owner, "COMPACT_SEED_DONE", "long reply committed", { predicate: ctx.checked(() => true) });
+        await ctx.waitForCalls(s => s.active === 0 && s.calls.length === 1);
+        ctx.identity.finish(owner);
+
+        pressureSubmitted = true;
+        await tui.prompt("KEEP_WORKING_DURING_COMPACT");
+        await Promise.all([ctx.run.waitReached(compact, { timeout: 30_000 }), ctx.run.waitReached(reason, { timeout: 30_000 })]);
+        await tui.waitFor(ctx.checked((s: string) => s.includes("PARALLEL_REASON_STARTED")), "Reason streams while the summary is paused");
+        expect(ctx.requests).toHaveLength(3);
+        const worker = ctx.requests.find(r => r.context.purpose === "compact")!;
+        const current = ctx.requests.find(r => r.context.execution === "pressure" && r.context.purpose === "reason")!;
+        expect(worker.context).toMatchObject(compact);
+        expect(current.context).toMatchObject(reason);
+        const segment = JSON.stringify(bodyOf(worker).messages);
+        expect(segment).toContain("ORIGINAL_LONG_REPLY_731");
+        expect(segment).not.toContain("COMPACT_SEED_INPUT_731");
+        expect(segment).not.toContain("KEEP_WORKING_DURING_COMPACT");
+        expect(JSON.stringify(bodyOf(current).messages)).toContain("ORIGINAL_LONG_REPLY_731");
+        expect(persisted(ctx.world).some(r => r.content.includes("COMPACT_SUMMARY_KEPT"))).toBe(false);
+        await tui.save("reason-with-summary-pending");
+
+        ctx.run.release(compact);
+        // The proxy's active count also includes cassette writes and cleanup.
+        await ctx.waitForCalls(s => s.calls.some((c: any) => c.identity.purpose === "compact" && c.state === "complete")
+          && s.calls.some((c: any) => c.identity.purpose === "reason" && c.state === "streaming"));
+        ctx.run.release(reason);
+        await waitForTurnReply(tui, ctx.world, owner, "PARALLEL_REASON_DONE", "concurrent reply committed", { predicate: ctx.checked(() => true) });
+        await ctx.waitForCalls(s => s.active === 0 && s.calls.length === 3);
+        await expect.poll(() => persisted(ctx.world).filter(r => r.thread_id === owner && r.content.includes("COMPACT_SUMMARY_KEPT")).length,
+          { timeout: 15_000 }).toBe(1);
+        ctx.identity.finish(owner);
+        await tui.save("compacted");
+        await tui.stop();
+
+        const db = new DatabaseSync(path.join(ctx.world.home, ".peri/threads/threads.db"), { readOnly: true });
+        try {
+          const source = db.prepare("SELECT message_id, excluded, projection FROM messages WHERE thread_id = ? AND content LIKE '%ORIGINAL_LONG_REPLY_731%'").get(owner)!;
+          const summary = db.prepare("SELECT message_id, excluded, projection FROM messages WHERE thread_id = ? AND content LIKE '%COMPACT_SUMMARY_KEPT%'").get(owner)!;
+          expect(source.excluded).toBe(1);
+          expect(summary.excluded).toBe(0);
+          expect(JSON.parse(String(source.projection)).superseded_by).toBe(summary.message_id);
+          expect(JSON.parse(String(summary.projection)).compact_range.source).toEqual([source.message_id, source.message_id]);
+        } finally { db.close(); }
+
+        tui = await ctx.startTui("root", { label: "after-compact-restart" });
+        expect(ctx.requests).toHaveLength(3);
+        ctx.identity.arm(owner, "after-compact");
+        await tui.prompt("CONTINUE_AFTER_COMPACT");
+        await waitForTurnReply(tui, ctx.world, owner, "COMPACT_CONTINUATION_DONE", "continued from committed summary", { predicate: ctx.checked(() => true) });
+        await ctx.waitForCalls(s => s.active === 0 && s.calls.length === 4);
+        const continuation = ctx.requests[3]!;
+        expect(continuation.context).toMatchObject(key("after-compact"));
+        const messages = JSON.stringify(bodyOf(continuation).messages);
+        expect(messages).toMatch(/COMPACT_SEED_INPUT_731.*COMPACT_SUMMARY_KEPT.*KEEP_WORKING_DURING_COMPACT.*PARALLEL_REASON_DONE.*CONTINUE_AFTER_COMPACT/);
+        expect(messages.split("COMPACT_SUMMARY_KEPT")).toHaveLength(2);
+        expect(messages).not.toContain("ORIGINAL_LONG_REPLY_731");
+        expect(messages).not.toContain("history detail");
+        ctx.identity.finish(owner);
+        await tui.save("continued-after-compact");
+      },
+    });
   });
 });

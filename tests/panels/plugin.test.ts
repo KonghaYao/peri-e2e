@@ -32,25 +32,23 @@ describe("panels: plugin", () => {
         }],
       } }),
     );
-    const pluginsDir = path.join(home, ".claude", "plugins");
-    const marketplaceDir = path.join(pluginsDir, "marketplaces", "claude-plugins-official");
+    const pluginsDir = path.join(home, ".peri", "plugins");
+    const marketplaceDir = path.join(pluginsDir, "marketplaces", "fixture-marketplace");
     fs.mkdirSync(marketplaceDir, { recursive: true });
     fs.writeFileSync(
       path.join(pluginsDir, "known_marketplaces.json"),
-      JSON.stringify({
-        "claude-plugins-official": {
-          source: { source: "github", repo: "anthropics/claude-plugins-official" },
-          installLocation: marketplaceDir,
-          autoUpdate: true,
-          lastUpdated: "2026-08-16T00:00:00Z",
-        },
-      }),
+      JSON.stringify([{
+        source: { source: "github", repo: "fixtures/fixture-marketplace" },
+        installLocation: marketplaceDir,
+        autoUpdate: false,
+        lastUpdated: "2026-08-16T00:00:00Z",
+      }]),
     );
     fs.writeFileSync(
       path.join(marketplaceDir, "marketplace.json"),
       JSON.stringify({
-        name: "claude-plugins-official",
-        plugins: [{ name: "example-plugin", version: "1.0.0", description: "Fixture plugin" }],
+        name: "fixture-marketplace",
+        plugins: [{ name: "example-plugin", source: "./plugins/example-plugin", version: "1.0.0", description: "Fixture plugin" }],
       }),
     );
     return home;
@@ -120,7 +118,8 @@ describe("panels: plugin", () => {
 
       // ── 基本断言 ──
       expect(panelOpenCapture.text).toContain("已安装");
-      expect(marketplacesCapture.text.length).toBeGreaterThan(30);
+      expect(marketplacesCapture.text).toContain("fixture-marketplace (cached)");
+      expect(marketplacesCapture.text).toContain("plugins: 1");
 
       // ── LLM judge：面板打开阶段 ──
       const openResult = await judge({
@@ -137,7 +136,7 @@ describe("panels: plugin", () => {
         ansiRaw: marketplacesCapture.raw,
         criteria: [
           "市场 Tab 应为当前激活的 Tab（高亮/反色样式）",
-          "内容区域应列出至少一个 marketplace 来源（如 claude-plugins-official），含来源类型标签（如 GitHub/Git/URL）和插件数量",
+          "内容区域应列出至少一个 marketplace 来源（如 fixture-marketplace），含来源类型标签（如 GitHub/Git/URL）和插件数量",
         ],
       });
       console.log("Judge (marketplaces):", JSON.stringify(mpResult, null, 2));

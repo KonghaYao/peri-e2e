@@ -4,22 +4,26 @@
 
 ## 快速运行
 
-`tui-tester` 已 vendored 并作为 npm workspace 安装，无需 submodule。准备一个已构建的 Peri 二进制：
+`tui-tester` 随仓库提供，由 npm workspace 安装。请在仓库根目录运行以下命令。离线回放必须设置 `PERI_SOURCE_ROOT`，并使用从该源码目录构建的二进制文件。
 
 ```bash
+export PERI_SOURCE_ROOT=/path/to/peri
+export PERI_BINARY="$PERI_SOURCE_ROOT/target/debug/peri"
 npm ci
 npm run e2e:replay:unit
 npm run e2e:replay:check
 npx tsc --noEmit --project tsconfig.replay-v2.json
 npm run e2e:replay:verify
-npm run e2e:replay:verify -- --drift-policy=source-anchored --peri-root /path/to/peri
+npm run e2e:replay:world-check
 npm run e2e:replay:migrate-refs -- --dry-run
-PERI_BINARY=/path/to/peri npm run e2e:replay
+npm run e2e:replay
 ```
 
 需要 Node、Python 3 与可用的 PTY。`PERI_BINARY` 指定已构建的 Peri 二进制（兼容旧名 `PERI_E2E_BINARY`）；未设置时使用 `PERI_SOURCE_ROOT/target/debug/peri`。默认 `e2e:replay` 只读取已封存的 v2 fixture，不启动模型上游，不补录缺失请求，不回退在线模型。显式更新 fixture 使用 `npm run e2e:replay:record`；CI 拒绝 record 模式。`npm run e2e:replay:smoke` 保留旧版同进程录制后重放的实验用例。`world:sync` / `world-check` / `migrate` 需要 `PERI_SOURCE_ROOT`（或 `--peri-root`）指向 Peri 源码。
 
-v2 业务目录包含 30 个固定场景：S01–S06 流式与协议，T01–T06 工具与环境，A01–A06 子 Agent，U01–U09 会话与交互，I01–I03 并发隔离。完整目录见 [fixture 说明](../fixtures/replay-v2/README.md)。这些场景通过本地合成模型响应驱动真实模型适配器、ACP、Agent、工具与 TUI；录制来源标记为 `local-fixture-model`、`realLlm: false`，不代表线上模型质量或可用性验证。实际通过情况、耗时和证据以对应 invocation 的报告为准。
+v2 目录共 67 个业务场景。原有 30 个场景覆盖流式与协议、工具与环境、子 Agent、会话与交互、并发隔离。B01–B12、H01–H12、M01–M12 分别覆盖后台子 Agent、异步 Shell 和 monitor，P01 覆盖 Peri 原生插件动态加载 MCP。默认回放 62 个场景，另有 5 个产品阻塞项，详见 [fixture 说明](../fixtures/replay-v2/README.md)。
+
+各场景通过本地合成模型响应驱动真实模型适配器、ACP、Agent、工具与 TUI。录制来源标记为 `local-fixture-model`、`realLlm: false`。线上模型质量和可用性不在验证范围内。实际结果、耗时和证据以当次运行的报告为准。
 
 每个场景的 fixture 包含初始化配置与工作文件 seed、原始 HTTP cassette、动态值声明和 portable 响应计划。seed 在创建会话前保存，不迁移或修改业务数据库。record 和 replay 分别创建新目录、新 HOME 与真实 ACP 会话，通过显式绑定复用录制。record 成功后删除旧 HOME/work，避免重放意外依赖录制环境。配置指纹、seed 哈希或请求发生变化时失败，必须显式审核并重录。
 
@@ -39,7 +43,7 @@ v2 业务目录包含 30 个固定场景：S01–S06 流式与协议，T01–T06
 | `../helpers/llm-replay-suite.ts` | record/replay-only 生命周期、seed、fixture 发布和逐场景报告 |
 | `../helpers/llm-replay-world.ts` | record 的共享 world 锁、staging 校验/替换，以及新 stub 的 ref/block0 门禁 |
 | `../helpers/llm-replay-*.ts` | 场景身份与真实终端驱动 |
-| `../tests/replay-v2/` | 30 个业务场景；检查真实屏幕、ACP 事件、历史与文件效果 |
+| `../tests/replay-v2/` | 检查真实屏幕、ACP 事件、历史与文件效果，另存已登记的阻塞用例 |
 
 部署入口同时设置 `PERI_MODEL_TRANSPORT_PROXY` 和 `PERI_REPLAY_RUN`。非法或不完整配置在启动时失败；不回退到真实模型。模型原始 endpoint/profile/credential identity 保持不变，网络路由在 HTTP 请求构建完后才生效。普通运行未设置变量时保持原路径。
 
@@ -61,7 +65,7 @@ I01 验证相同输入的双会话反转请求与响应顺序后，各自恢复�
 
 cassette `formatVersion` 为 2 时，system prompt 与 tool schema 从请求正文抽到共享 `fixtures/replay-v2/world/`，请求只保留 stub（其余字节原样）。加载顺序为 cassette seal → manifest → stub hash → world seal → 每条请求 raw/canonical hash → response hash。
 
-高频段有稳定 leaf：`sys.block0.main`、`sys.block1.<class>.prefix`、`sys.skills`、`sys.compact.summary`、`sys.compact.user`、`tools.Agent.*`（description + `send_only`）、`tools.Bash.*`（description）。`sys.block0.main` 由 `01_intro`–`06_tone_style` 按 `BASE_SECTIONS` 顺序组合并整体 trim（对齐 `split_system_blocks` 的 wire 行为）；同步前校验完整 8 项布局（01–06 `Cached`、`07_runtime` `Uncached`、`env` `Environment`）及每项 `include_str!` 路径，任何新增/缺失/zone/顺序/路径交换都直接失败。`sys.block1.<class>.prefix` 由 `07_runtime`、`10_hitl`、`11_subagent`、`12_ask_user` 按 `render` 的 join 顺序组合；main/replay-worker 的 `{{available_agents}}` 与 subagent 的 persona 属于录制时 wire 快照，固定在 `world-source-templates/block1.*`，只有源码段可被 world:sync 更新。`sys.compact.user` 由 `summary_user_prompt.md` 同步，`{summary_target_tokens}` 按运行时 `min(summary_max_tokens, 输出上限) / 2` 替换为 8000 后冻结进 world（U06 录制值）。`tools.Agent.*` 的 `name` 与其余 schema 字段锚定在 `world-source-templates/` 的全量模板上，只有 description 与 `send_only` 从 Peri 源同步；模板外的字段变化判为未锚定并拒绝。`tools.Bash.*` 同理由 `world-source-templates/Bash.*.json` 锚定 name/schema，description 由 `mcp-packages/workspace/src/descriptions/bash.md` 加 `[MCP:peri] ` 前缀同步。`npm run e2e:replay:world-sync` 只在源文件变化时改写这些 leaf 与 `world/seal.json`；`npm run e2e:replay:world-check` 用于确认是否需要显式同步。block1 拆成 prefix + skills + tail，tools 按工具对象拆 leaf，因此 skills/block0/prefix 变化不会改写 290 个 stub 或 61 个 cassette seal。未映射段（如 T06 hook prompt、block1 tail）保留内容寻址 leaf 并在同步报告中列出。
+高频段有稳定 leaf：`sys.block0.main`、`sys.block1.<class>.prefix`、`sys.skills`、`sys.compact.summary`、`sys.compact.user`、`tools.Agent.*`（description + `send_only`）、`tools.Bash.*`（description）。`sys.block0.main` 由 `01_intro`–`06_tone_style` 按 `BASE_SECTIONS` 顺序组合并整体 trim（对齐 `split_system_blocks` 的 wire 行为）；同步前校验完整 8 项布局（01–06 `Cached`、`07_runtime` `Uncached`、`env` `Environment`）及每项 `include_str!` 路径，任何新增/缺失/zone/顺序/路径交换都直接失败。`sys.block1.<class>.prefix` 由 `07_runtime`、`10_hitl`、`11_subagent`、`12_ask_user` 按 `render` 的 join 顺序组合；main/replay-worker 的 `{{available_agents}}` 与 subagent 的 persona 属于录制时 wire 快照，固定在 `world-source-templates/block1.*`，只有源码段可被 world:sync 更新。`sys.compact.user` 由 `summary_user_prompt.md` 同步，`{summary_target_tokens}` 按运行时 `min(summary_max_tokens, 输出上限) / 2` 替换为 8000 后冻结进 world（U06 录制值）。`tools.Agent.*` 的 `name` 与其余 schema 字段锚定在 `world-source-templates/` 的全量模板上，只有 description 与 `send_only` 从 Peri 源同步；模板外的字段变化判为未锚定并拒绝。`tools.Bash.*` 同理由 `world-source-templates/Bash.*.json` 锚定 name/schema，description 由 `mcp-packages/workspace/src/descriptions/bash.md` 加 `[MCP:peri] ` 前缀同步。`npm run e2e:replay:world-sync` 只在源文件变化时改写这些 leaf 与 `world/seal.json`；`npm run e2e:replay:world-check` 用于确认是否需要显式同步。block1 拆成 prefix + skills + tail，tools 按工具对象拆 leaf，因此仅同步 skills、block0 或 prefix 时，已有 stub 和 cassette seal 保持不变。未映射段（如 block1 tail）保留内容寻址 leaf 并在同步报告中列出。
 
 历史 cassette 的完全字面量 stub 用 `npm run e2e:replay:migrate-refs -- --dry-run` 一次性迁移；脚本要求 raw/canonical/response 三类字节等价、旧 leaf/recipe 不变、每个 migrated stub 至少含一个 world ref，且只允许新增 `sys.block1.<class>.tNN.tail` 与 `tools.sha256.*`，迁移后 `legacy=0`。record 路径必须传入 world + slots：`.lock-world` 串行化、先校验 staging world 与 cassette、再原子替换 world、最后发布 cassette。新 stub 出现 literal 或 block0 落到 `sys.sha256.*` 会失败；同内容重复录制不 rewrite world。迁移备份位于 staging 目录之外；swap 与回滚同时失败时旧 world 会保留，错误信息给出可恢复的完整路径。遗留的整体工具数组 leaf（`tools.sha256.*`）用 `node scripts/migrate-tool-leaves.mjs --write` 迁移为 `tools.anthropic.*` recipe；脚本只允许旧 leaf 与 recipe 在 Bash description 上不同，并同步更新 stub 哈希、seal 文件哈希与 `requestMeta`，默认 dry-run。
 
@@ -90,8 +94,8 @@ fast 模式去掉录制延时，recorded 模式按观察时间调度，实际时
 ## 使用边界
 
 - 模型代理只替换 LLM 网络响应。文件操作、MCP、时间和外部服务需要场景提供独立环境与断言。
-- TUI runner 的一次性执行绑定只用于明确会话、无遗留执行且单个输入动作的场景；同会话重叠执行需要实际生命周期证据，不允许首请求猜测。
-- U06 验收手动 compact 的辅助模型调用、摘要提交及续聊。T06 验收 `before_tool` prompt hook 的真实模型判定与 Bash 输入改写；不能由此声称任意 hook 阶段、任意 hook 配置或 prediction 分支均有业务覆盖。
+- 同一会话的显式输入、活动执行中的任务投递和退出后的任务唤醒要分别验证。Shell 和 monitor 场景用 `ScenarioIdentity.follow` 声明预期的新执行，并核对前次执行、首个请求和具体任务的投递证据。B11 验证 Stop 结束当前执行后，下一份子任务结果仍可唤醒父会话。
+- U06 验收异步摘要与主模型并发、原位提交及进程重启后续聊。T06 使用旧版 PreToolUse 配置作负向对照，校验无辅助模型请求、Bash 输入与输出未改写，且文件只追加一次。
 - 跨进程迟到请求的 generation fencing 仅有代理侧机制，未声称已完成 Peri 端到端覆盖。进程重启后的历史续聊、双进程独立 run 和旧执行取消分别由指定业务场景验收，不能与通用 generation fencing 混同。
 - v2 已使用不同 world 路径与 fresh session ID 重放，并验证 portable 子 Agent resume 与文件路径。跨操作系统、不同提示词版本或任意外部工具环境的迁移仍需明确契约；portable 不是自动修复环境漂移的功能。
 - 只约束场景声明的真实因果边。独立调用可反序，但合法调度若改变下一轮实际正文，仍严格失败，需要审核并录制对应分支；不承诺任意并发调度都能共用一条轨迹。

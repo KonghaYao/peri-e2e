@@ -16,7 +16,7 @@ export const P01_SERVER_KEY = `plugin:${P01_PLUGIN_NAME}:fixture`;
 export const P01_MCP_PORT = 18749;
 export const P01_MCP_URL = `http://127.0.0.1:${P01_MCP_PORT}/mcp`;
 /** 相对进程 cwd（world.work）解析；录制世界的绝对根路径不能写进 seed。 */
-export const P01_RELATIVE_INSTALL_PATH = `../home/.claude/plugins/cache/${P01_MARKETPLACE}/${P01_PLUGIN_NAME}/1.0.0`;
+export const P01_RELATIVE_INSTALL_PATH = `../home/.peri/plugins/cache/${P01_MARKETPLACE}/${P01_PLUGIN_NAME}/1.0.0`;
 export const P01_BUSINESS_TOOL = "mcp__plugin_fixture-plugin_fixture__echo";
 export const P01_ECHO_RESULT = "FIXTURE_ECHO";
 export const P01_BUSINESS_CASE = "P01_BUSINESS_CASE";
@@ -226,16 +226,16 @@ export async function startDynamicMcpFixture(port = P01_MCP_PORT): Promise<Dynam
 }
 
 /**
- * 写入插件安装 seed：manifest 声明 dynamic HTTP MCP，settings 启用该插件。
+ * 写入插件安装 seed：原生清单声明 dynamic HTTP MCP，plugin-settings.json 启用该插件。
  *
  * `install_path` 必须相对 cwd：seed 不允许包含录制世界的绝对根路径；Peri 按进程 cwd
  * （world.work）解析相对路径，两种模式得到同一份插件目录。
  */
 export async function writeDynamicPluginSeed(world: { home: string }): Promise<void> {
-  const pluginsDir = path.join(world.home, ".claude", "plugins");
+  const pluginsDir = path.join(world.home, ".peri", "plugins");
   const installDir = path.join(pluginsDir, "cache", P01_MARKETPLACE, P01_PLUGIN_NAME, "1.0.0");
-  await mkdir(path.join(installDir, ".claude-plugin"), { recursive: true });
-  await writeFile(path.join(installDir, ".claude-plugin", "plugin.json"), JSON.stringify({
+  await mkdir(path.join(installDir, ".peri-plugin"), { recursive: true });
+  await writeFile(path.join(installDir, ".peri-plugin", "plugin.json"), JSON.stringify({
     name: P01_PLUGIN_NAME,
     version: "1.0.0",
     description: "Dynamic HTTP MCP fixture plugin",
@@ -255,7 +255,7 @@ export async function writeDynamicPluginSeed(world: { home: string }): Promise<v
       origin: "PeriInstalled",
     }],
   }));
-  await writeFile(path.join(world.home, ".claude", "settings.json"), JSON.stringify({
+  await writeFile(path.join(world.home, ".peri", "plugin-settings.json"), JSON.stringify({
     enabledPlugins: [P01_PLUGIN_ID],
   }));
 }

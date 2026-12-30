@@ -88,3 +88,19 @@ The product version used for verification comes from `.github/peri-rev`. The
 world v2 migration re-anchored shared prompt/tool bytes without re-recording
 model responses; the 99 response blobs are unchanged since the imported
 snapshot.
+
+## RCRA replay update
+
+The migration counts and commit IDs above describe the earlier snapshots.
+The current catalog includes P01 for native Peri plugin discovery and MCP
+loading, bringing the total to 67 scenarios. The default suite runs 62.
+`config/replay-blocked.json` lists the five remaining blocked cases.
+
+The RCRA tests require a matching recording update, prepared separately
+with the local fixture model. The tests cover delivery across executions,
+Stop followed by a new task
+result, asynchronous compaction, disabled legacy prompt hooks and native
+plugin loading. The 99 unchanged response blobs refer to the original
+migration only. See [the product pin](.github/peri-rev) and the
+[world manifest](fixtures/replay-v2/world/manifest.json) for the current
+Peri revision and snapshot generation.

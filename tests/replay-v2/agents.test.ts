@@ -18,6 +18,16 @@ async function waitCompletedCall(context: ReplayScenarioContext, expected: CallI
   await context.waitForCalls((state) => state.calls.some((call: any) =>
     call.identity.owner === expected.owner && call.identity.execution === expected.execution && call.identity.call === expected.call && call.terminal === "complete"));
 }
+// Hold the child's final response until the parent has committed its answer.
+// A task notification must start a fresh execution without another user prompt.
+async function wakeParent(context: ReplayScenarioContext, actors: AgentIdentities,
+  tui: Awaited<ReturnType<ReplayScenarioContext["startTui"]>>, child: CallIdentity, answer: string, execution: string) {
+  await context.run.waitReached(child, { timeout: 30_000 });
+  await completed(context, tui, answer);
+  actors.arm(execution);
+  context.run.release(child);
+}
+
 function rootResult(context: ReplayScenarioContext, report: string) {
   const trace = persistedTrace(context);
   expect(trace.messages.some((entry) => entry.thread === trace.root && entry.message.role === "assistant"
@@ -25,29 +35,31 @@ function rootResult(context: ReplayScenarioContext, report: string) {
 }
 
 describe("A01–A06 real Agent delegation through recorded HTTP and offline TUI replay", () => {
-  it("A01 synchronous child creates a file and its completed toolcard remains visible", { timeout: 120_000 }, async () => {
+  it("A01 child writes a file and wakes the parent with a completed toolcard", { timeout: 120_000 }, async () => {
     let actors: AgentIdentities;
+    const child = identity("worker", "reason:2");
     await runReplayScenario({
-      id: "A01", title: "同步 child 创建、真实 Write 与完成工具卡", configure: configureAgent,
+      id: "A01", title: "子任务真实 Write 后唤醒父会话，展示完成工具卡", configure: configureAgent,
       upstream: async () => agentProvider((call, body): Reply => {
-        if (call.owner === "root" && call.call === "reason:1") return tools(delegate("A01-spawn", "A01_CHILD_TASK", true));
+        if (call.owner === "root" && call.execution === "turn-1" && call.call === "reason:1") return tools(delegate("A01-spawn", "A01_CHILD_TASK", true));
         if (call.owner === "worker" && call.call === "reason:1") return tools(write("A01-write", "a01-child.txt", "A01_CHILD_SIDE_EFFECT\n"));
         if (call.owner === "worker" && call.call === "reason:2") {
           expectResult(body, "A01-write", "a01-child.txt"); return text("A01_CHILD_REPORT_READY");
         }
-        if (call.owner === "root" && call.call === "reason:2") {
+        if (call.owner === "root" && call.execution === "turn-1" && call.call === "reason:2") {
           expectResult(body, "A01-spawn", "Background task"); return text("A01_PARENT_CONTINUED");
         }
-        if (call.owner === "root" && call.call === "reason:3") {
+        if (call.owner === "root" && call.execution === "child-report" && call.call === "reason:1") {
           expect(JSON.stringify(body.messages)).toContain("A01_CHILD_REPORT_READY");
           return text("A01_PARENT_ACCEPTED_CHILD_RESULT");
         }
         return unexpected(call);
       }),
-      runOptions(context) { const built = options(context, [{ tool: "A01-spawn", alias: "worker" }]); actors = built.actors; return built.proxy; },
+      runOptions(context) { const built = options(context, [{ tool: "A01-spawn", alias: "worker" }], [child]); actors = built.actors; return built.proxy; },
       async run(context) {
         const tui = await context.startTui("root", { rows: 50 });
         actors.arm("turn-1"); await tui.prompt("Execute A01.");
+        await wakeParent(context, actors, tui, child, "A01_PARENT_CONTINUED", "child-report");
         await completed(context, tui, "A01_PARENT_ACCEPTED_CHILD_RESULT");
         // 组展开后成员保持自身折叠（`✓` 头 + 摘要），完成态由常驻任务区行佐证。
         // capability 提醒到达时刻不定，可能并入本组并把组名写成 `Reminder · Agent`。
@@ -58,7 +70,7 @@ describe("A01–A06 real Agent delegation through recorded HTTP and offline TUI 
         await assertFile(context, "a01-child.txt", "A01_CHILD_SIDE_EFFECT\n");
         const trace = assertChildTrace(context, actors, "worker", "A01-spawn", "a01-child.txt", "A01_CHILD_REPORT_READY");
         rootResult(context, "A01_PARENT_ACCEPTED_CHILD_RESULT");
-        await tui.save("sync-child-completed");
+        await tui.save("child-completed-parent-awake");
         context.observe("independent-oracle", { ...trace, parentToolcardCompleted: true, file: "A01_CHILD_SIDE_EFFECT" });
       },
     });
@@ -67,12 +79,11 @@ describe("A01–A06 real Agent delegation through recorded HTTP and offline TUI 
   it("A02 identical-name and identical-prompt children complete in reverse order without crossing results", { timeout: 120_000 }, async () => {
     let actors: AgentIdentities;
     const heldLeft = identity("left", "reason:2");
-    // 右 child 完成后 root 的第一次唤醒必须先于 left 通知，否则 reason:3 的正文会随调度漂移。
-    const heldRoot = identity("root", "reason:3", "turn-1");
+    const heldRight = identity("right", "reason:2");
     await runReplayScenario({
       id: "A02", title: "同名同 prompt 双 child 并行，逆序完成且不串结果", configure: configureAgent,
       upstream: async () => agentProvider((call, body): Reply => {
-        if (call.owner === "root" && call.call === "reason:1") return tools(
+        if (call.owner === "root" && call.execution === "turn-1" && call.call === "reason:1") return tools(
           delegate("A02-left", "A02_IDENTICAL_CHILD_TASK", true), delegate("A02-right", "A02_IDENTICAL_CHILD_TASK", true));
         if (["left", "right"].includes(call.owner) && call.call === "reason:1") {
           return tools(write(`A02-write-${call.owner}`, `a02-${call.owner}.txt`, `A02_${call.owner.toUpperCase()}_SIDE_EFFECT\n`));
@@ -81,38 +92,40 @@ describe("A01–A06 real Agent delegation through recorded HTTP and offline TUI 
           expectResult(body, `A02-write-${call.owner}`, `a02-${call.owner}.txt`);
           return text(`A02_${call.owner.toUpperCase()}_REPORT`);
         }
-        if (call.owner === "root" && call.call === "reason:2") {
+        if (call.owner === "root" && call.execution === "turn-1" && call.call === "reason:2") {
           expectResult(body, "A02-left", "Background task"); expectResult(body, "A02-right", "Background task");
           return text("A02_PARENT_CONTINUES");
         }
-        if (call.owner === "root" && Number(call.call.split(":")[1]) >= 3) {
+        if (call.owner === "root" && call.execution === "right-report" && call.call === "reason:1") {
           const messages = JSON.stringify(body.messages);
-          const hasLeft = messages.includes("A02_LEFT_REPORT");
-          const hasRight = messages.includes("A02_RIGHT_REPORT");
-          if (hasLeft && hasRight) return text("A02_BOTH_RESULTS_CORRECTLY_OWNED");
+          expect(messages).toContain("A02_RIGHT_REPORT");
+          expect(messages).not.toContain("A02_LEFT_REPORT");
           return text("A02_PARTIAL_REPORT");
+        }
+        if (call.owner === "root" && call.execution === "left-report" && call.call === "reason:1") {
+          const messages = JSON.stringify(body.messages);
+          expect(messages).toContain("A02_RIGHT_REPORT");
+          expect(messages).toContain("A02_LEFT_REPORT");
+          return text("A02_BOTH_RESULTS_CORRECTLY_OWNED");
         }
         return unexpected(call);
       }),
       runOptions(context) {
-        const built = options(context, [{ tool: "A02-left", alias: "left" }, { tool: "A02-right", alias: "right" }], [heldLeft, heldRoot]);
+        const built = options(context, [{ tool: "A02-left", alias: "left" }, { tool: "A02-right", alias: "right" }], [heldLeft, heldRight]);
         actors = built.actors; return built.proxy;
       },
       async run(context) {
         const tui = await context.startTui("root", { rows: 60, cols: 140 });
         actors.arm("turn-1"); await tui.prompt("Execute A02.");
         await context.run.waitReached(heldLeft, { timeout: 30_000 });
-        await waitCompletedCall(context, identity("right", "reason:2"));
+        await wakeParent(context, actors, tui, heldRight, "A02_PARENT_CONTINUES", "right-report");
+        await waitCompletedCall(context, heldRight);
         const blocked = await tui.waitFor(healthy(context, (screen) => collapsedGroupCount(screen, /\bAgent\b/u) >= 2),
           "both delegated Agent cards are summarized while left response is gated");
         expect(blocked).not.toContain("A02_BOTH_RESULTS_CORRECTLY_OWNED");
         expect(context.proxy.snapshot(context.runId).calls.find((call: any) => call.identity.owner === "left" && call.identity.call === "reason:2")?.terminal).toBeNull();
         await tui.save("right-finished-left-held");
-        // 等到 root reason:3 已带着右 child 通知到达，再放行 left，避免正文随通知竞态变化。
-        await context.run.waitReached(heldRoot, { timeout: 30_000 });
-        context.run.release(heldLeft);
-        await waitCompletedCall(context, heldLeft);
-        context.run.release(heldRoot);
+        await wakeParent(context, actors, tui, heldLeft, "A02_PARTIAL_REPORT", "left-report");
         // 任务区的完成行只保留 3 秒。与父回复并行取证，逐组展开可能跨过这段时间。
         const doneCount = (screen: string) => (screen.match(/✔\s+agent\s+A02_IDENTICAL_CHILD_TASK/gu) ?? []).length;
         const [tasks] = await Promise.all([
@@ -185,6 +198,8 @@ describe("A01–A06 real Agent delegation through recorded HTTP and offline TUI 
 
   it("A04 resume uses the same persisted child and a new execution on a second user turn", { timeout: 120_000 }, async () => {
     let actors: AgentIdentities;
+    const created = identity("worker", "reason:2");
+    const resumed = identity("worker", "reason:2", "resumed");
     await runReplayScenario({
       id: "A04", title: "第二轮 resume 同一 child，portable 重绑定真实 UUID", configure: configureAgent,
       upstream: async () => agentProvider((call, body): Reply => {
@@ -194,7 +209,7 @@ describe("A01–A06 real Agent delegation through recorded HTTP and offline TUI 
         if (call.owner === "root" && call.execution === "turn-1" && call.call === "reason:2") {
           expectResult(body, "A04-spawn", "Background task"); return text("A04_FIRST_TURN_CONTINUES");
         }
-        if (call.owner === "root" && call.execution === "turn-1" && call.call === "reason:3") {
+        if (call.owner === "root" && call.execution === "first-report" && call.call === "reason:1") {
           expect(JSON.stringify(body.messages)).toContain("A04_CHILD_FIRST_REPORT");
           return text("A04_FIRST_TURN_COMPLETE");
         }
@@ -207,7 +222,7 @@ describe("A01–A06 real Agent delegation through recorded HTTP and offline TUI 
         if (call.owner === "root" && call.execution === "turn-2" && call.call === "reason:2") {
           expectResult(body, "A04-resume", "Background task"); return text("A04_RESUME_CONTINUES");
         }
-        if (call.owner === "root" && call.execution === "turn-2" && call.call === "reason:3") {
+        if (call.owner === "root" && call.execution === "resume-report" && call.call === "reason:1") {
           expect(JSON.stringify(body.messages)).toContain("A04_CHILD_RESUME_REPORT");
           expect(childIdFromResult(body, "A04-resume")).toBe(childIdFromResult(body, "A04-spawn"));
           return text("A04_RESUMED_EXISTING_CHILD_CONFIRMED");
@@ -215,15 +230,17 @@ describe("A01–A06 real Agent delegation through recorded HTTP and offline TUI 
         return unexpected(call);
       }),
       runOptions(context) {
-        const built = options(context, [{ tool: "A04-spawn", alias: "worker" }, { tool: "A04-resume", alias: "worker", action: "turn-2", execution: "resumed" }]);
+        const built = options(context, [{ tool: "A04-spawn", alias: "worker" }, { tool: "A04-resume", alias: "worker", action: "turn-2", execution: "resumed" }], [created, resumed]);
         actors = built.actors; return built.proxy;
       },
       async run(context) {
         const tui = await context.startTui("root", { rows: 60 });
         actors.arm("turn-1"); await tui.prompt("Execute A04 first phase.");
+        await wakeParent(context, actors, tui, created, "A04_FIRST_TURN_CONTINUES", "first-report");
         await completed(context, tui, "A04_FIRST_TURN_COMPLETE");
         const originalChild = actors.children.get("worker");
         actors.arm("turn-2"); await tui.prompt("Execute A04 second phase.");
+        await wakeParent(context, actors, tui, resumed, "A04_RESUME_CONTINUES", "resume-report");
         await completed(context, tui, "A04_RESUMED_EXISTING_CHILD_CONFIRMED");
         const expanded = await expandCollapsedGroups(tui);
         expect(expanded).toMatch(/✓\s+Agent resume A04_RESUMED_CHILD_TASK/u);
@@ -242,10 +259,11 @@ describe("A01–A06 real Agent delegation through recorded HTTP and offline TUI 
 
   it("A05 a child observes a real failed Read and recovers with a successful Write", { timeout: 120_000 }, async () => {
     let actors: AgentIdentities;
+    const child = identity("worker", "reason:3");
     await runReplayScenario({
       id: "A05", title: "后台 child 工具失败后真实恢复，子链保留错误与成功记录", configure: configureAgent,
       upstream: async () => agentProvider((call, body): Reply => {
-        if (call.owner === "root" && call.call === "reason:1") return tools(delegate("A05-spawn", "A05_RECOVER_CHILD_TASK", true));
+        if (call.owner === "root" && call.execution === "turn-1" && call.call === "reason:1") return tools(delegate("A05-spawn", "A05_RECOVER_CHILD_TASK", true));
         if (call.owner === "worker" && call.call === "reason:1") return tools(read("A05-failed-read", "a05-does-not-exist.txt"));
         if (call.owner === "worker" && call.call === "reason:2") {
           expectResult(body, "A05-failed-read", "a05-does-not-exist.txt", true);
@@ -253,26 +271,27 @@ describe("A01–A06 real Agent delegation through recorded HTTP and offline TUI 
           return tools(write("A05-recover-write", "a05-recovered.txt", "A05_RECOVERY_SIDE_EFFECT\n"));
         }
         if (call.owner === "worker" && call.call === "reason:3") { expectResult(body, "A05-recover-write", "a05-recovered.txt"); return text("A05_CHILD_RECOVERED_REPORT"); }
-        if (call.owner === "root" && call.call === "reason:2") { expectResult(body, "A05-spawn", "Background task"); return text("A05_PARENT_CONTINUED"); }
-        if (call.owner === "root" && call.call === "reason:3") {
+        if (call.owner === "root" && call.execution === "turn-1" && call.call === "reason:2") { expectResult(body, "A05-spawn", "Background task"); return text("A05_PARENT_CONTINUED"); }
+        if (call.owner === "root" && call.execution === "child-report" && call.call === "reason:1") {
           expect(JSON.stringify(body.messages)).toContain("A05_CHILD_RECOVERED_REPORT");
           return text("A05_RECOVERED_CHILD_RESULT_ACCEPTED");
         }
         return unexpected(call);
       }),
-      runOptions(context) { const built = options(context, [{ tool: "A05-spawn", alias: "worker", background: true }]); actors = built.actors; return built.proxy; },
+      runOptions(context) { const built = options(context, [{ tool: "A05-spawn", alias: "worker", background: true }], [child]); actors = built.actors; return built.proxy; },
       async run(context) {
         await assertMissingFile(context, "a05-does-not-exist.txt");
         const tui = await context.startTui("root", { rows: 55 });
         actors.arm("turn-1"); await tui.prompt("Execute A05.");
+        await wakeParent(context, actors, tui, child, "A05_PARENT_CONTINUED", "child-report");
         await completed(context, tui, "A05_RECOVERED_CHILD_RESULT_ACCEPTED");
         const expanded = await expandCollapsedGroups(tui);
         expect(expanded).toMatch(/✓\s+Agent replay-worker A05_RECOVER_CHILD_TASK/u);
         expect(expanded).toMatch(/✔\s+agent\s+A05_RECOVER_CHILD_TASK/u);
         await assertFile(context, "a05-recovered.txt", "A05_RECOVERY_SIDE_EFFECT\n");
         assertChildTrace(context, actors, "worker", "A05-spawn", "a05-recovered.txt", "A05_CHILD_RECOVERED_REPORT");
-        const child = actors.children.get("worker");
-        const failed = persistedTrace(context).messages.find((entry) => entry.thread === child && entry.message.role === "tool" && entry.message.tool_call_id === "A05-failed-read");
+        const childId = actors.children.get("worker");
+        const failed = persistedTrace(context).messages.find((entry) => entry.thread === childId && entry.message.role === "tool" && entry.message.tool_call_id === "A05-failed-read");
         expect(failed).toBeDefined();
         expect(failed!.message.is_error).toBe(true);
         expect(JSON.stringify(failed!.message.content)).toContain("File not found");

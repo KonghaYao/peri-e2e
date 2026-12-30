@@ -170,6 +170,24 @@ export class MonitorBindings {
   private readonly rules = new Map<string, any[]>();
   private readonly started = Date.now();
   constructor(readonly ctx: ReplayScenarioContext, readonly specs: MonitorSpec[]) {}
+  /** One wake per observed receipt and event, armed before releasing the command gate. */
+  follow(alias: string, after: string, action: string, alertSeq?: number) {
+    const id = this.raw(alias), host = this.host(alias);
+    this.ctx.identity.follow(this.ctx.sessionIds.root!, action, {
+      after, anchor: `monitor ${id} (${host}) -> ${alertSeq === undefined ? "terminal" : "alert " + alertSeq}`,
+      verify: body => {
+        const messages = body.messages ?? [];
+        const receipt = bodyText(body);
+        if (!receipt.includes(id) || !receipt.includes(host)) return false;
+        return messages.some((message: any) => {
+          const text = contentText(message.content);
+          return alertSeq === undefined
+            ? text.includes("MCP task on monitor finished with status") && text.includes(id)
+            : text.includes(`Monitor task ${id}`) && text.includes(`the latest matching event is seq ${alertSeq}.`);
+        });
+      },
+    });
+  }
   raw(alias: string) { const id = this.tasks.get(alias)?.raw; if (!id) throw new Error(`monitor receipt missing ${alias}`); return id; }
   host(alias: string) { const id = this.tasks.get(alias)?.host; if (!id) throw new Error(`host receipt missing ${alias}`); return id; }
   private bind(kind: string, alias: string, live: string, anchor: string) {

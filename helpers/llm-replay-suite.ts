@@ -46,7 +46,7 @@ export interface ReplayScenarioDefinition {
   sessionNames?: string[];
   configVersion?: string;
   logicalOrigin?: string;
-  /** 慢场景的真实上游等待；默认代理 30 秒期限，B10 需要覆盖 120 秒生产交接。 */
+  /** 代理的单次 HTTP 请求超时，默认 30 秒。 */
   requestTimeoutMs?: number;
   configure?(world: ReplayWorld): Promise<void> | void;
   upstream?(world: ReplayWorld): Promise<{ url: string; close(): Promise<unknown> | unknown; [key: string]: any }>;
@@ -262,6 +262,7 @@ export async function runReplayScenario(definition: ReplayScenarioDefinition): P
         typeof supplied.requestRules === "function" ? supplied.requestRules(call) : supplied.requestRules ?? []),
       portableResponses: mode === "replay" ? manifest.portableResponses : undefined,
       onRequest: async (observation: ReplayRequestObservation) => {
+        identity.verifyRequest(observation);
         syncOwners();
         await supplied.onRequest?.(observation);
         await bindings.onRequest(observation);

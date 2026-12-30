@@ -23,14 +23,14 @@ export const SOURCE_FILES = Object.freeze({
 });
 
 /**
- * Full Compact 首轮提示词的长度目标。U06 录制时 fixture 模型 output limit=32000，
- * summary_max_tokens 默认 16000；`full_compact.rs` 取 min(16000, 32000) / 2 = 8000。
- * world 只保存渲染后的冻结快照，因此同步时按运行时同名替换写入具体数值。
+ * Async Compact 首轮摘要的提示词长度目标。U06 设置 summary_max_tokens 为 16000，
+ * 经模型输出上限约束后，compact_v2/generation.rs 中的 SummaryBudget::initial_target_tokens
+ * 取一半得到 8000。world 同步时保留该场景渲染后的提示词。
  */
 export const COMPACT_USER_TARGET_TOKENS = 8000;
 export const COMPACT_USER_PLACEHOLDER = '{summary_target_tokens}';
 
-/** 与 `full_compact.rs::summary_instruction` 一致：替换全部占位符后冻结进 world。 */
+/** 与 compact_v2/generation.rs 中的 summary_instruction 一致，替换全部占位符。 */
 export function renderCompactUserPrompt(source) {
   return source.replaceAll(COMPACT_USER_PLACEHOLDER, String(COMPACT_USER_TARGET_TOKENS));
 }

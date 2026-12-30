@@ -41,7 +41,7 @@ describe("H01–H04 async shell output and ownership lifecycle", () => {
             expectResult(body, spec.id, "Background task started: mcp-");
             return text(`${entry.id}_PARENT_IDLE`);
           }
-          if (call.execution === "start" && call.call === "reason:3") {
+          if (call.execution === "completion" && call.call === "reason:1") {
             const result = resultFromBody(body, binding.task(name));
             expect(result).toBeDefined();
             expect(result!.state).toBe(entry.mode === "failure" ? "failed" : "succeeded");
@@ -51,11 +51,11 @@ describe("H01–H04 async shell output and ownership lifecycle", () => {
               file_path: result!.stdout!, ...(entry.mode === "large" ? { offset: 4001, limit: 1 } : {}),
             }));
           }
-          if (call.execution === "start" && call.call === "reason:4") {
+          if (call.execution === "completion" && call.call === "reason:2") {
             expectResult(body, `${entry.id}-read-stdout`, entry.mode === "large" ? tail : stdout.trim());
             return tools(tool(`${entry.id}-read-stderr`, "Read", { file_path: binding.output(name).stderr! }));
           }
-          if (call.execution === "start" && call.call === "reason:5") {
+          if (call.execution === "completion" && call.call === "reason:3") {
             expectResult(body, `${entry.id}-read-stderr`, stderr.trim());
             return text(`${entry.id}_SHELL_VERIFIED`);
           }
@@ -76,13 +76,14 @@ describe("H01–H04 async shell output and ownership lifecycle", () => {
             await expect.poll(async () => {
               const statuses = await programStatuses(tui, "parent-idle-shell-still-live");
               return { sawWorking: statuses.includes("working"), latest: statuses.at(-1) };
-            }, { timeout: 10_000 }).toEqual({ sawWorking: true, latest: "idle" });
+            }, { timeout: 10_000 }).toEqual({ sawWorking: true, latest: "done" });
             await tui.command("tasks");
             const panel = await tui.waitFor(ctx.checked((screen: string) => screen.includes("Background") && screen.includes(binding.task(name))), "real live Shell row in Tasks panel");
             expect(panel).toContain("1");
             await tui.save("live-shell-task-panel");
             await tui.key("Escape");
           }
+          binding.follow(name);
           await releaseShell(ctx, name);
           const after = await finished(ctx, tui, `${entry.id}_SHELL_VERIFIED`);
           expect(after).toContain("Read");
@@ -96,8 +97,8 @@ describe("H01–H04 async shell output and ownership lifecycle", () => {
           if (entry.mode === "large") expect(Buffer.byteLength(payload)).toBeGreaterThan(2 * 1024 * 1024);
           expect(await readFile(path.join(ctx.world.work, `${name}.result`), "utf8")).toBe(`${entry.id}_SIDE_EFFECT\n`);
           await assertStartedOnce(ctx, name);
-          const reads = ctx.requests.filter((request) => ["reason:3", "reason:4", "reason:5"].includes(request.context.call));
-          expect(reads.filter((request) => request.context.call === "reason:3")).toHaveLength(1);
+          const reads = ctx.requests.filter((request) => request.context.execution === "completion");
+          expect(reads.map(request => request.context.call)).toEqual(["reason:1", "reason:2", "reason:3"]);
           expect(resultText(JSON.parse(reads.at(-1)!.request.body.toString()), `${entry.id}-read-stdout`)).toContain(entry.mode === "large" ? tail : stdout.trim());
           ctx.observe("shell-independent-oracle", { pid, task: binding.task(name), state: result.state, exitCode: result.exitCode,
             stdoutBytes: Buffer.byteLength(entry.mode === "large" ? payload : stdout), stderr, starts: 1, completionRuns: 1 });
@@ -134,7 +135,7 @@ it("H11 v5 Bash default is foreground while explicit true remains background", {
         expect(resultText(body, "H11-foreground")).not.toContain("Background task started:");
         return text("H11_DEFAULTS_VERIFIED");
       }
-      if (call.execution === "start" && call.call === "reason:5") {
+      if (call.execution === "completion" && call.call === "reason:1") {
         expect(resultFromBody(body, binding.task("h11"))!.state).toBe("succeeded");
         return text("H11_BACKGROUND_SETTLED");
       }
@@ -149,9 +150,10 @@ it("H11 v5 Bash default is foreground while explicit true remains background", {
       expect(await readFile(path.join(ctx.world.work, "h11.foreground"), "utf8")).toBe("H11_FG_FILE\n");
       const body = JSON.parse(ctx.requests[0]!.request.body.toString());
       expect(body.tools.find((entry: any) => entry.name === "Bash").input_schema.properties.run_in_background.default).toBe(false);
-      // The OSC idle frame can arrive after the assistant's final text.
+      // The OSC done frame can arrive after the assistant's final text.
       await expect.poll(async () => (await programStatuses(tui, "default-foreground-explicit-background")).at(-1),
-        { timeout: 10_000 }).toBe("idle");
+        { timeout: 10_000 }).toBe("done");
+      binding.follow("h11");
       await releaseShell(ctx, "h11");
       await finished(ctx, tui, "H11_BACKGROUND_SETTLED"); ctx.identity.finish(ctx.sessionIds.root!);
       expect(await readFile(path.join(ctx.world.work, "h11.background"), "utf8")).toBe("H11_BACKGROUND_FILE\n");
