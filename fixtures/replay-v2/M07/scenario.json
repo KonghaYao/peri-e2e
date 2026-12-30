@@ -34,12 +34,12 @@
     ]
   },
   "recordedWorld": {
-    "root": "/tmp/peri-wire-e2e-r2VTwB",
-    "home": "/tmp/peri-wire-e2e-r2VTwB/home",
-    "work": "/tmp/peri-wire-e2e-r2VTwB/work"
+    "root": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-yeuasS",
+    "home": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-yeuasS/home",
+    "work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-yeuasS/work"
   },
   "recordedSessionIds": {
-    "root": "01a1edd9-10eb-7092-969b-d26f3043448e"
+    "root": "01a2c7a1-c6d1-7253-8bea-fe8c4893beb0"
   },
   "configurationFingerprint": "05823e66fc62355f655c2b5bc44c944d208faa003acf3e492a1ed99b4fff7d84",
   "bindings": [
@@ -47,28 +47,28 @@
       "owner": "world",
       "kind": "path",
       "alias": "root",
-      "recorded": "/tmp/peri-wire-e2e-r2VTwB",
+      "recorded": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-yeuasS",
       "anchor": "isolated scenario root"
     },
     {
       "owner": "world",
       "kind": "path",
       "alias": "home",
-      "recorded": "/tmp/peri-wire-e2e-r2VTwB/home",
+      "recorded": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-yeuasS/home",
       "anchor": "isolated scenario home"
     },
     {
       "owner": "world",
       "kind": "path",
       "alias": "work",
-      "recorded": "/tmp/peri-wire-e2e-r2VTwB/work",
+      "recorded": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-yeuasS/work",
       "anchor": "isolated scenario work"
     },
     {
       "owner": "world",
       "kind": "date",
       "alias": "today",
-      "recorded": "2026-11-18",
+      "recorded": "2026-12-30",
       "anchor": "ambient UTC date in system environment"
     },
     {
@@ -82,63 +82,63 @@
       "owner": "world",
       "kind": "os_version",
       "alias": "os_version",
-      "recorded": "Ubuntu 24.04.5 LTS",
+      "recorded": "Debian GNU/Linux 13 (trixie)",
       "anchor": "ambient OS version in system environment"
     },
     {
       "owner": "world",
       "kind": "session",
       "alias": "root",
-      "recorded": "01a1edd9-10eb-7092-969b-d26f3043448e",
+      "recorded": "01a2c7a1-c6d1-7253-8bea-fe8c4893beb0",
       "anchor": "ACP session/new result"
     },
     {
       "owner": "world",
       "kind": "task",
       "alias": "monitor-m07-host",
-      "recorded": "mcp-01a1edd9-1312-77f3-a85d-5d9225e118a3",
+      "recorded": "mcp-01a2c7a1-ca07-7990-994a-46f45c31f76a",
       "anchor": "monitor_start host receipt M07-start"
     },
     {
       "owner": "world",
       "kind": "task",
       "alias": "monitor-m07-raw",
-      "recorded": "monitor-01a1edd9-130e-7503-9823-92e1ccd71f52",
+      "recorded": "monitor-01a2c7a1-ca02-7b40-9421-62e457a3561e",
       "anchor": "monitor_start raw receipt M07-start"
     },
     {
       "owner": "world",
       "kind": "timestamp",
       "alias": "monitor-m07-event-1-ts",
-      "recorded": "2026-11-18T08:49:48.846106680+00:00",
+      "recorded": "2026-12-30T15:46:38.765422007+00:00",
       "anchor": "monitor M07-start event seq 1 capture timestamp"
     },
     {
       "owner": "world",
       "kind": "timestamp",
       "alias": "monitor-m07-M07-list-startedAt",
-      "recorded": "2026-11-18T08:49:48.814836024+00:00",
+      "recorded": "2026-12-30T15:46:38.722928741+00:00",
       "anchor": "monitor M07-start tool M07-list field /tasks/0/startedAt"
     },
     {
       "owner": "world",
       "kind": "timestamp",
       "alias": "monitor-m07-M07-list-lastUpdatedAt",
-      "recorded": "2026-11-18T08:49:53.820207334+00:00",
+      "recorded": "2026-12-30T15:46:43.728747363+00:00",
       "anchor": "monitor M07-start tool M07-list field /tasks/0/lastUpdatedAt"
     },
     {
       "owner": "world",
       "kind": "timestamp",
       "alias": "monitor-m07-M07-list-deadlineAt",
-      "recorded": "2026-11-18T08:49:53.814849748+00:00",
+      "recorded": "2026-12-30T15:46:43.722937193+00:00",
       "anchor": "monitor M07-start tool M07-list field /tasks/0/deadlineAt"
     },
     {
       "owner": "world",
       "kind": "timestamp",
       "alias": "monitor-m07-M07-list-finishedAt",
-      "recorded": "2026-11-18T08:49:53.820207334+00:00",
+      "recorded": "2026-12-30T15:46:43.728747363+00:00",
       "anchor": "monitor M07-start tool M07-list field /tasks/0/finishedAt"
     }
   ],
@@ -146,8 +146,8 @@
     {
       "identity": {
         "owner": "root",
-        "execution": "start",
-        "call": "reason:4",
+        "execution": "terminal",
+        "call": "reason:1",
         "attempt": 1,
         "purpose": "reason"
       },
@@ -176,7 +176,7 @@
         "kind": "utf8",
         "maxBytes": 128
       },
-      "sourceSha256": "23c972f1f4668f7e4927643dd3aedf96d9709b3fd6e1d436ece74524b1975f03"
+      "sourceSha256": "729ff722c89f1b33337269f7a08d060c1dd5c94e8ef839f032a501b56fa12d17"
     }
   ]
 }

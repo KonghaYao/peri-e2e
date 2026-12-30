@@ -28,12 +28,12 @@
     ]
   },
   "recordedWorld": {
-    "root": "/tmp/peri-wire-e2e-B1Feva",
-    "home": "/tmp/peri-wire-e2e-B1Feva/home",
-    "work": "/tmp/peri-wire-e2e-B1Feva/work"
+    "root": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-lIkbmi",
+    "home": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-lIkbmi/home",
+    "work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-lIkbmi/work"
   },
   "recordedSessionIds": {
-    "root": "01a1eddc-13e6-7461-b6dc-bc4e065bd5db"
+    "root": "01a2c7a2-7076-7cf1-ba60-c5a04f5c3f42"
   },
   "configurationFingerprint": "df187f98305fa3062978e45f9894f9eb2f155bc72a91002ff8c9203cefb8e1a6",
   "bindings": [
@@ -41,28 +41,28 @@
       "owner": "world",
       "kind": "path",
       "alias": "root",
-      "recorded": "/tmp/peri-wire-e2e-B1Feva",
+      "recorded": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-lIkbmi",
       "anchor": "isolated scenario root"
     },
     {
       "owner": "world",
       "kind": "path",
       "alias": "home",
-      "recorded": "/tmp/peri-wire-e2e-B1Feva/home",
+      "recorded": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-lIkbmi/home",
       "anchor": "isolated scenario home"
     },
     {
       "owner": "world",
       "kind": "path",
       "alias": "work",
-      "recorded": "/tmp/peri-wire-e2e-B1Feva/work",
+      "recorded": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-lIkbmi/work",
       "anchor": "isolated scenario work"
     },
     {
       "owner": "world",
       "kind": "date",
       "alias": "today",
-      "recorded": "2026-11-18",
+      "recorded": "2026-12-30",
       "anchor": "ambient UTC date in system environment"
     },
     {
@@ -76,42 +76,42 @@
       "owner": "world",
       "kind": "os_version",
       "alias": "os_version",
-      "recorded": "Ubuntu 24.04.5 LTS",
+      "recorded": "Debian GNU/Linux 13 (trixie)",
       "anchor": "ambient OS version in system environment"
     },
     {
       "owner": "world",
       "kind": "session",
       "alias": "root",
-      "recorded": "01a1eddc-13e6-7461-b6dc-bc4e065bd5db",
+      "recorded": "01a2c7a2-7076-7cf1-ba60-c5a04f5c3f42",
       "anchor": "ACP session/new result"
     },
     {
       "owner": "world",
       "kind": "task",
       "alias": "shell-h08",
-      "recorded": "mcp-01a1eddc-190b-7003-b01f-77ae4c93dac5",
+      "recorded": "mcp-01a2c7a2-73a5-7a00-a80d-a7bce4da7d7b",
       "anchor": "Bash tool receipt H08-background"
     },
     {
       "owner": "world",
       "kind": "task",
       "alias": "shell-h08-remote",
-      "recorded": "shell-01a1eddc-1906-7523-aead-5fc023333390",
+      "recorded": "shell-01a2c7a2-739c-74e0-af01-8c09c9a9b632",
       "anchor": "MCP remote task linked to Bash tool H08-background"
     },
     {
       "owner": "world",
       "kind": "path",
       "alias": "shell-h08-stdout",
-      "recorded": "/tmp/peri-wire-e2e-B1Feva/home/tmp/peri-bg-shell-01a1eddc-1906-7523-aead-5fc023333390-e992365b-c336-4926-bf7c-a90c71737638-stdout.log",
+      "recorded": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-lIkbmi/home/tmp/peri-bg-shell-01a2c7a2-739c-74e0-af01-8c09c9a9b632-3f66703c-5469-4829-b90b-466b80c57925-stdout.log",
       "anchor": "terminal stdout reference for H08-background"
     },
     {
       "owner": "world",
       "kind": "path",
       "alias": "shell-h08-stderr",
-      "recorded": "/tmp/peri-wire-e2e-B1Feva/home/tmp/peri-bg-shell-01a1eddc-1906-7523-aead-5fc023333390-79ec3054-0df5-4ba3-a347-0578c1c1f723-stderr.log",
+      "recorded": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-lIkbmi/home/tmp/peri-bg-shell-01a2c7a2-739c-74e0-af01-8c09c9a9b632-ab8bf79c-6ee6-479e-a9f7-a0df00c5a509-stderr.log",
       "anchor": "terminal stderr reference for H08-background"
     }
   ],

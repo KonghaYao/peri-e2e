@@ -1,0 +1,24 @@
+{
+  "v": 2,
+  "rawBytes": 89508,
+  "rawSha256": "40d59b650959964ddc3a3e2f5c309b4bcc7fdeef62f307e32bb163570e4db8a2",
+  "parts": [
+    "{\"model\":\"fixture-model\",\"max_tokens\":32000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Start H10 shell, then close the owning session.\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"<system-reminder version=\\\"1\\\" category=\\\"capability\\\" source=\\\"mcp\\\" kind=\\\"connection_summary\\\" severity=\\\"info\\\" delivery=\\\"configurable\\\" audiences=\\\"[&quot;model&quot;,&quot;tui&quot;,&quot;diagnostics&quot;]\\\" summary=\\\"&quot;MCP: 1 connected, 0 failed, 0 disabled&quot;\\\" metadata=\\\"{}\\\">MCP: 1 connected, 0 failed, 0 disabled\\n- peri (connected, 21 tools)\\n\\n已直接注入的 system MCP 工具按原始名称调用；其余 MCP 工具经 tool search 发现，名称格式为 mcp__&lt;server&gt;__&lt;tool&gt;。\\n\\nMCP 自助更新：可修改工作区 `.mcp.json` 或全局 `~/.peri/.mcp.json`（工作区覆盖全局），再用 ToolSearch 找到 deferred 工具 DiscoverMCP，调用 {&quot;method&quot;:&quot;update&quot;,&quot;params&quot;:{&quot;server&quot;:&quot;&lt;name&gt;&quot;}} 刷新当前会话的该实例；未运行会直接启动，仅影响当前会话，失败保持失败态，修正后可重试。</system-reminder>\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"H10-bash\",\"name\":\"Bash\",\"input\":{\"command\":\"printf '%s\\\\n' \\\"$$\\\" > h10.pid; printf 'started\\\\n' >> h10.starts; for i in {1..6000}; do [ -f h10.release ] && break; sleep 0.01; done; [ -f h10.release ] || exit 70; printf 'H10_FORBIDDEN_AFTER_CLOSE\\\\n' > h10.late\",\"run_in_background\":true}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"id\":\"H10-bash\",\"tool_use_id\":\"H10-bash\",\"content\":[{\"type\":\"text\",\"text\":\"Background task started: mcp-01a2c7a2-844f-7123-ac9a-332551bcc1ca. Its completion result will be delivered to the initiating session when it arrives; the delivered result is recorded at that point.\\n[Execution status: running, task_id: mcp-01a2c7a2-844f-7123-ac9a-332551bcc1ca]\"}],\"is_error\":false}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"H10_HISTORY_BEFORE_CLOSE\"}]},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"<system-reminder version=\\\"1\\\" category=\\\"task\\\" source=\\\"shell\\\" kind=\\\"failed\\\" severity=\\\"error\\\" delivery=\\\"configurable\\\" audiences=\\\"[&quot;model&quot;,&quot;tui&quot;,&quot;automation&quot;]\\\" summary=\\\"&quot;Shell task failed&quot;\\\" metadata=\\\"{&quot;server&quot;:&quot;workspace&quot;,&quot;task_id&quot;:&quot;mcp-01a2c7a2-844f-7123-ac9a-332551bcc1ca&quot;,&quot;remote_task_id&quot;:&quot;shell-01a2c7a2-8449-7c21-8be9-94faf66d3ba2&quot;,&quot;initiator&quot;:&quot;01a2c7a2-8227-7f41-b3d9-5cf9439e7527&quot;,&quot;task_owner&quot;:&quot;01a2c7a2-8227-7f41-b3d9-5cf9439e7527&quot;,&quot;delivery&quot;:&quot;initiator&quot;}\\\">后台任务结果\\ntask_id: mcp-01a2c7a2-844f-7123-ac9a-332551bcc1ca\\nagent: mcp\\nstate: failed\\nexit_code: unknown\\nstdout: unknown\\nstderr: unknown\\ndiagnostic: MCP task on workspace finished with status Cancelled. Background shell cancellation completed.</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"<system-reminder version=\\\"1\\\" category=\\\"lifecycle\\\" source=\\\"session_recovery\\\" kind=\\\"entry\\\" severity=\\\"warning\\\" delivery=\\\"required\\\" audiences=\\\"[&quot;model&quot;,&quot;tui&quot;,&quot;automation&quot;]\\\" summary=\\\"&quot;Session resumed from committed history&quot;\\\" metadata=\\\"{&quot;root_thread_id&quot;:&quot;01a2c7a2-8227-7f41-b3d9-5cf9439e7527&quot;,&quot;thread_id&quot;:&quot;01a2c7a2-8227-7f41-b3d9-5cf9439e7527&quot;,&quot;candidate_thread_ids&quot;:[],&quot;task_liveness&quot;:&quot;known&quot;,&quot;peripheral_tasks&quot;:[]}\\\">会话从中断后的已提交历史继续。旧工具调用不会自动重放。\\n本会话当前没有直接处于 working 的子任务。\\n外围任务：已确认当前没有仍存活的 Shell 任务。\\n</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":",
+    {
+      "leaf": "sys.block0.main",
+      "as": "json-string"
+    },
+    ",\"cache_control\":{\"type\":\"ephemeral\"}},{\"type\":\"text\",\"text\":",
+    {
+      "recipe": "sys.block1.main.t182",
+      "as": "json-string"
+    },
+    "}],\"tools\":",
+    {
+      "recipe": "tools.anthropic.main",
+      "as": "raw"
+    },
+    "}"
+  ],
+  "canonicalSha256": "cb6af9386a6e8f9b7543a132f70a6d6ce1de32e3b6782839b7d292934e5ea3d5"
+}

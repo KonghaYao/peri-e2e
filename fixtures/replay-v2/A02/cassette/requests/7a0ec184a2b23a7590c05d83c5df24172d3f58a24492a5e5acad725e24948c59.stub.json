@@ -1,7 +1,7 @@
 {
   "v": 2,
-  "rawBytes": 52960,
-  "rawSha256": "23e569f22887f2671d642d1d9a274e7b90d6f54b06033e74fc19805e69610e99",
+  "rawBytes": 53005,
+  "rawSha256": "a69032bddc1bef8561bd929cf658feee8df4789272bcd50b4cfc8407879c7805",
   "parts": [
     "{\"model\":\"fixture-model\",\"max_tokens\":32000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"A02_IDENTICAL_CHILD_TASK\",\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":",
     {
@@ -10,14 +10,15 @@
     },
     ",\"cache_control\":{\"type\":\"ephemeral\"}},{\"type\":\"text\",\"text\":",
     {
-      "recipe": "sys.block1.subagent.t59",
+      "recipe": "sys.block1.subagent.t78",
       "as": "json-string"
     },
     "}],\"tools\":",
     {
-      "recipe": "tools.anthropic.sub"
+      "recipe": "tools.anthropic.sub",
+      "as": "raw"
     },
     ",\"thinking\":{\"type\":\"enabled\",\"budget_tokens\":10000},\"output_config\":{\"effort\":\"medium\"}}"
   ],
-  "canonicalSha256": "01ec33a2c48e7c390cc5bf516ccc5c8429f4cfe0f7308a88718df90719ab65cf"
+  "canonicalSha256": "7d445c62ccbdd2811960148cb92c68be24f25f1da76e3724a6c0618154bd9daa"
 }

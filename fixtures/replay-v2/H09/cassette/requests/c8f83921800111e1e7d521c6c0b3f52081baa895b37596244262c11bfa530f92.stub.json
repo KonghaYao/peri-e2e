@@ -1,0 +1,24 @@
+{
+  "v": 2,
+  "rawBytes": 89245,
+  "rawSha256": "563439e661737cd6ca4f2259d938b697d5837d800976508d3329e0550b0abfb0",
+  "parts": [
+    "{\"model\":\"fixture-model\",\"max_tokens\":32000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Run H09 with a real background deadline.\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"<system-reminder version=\\\"1\\\" category=\\\"capability\\\" source=\\\"mcp\\\" kind=\\\"connection_summary\\\" severity=\\\"info\\\" delivery=\\\"configurable\\\" audiences=\\\"[&quot;model&quot;,&quot;tui&quot;,&quot;diagnostics&quot;]\\\" summary=\\\"&quot;MCP: 1 connected, 0 failed, 0 disabled&quot;\\\" metadata=\\\"{}\\\">MCP: 1 connected, 0 failed, 0 disabled\\n- peri (connected, 21 tools)\\n\\n已直接注入的 system MCP 工具按原始名称调用；其余 MCP 工具经 tool search 发现，名称格式为 mcp__&lt;server&gt;__&lt;tool&gt;。\\n\\nMCP 自助更新：可修改工作区 `.mcp.json` 或全局 `~/.peri/.mcp.json`（工作区覆盖全局），再用 ToolSearch 找到 deferred 工具 DiscoverMCP，调用 {&quot;method&quot;:&quot;update&quot;,&quot;params&quot;:{&quot;server&quot;:&quot;&lt;name&gt;&quot;}} 刷新当前会话的该实例；未运行会直接启动，仅影响当前会话，失败保持失败态，修正后可重试。</system-reminder>\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"H09-bash\",\"name\":\"Bash\",\"input\":{\"command\":\"printf '%s\\\\n' \\\"$$\\\" > h09.pid; printf 'started\\\\n' >> h09.starts; for i in {1..6000}; do [ -f h09.release ] && break; sleep 0.01; done; [ -f h09.release ] || exit 70; printf 'H09_FORBIDDEN_LATE_WRITE\\\\n' > h09.late\",\"run_in_background\":true,\"timeout\":3000}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"id\":\"H09-bash\",\"tool_use_id\":\"H09-bash\",\"content\":[{\"type\":\"text\",\"text\":\"Background task started: mcp-01a2c7a3-41a8-7e80-9388-62f5e68c900e. Its completion result will be delivered to the initiating session when it arrives; the delivered result is recorded at that point.\\n[Execution status: running, task_id: mcp-01a2c7a3-41a8-7e80-9388-62f5e68c900e]\"}],\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"H09_TIMEOUT_ARMED\"}]},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"<system-reminder version=\\\"1\\\" category=\\\"task\\\" source=\\\"shell\\\" kind=\\\"failed\\\" severity=\\\"error\\\" delivery=\\\"configurable\\\" audiences=\\\"[&quot;model&quot;,&quot;tui&quot;,&quot;automation&quot;]\\\" summary=\\\"&quot;Shell task timed_out&quot;\\\" metadata=\\\"{&quot;server&quot;:&quot;workspace&quot;,&quot;task_id&quot;:&quot;mcp-01a2c7a3-41a8-7e80-9388-62f5e68c900e&quot;,&quot;remote_task_id&quot;:&quot;shell-01a2c7a3-41a4-7793-b241-bbd21a370e38&quot;,&quot;initiator&quot;:&quot;01a2c7a3-3e67-7ce2-9b8e-20317f6091e8&quot;,&quot;task_owner&quot;:&quot;01a2c7a3-3e67-7ce2-9b8e-20317f6091e8&quot;,&quot;delivery&quot;:&quot;initiator&quot;}\\\">后台任务结果\\ntask_id: mcp-01a2c7a3-41a8-7e80-9388-62f5e68c900e\\nagent: bg-shell\\ncommand: printf &apos;%s\\\\n&apos; &quot;$$&quot; &gt; h09.pid; printf &apos;started\\\\n&apos; &gt;&gt; h09.starts; for i in {1..600\\nstate: timed_out\\nexit_code: unknown\\nstdout: /workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-quKlVf/home/tmp/peri-bg-shell-01a2c7a3-41a4-7793-b241-bbd21a370e38-ccc7f044-1a67-47b0-b91c-0dc25141175f-stdout.log\\nstderr: /workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-quKlVf/home/tmp/peri-bg-shell-01a2c7a3-41a4-7793-b241-bbd21a370e38-a93de374-53f0-4180-a6e5-1e9f241bb971-stderr.log\\ndiagnostic: 超时被终止；进程组已终止，逃逸子进程可能存活。\\n完整输出已保存到文件系统。需要检查结果时，请使用 `Read` 工具按需读取；大文件分段读取。</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":",
+    {
+      "leaf": "sys.block0.main",
+      "as": "json-string"
+    },
+    ",\"cache_control\":{\"type\":\"ephemeral\"}},{\"type\":\"text\",\"text\":",
+    {
+      "recipe": "sys.block1.main.t195",
+      "as": "json-string"
+    },
+    "}],\"tools\":",
+    {
+      "recipe": "tools.anthropic.main",
+      "as": "raw"
+    },
+    "}"
+  ],
+  "canonicalSha256": "6c18340eabcb59b4e5dc6aefcf233856c945fd2ed6f089ebd9e69569fa6c85aa"
+}

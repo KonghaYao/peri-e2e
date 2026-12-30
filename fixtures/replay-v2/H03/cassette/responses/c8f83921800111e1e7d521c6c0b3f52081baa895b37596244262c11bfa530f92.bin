@@ -1,0 +1,18 @@
+event: message_start
+data: {"type":"message_start","message":{"id":"root-completion-reason:1","type":"message","role":"assistant","model":"fixture-model","content":[],"stop_reason":null,"stop_sequence":null,"usage":{"input_tokens":20,"output_tokens":0}}}
+
+event: content_block_start
+data: {"type":"content_block_start","index":0,"content_block":{"type":"tool_use","id":"H03-read-stdout","name":"Read","input":{}}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"{\"file_path\":\"/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-kCegzc/home/tmp/peri-bg-shell-01a2c7a2-bc21-79c2-814a-6241d2da9a74-7d90e7ee-93b0-4b9a-b114-eb26cc07e85a-stdout.log\",\"offset\":4001,\"limit\":1}"}}
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":0}
+
+event: message_delta
+data: {"type":"message_delta","delta":{"stop_reason":"tool_use","stop_sequence":null},"usage":{"output_tokens":10}}
+
+event: message_stop
+data: {"type":"message_stop"}
+

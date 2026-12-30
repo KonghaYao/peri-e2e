@@ -36,12 +36,12 @@
     ]
   },
   "recordedWorld": {
-    "root": "/tmp/peri-wire-e2e-7mBA9w",
-    "home": "/tmp/peri-wire-e2e-7mBA9w/home",
-    "work": "/tmp/peri-wire-e2e-7mBA9w/work"
+    "root": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-tzYP3g",
+    "home": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-tzYP3g/home",
+    "work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-tzYP3g/work"
   },
   "recordedSessionIds": {
-    "root": "01a1edd7-d22f-7b80-a6e0-20d646b097dd"
+    "root": "01a2c7a1-2235-7162-8ae3-359adf395a6c"
   },
   "configurationFingerprint": "ab41bb646cbc7b72569c6ba7fe98afa0aacdd648dcf393a6f03e93c29b8c2fe5",
   "bindings": [
@@ -49,28 +49,28 @@
       "owner": "world",
       "kind": "path",
       "alias": "root",
-      "recorded": "/tmp/peri-wire-e2e-7mBA9w",
+      "recorded": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-tzYP3g",
       "anchor": "isolated scenario root"
     },
     {
       "owner": "world",
       "kind": "path",
       "alias": "home",
-      "recorded": "/tmp/peri-wire-e2e-7mBA9w/home",
+      "recorded": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-tzYP3g/home",
       "anchor": "isolated scenario home"
     },
     {
       "owner": "world",
       "kind": "path",
       "alias": "work",
-      "recorded": "/tmp/peri-wire-e2e-7mBA9w/work",
+      "recorded": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-tzYP3g/work",
       "anchor": "isolated scenario work"
     },
     {
       "owner": "world",
       "kind": "date",
       "alias": "today",
-      "recorded": "2026-11-18",
+      "recorded": "2026-12-30",
       "anchor": "ambient UTC date in system environment"
     },
     {
@@ -84,28 +84,28 @@
       "owner": "world",
       "kind": "os_version",
       "alias": "os_version",
-      "recorded": "Ubuntu 24.04.5 LTS",
+      "recorded": "Debian GNU/Linux 13 (trixie)",
       "anchor": "ambient OS version in system environment"
     },
     {
       "owner": "world",
       "kind": "session",
       "alias": "root",
-      "recorded": "01a1edd7-d22f-7b80-a6e0-20d646b097dd",
+      "recorded": "01a2c7a1-2235-7162-8ae3-359adf395a6c",
       "anchor": "ACP session/new result"
     },
     {
       "owner": "world",
       "kind": "thread",
       "alias": "child-worker",
-      "recorded": "01a1edd7-d3e7-79b2-acf6-ff383e95cf69",
+      "recorded": "01a2c7a1-24da-7760-9506-6fbeb61ceb82",
       "anchor": "created child worker"
     },
     {
       "owner": "world",
       "kind": "task",
       "alias": "task-A05-spawn",
-      "recorded": "bg-01a1edd7-d3e7-79b2-acf6-ff44000c12ed",
+      "recorded": "bg-01a2c7a1-24da-7760-9506-6fc99eb3f625",
       "anchor": "Agent background receipt A05-spawn"
     }
   ],

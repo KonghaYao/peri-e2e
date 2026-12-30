@@ -10,6 +10,402 @@
     {
       "identity": {
         "owner": "root",
+        "execution": "continuation",
+        "call": "reason:1",
+        "attempt": 1,
+        "purpose": "reason"
+      },
+      "requestRules": [
+        {
+          "path": "/messages/3/content/0/content/0/text",
+          "mode": "typed-template",
+          "systemText": false,
+          "pattern": [
+            {
+              "kind": "task",
+              "alias": "task-B06-spawn"
+            },
+            {
+              "kind": "thread",
+              "alias": "child-worker"
+            },
+            {
+              "kind": "thread",
+              "alias": "child-worker"
+            }
+          ],
+          "patternSha256": "1010b38e3948af12bad1d1e6cf06dbe0251395343121ed9795fa74fe30df9ed4",
+          "recorded": {
+            "task:task-B06-spawn": "bg-01a2c7a2-06be-7ea2-9a50-d411971664d2",
+            "thread:child-worker": "01a2c7a2-06be-7ea2-9a50-d4008287a4de"
+          },
+          "live": {
+            "task:task-B06-spawn": "bg-01a2c7a2-06be-7ea2-9a50-d411971664d2",
+            "thread:child-worker": "01a2c7a2-06be-7ea2-9a50-d4008287a4de"
+          }
+        },
+        {
+          "path": "/messages/4/content/0/input/resume_thread_id",
+          "mode": "typed-template",
+          "systemText": false,
+          "pattern": [
+            {
+              "kind": "thread",
+              "alias": "child-worker"
+            }
+          ],
+          "patternSha256": "1daaaba31be05e5246c26b9300b2e1ee7190a2e9255e84bbe2945780d3dedbc9",
+          "recorded": {
+            "thread:child-worker": "01a2c7a2-06be-7ea2-9a50-d4008287a4de"
+          },
+          "live": {
+            "thread:child-worker": "01a2c7a2-06be-7ea2-9a50-d4008287a4de"
+          }
+        },
+        {
+          "path": "/messages/5/content/0/content/0/text",
+          "mode": "typed-template",
+          "systemText": false,
+          "pattern": [
+            {
+              "kind": "thread",
+              "alias": "child-worker"
+            },
+            {
+              "kind": "task",
+              "alias": "task-B06-spawn"
+            }
+          ],
+          "patternSha256": "77cf5032b1468aa096044f2a598b4ea5af43e5d65a71fa828aca533d3865eb43",
+          "recorded": {
+            "thread:child-worker": "01a2c7a2-06be-7ea2-9a50-d4008287a4de",
+            "task:task-B06-spawn": "bg-01a2c7a2-06be-7ea2-9a50-d411971664d2"
+          },
+          "live": {
+            "thread:child-worker": "01a2c7a2-06be-7ea2-9a50-d4008287a4de",
+            "task:task-B06-spawn": "bg-01a2c7a2-06be-7ea2-9a50-d411971664d2"
+          }
+        },
+        {
+          "path": "/messages/7/content/0/text",
+          "mode": "typed-template",
+          "systemText": false,
+          "pattern": [
+            {
+              "kind": "task",
+              "alias": "task-B06-spawn"
+            },
+            {
+              "kind": "thread",
+              "alias": "child-worker"
+            },
+            {
+              "kind": "task",
+              "alias": "task-B06-spawn"
+            },
+            {
+              "kind": "thread",
+              "alias": "child-worker"
+            },
+            {
+              "kind": "thread",
+              "alias": "child-worker"
+            }
+          ],
+          "patternSha256": "65c85925a58f93ed6c11e0a37cbddeecb3457a93243632b2901651352259fc34",
+          "recorded": {
+            "task:task-B06-spawn": "bg-01a2c7a2-06be-7ea2-9a50-d411971664d2",
+            "thread:child-worker": "01a2c7a2-06be-7ea2-9a50-d4008287a4de"
+          },
+          "live": {
+            "task:task-B06-spawn": "bg-01a2c7a2-06be-7ea2-9a50-d411971664d2",
+            "thread:child-worker": "01a2c7a2-06be-7ea2-9a50-d4008287a4de"
+          }
+        },
+        {
+          "path": "/system/1/text",
+          "mode": "typed-template",
+          "systemText": true,
+          "pattern": [
+            {
+              "kind": "path",
+              "alias": "work"
+            },
+            {
+              "kind": "platform",
+              "alias": "platform"
+            },
+            {
+              "kind": "os_version",
+              "alias": "os_version"
+            },
+            {
+              "kind": "date",
+              "alias": "today"
+            },
+            {
+              "kind": "session",
+              "alias": "root"
+            }
+          ],
+          "patternSha256": "f0bbb3969a718a44a396941367e401b9e9f3fcd97fed905612176eefaaffa0ed",
+          "recorded": {
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-bpQItF/work",
+            "platform:platform": "linux",
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a2-0399-7010-ab24-fdb2f96f4e9c"
+          },
+          "live": {
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-bpQItF/work",
+            "platform:platform": "linux",
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a2-0399-7010-ab24-fdb2f96f4e9c"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "target": "http://fixture-model.test/v1/messages",
+        "headers": {
+          "content-type": "application/json",
+          "anthropic-version": "2023-06-01",
+          "anthropic-beta": "prompt-caching-2024-07-31"
+        },
+        "stub": "requests/76f1cee8b6bd73f7911cf8ce8d08032b618f91b15b5113c60d92a0126f10c2d8.stub.json"
+      },
+      "response": {
+        "file": "responses/76f1cee8b6bd73f7911cf8ce8d08032b618f91b15b5113c60d92a0126f10c2d8.bin",
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "chunks": [
+          {
+            "offset": 0,
+            "length": 835,
+            "atMs": 17.386567000000014,
+            "sha256": "8777e91783590f7e4513c958bf86b39f1a34f5a47bd6aa27fa2f680233f9c75c"
+          }
+        ],
+        "size": 835,
+        "submittedBytes": 835,
+        "sha256": "8777e91783590f7e4513c958bf86b39f1a34f5a47bd6aa27fa2f680233f9c75c",
+        "terminal": {
+          "kind": "complete",
+          "atMs": 18.024822000000086
+        },
+        "headersAtMs": 17.207486000000017,
+        "protocolFacts": {
+          "protocol": "anthropic",
+          "basis": "captured_body",
+          "terminalMarker": "seen",
+          "marker": "message_stop"
+        }
+      }
+    },
+    {
+      "identity": {
+        "owner": "root",
+        "execution": "continuation",
+        "call": "reason:2",
+        "attempt": 1,
+        "purpose": "reason"
+      },
+      "requestRules": [
+        {
+          "path": "/messages/3/content/0/content/0/text",
+          "mode": "typed-template",
+          "systemText": false,
+          "pattern": [
+            {
+              "kind": "task",
+              "alias": "task-B06-spawn"
+            },
+            {
+              "kind": "thread",
+              "alias": "child-worker"
+            },
+            {
+              "kind": "thread",
+              "alias": "child-worker"
+            }
+          ],
+          "patternSha256": "1010b38e3948af12bad1d1e6cf06dbe0251395343121ed9795fa74fe30df9ed4",
+          "recorded": {
+            "task:task-B06-spawn": "bg-01a2c7a2-06be-7ea2-9a50-d411971664d2",
+            "thread:child-worker": "01a2c7a2-06be-7ea2-9a50-d4008287a4de"
+          },
+          "live": {
+            "task:task-B06-spawn": "bg-01a2c7a2-06be-7ea2-9a50-d411971664d2",
+            "thread:child-worker": "01a2c7a2-06be-7ea2-9a50-d4008287a4de"
+          }
+        },
+        {
+          "path": "/messages/4/content/0/input/resume_thread_id",
+          "mode": "typed-template",
+          "systemText": false,
+          "pattern": [
+            {
+              "kind": "thread",
+              "alias": "child-worker"
+            }
+          ],
+          "patternSha256": "1daaaba31be05e5246c26b9300b2e1ee7190a2e9255e84bbe2945780d3dedbc9",
+          "recorded": {
+            "thread:child-worker": "01a2c7a2-06be-7ea2-9a50-d4008287a4de"
+          },
+          "live": {
+            "thread:child-worker": "01a2c7a2-06be-7ea2-9a50-d4008287a4de"
+          }
+        },
+        {
+          "path": "/messages/5/content/0/content/0/text",
+          "mode": "typed-template",
+          "systemText": false,
+          "pattern": [
+            {
+              "kind": "thread",
+              "alias": "child-worker"
+            },
+            {
+              "kind": "task",
+              "alias": "task-B06-spawn"
+            }
+          ],
+          "patternSha256": "77cf5032b1468aa096044f2a598b4ea5af43e5d65a71fa828aca533d3865eb43",
+          "recorded": {
+            "thread:child-worker": "01a2c7a2-06be-7ea2-9a50-d4008287a4de",
+            "task:task-B06-spawn": "bg-01a2c7a2-06be-7ea2-9a50-d411971664d2"
+          },
+          "live": {
+            "thread:child-worker": "01a2c7a2-06be-7ea2-9a50-d4008287a4de",
+            "task:task-B06-spawn": "bg-01a2c7a2-06be-7ea2-9a50-d411971664d2"
+          }
+        },
+        {
+          "path": "/messages/7/content/0/text",
+          "mode": "typed-template",
+          "systemText": false,
+          "pattern": [
+            {
+              "kind": "task",
+              "alias": "task-B06-spawn"
+            },
+            {
+              "kind": "thread",
+              "alias": "child-worker"
+            },
+            {
+              "kind": "task",
+              "alias": "task-B06-spawn"
+            },
+            {
+              "kind": "thread",
+              "alias": "child-worker"
+            },
+            {
+              "kind": "thread",
+              "alias": "child-worker"
+            }
+          ],
+          "patternSha256": "65c85925a58f93ed6c11e0a37cbddeecb3457a93243632b2901651352259fc34",
+          "recorded": {
+            "task:task-B06-spawn": "bg-01a2c7a2-06be-7ea2-9a50-d411971664d2",
+            "thread:child-worker": "01a2c7a2-06be-7ea2-9a50-d4008287a4de"
+          },
+          "live": {
+            "task:task-B06-spawn": "bg-01a2c7a2-06be-7ea2-9a50-d411971664d2",
+            "thread:child-worker": "01a2c7a2-06be-7ea2-9a50-d4008287a4de"
+          }
+        },
+        {
+          "path": "/system/1/text",
+          "mode": "typed-template",
+          "systemText": true,
+          "pattern": [
+            {
+              "kind": "path",
+              "alias": "work"
+            },
+            {
+              "kind": "platform",
+              "alias": "platform"
+            },
+            {
+              "kind": "os_version",
+              "alias": "os_version"
+            },
+            {
+              "kind": "date",
+              "alias": "today"
+            },
+            {
+              "kind": "session",
+              "alias": "root"
+            }
+          ],
+          "patternSha256": "f0bbb3969a718a44a396941367e401b9e9f3fcd97fed905612176eefaaffa0ed",
+          "recorded": {
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-bpQItF/work",
+            "platform:platform": "linux",
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a2-0399-7010-ab24-fdb2f96f4e9c"
+          },
+          "live": {
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-bpQItF/work",
+            "platform:platform": "linux",
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a2-0399-7010-ab24-fdb2f96f4e9c"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "target": "http://fixture-model.test/v1/messages",
+        "headers": {
+          "content-type": "application/json",
+          "anthropic-version": "2023-06-01",
+          "anthropic-beta": "prompt-caching-2024-07-31"
+        },
+        "stub": "requests/6ff8bac680f278efc9e5f2023a4755c6473f9d3eaf982f9845da632f02c5bda4.stub.json"
+      },
+      "response": {
+        "file": "responses/6ff8bac680f278efc9e5f2023a4755c6473f9d3eaf982f9845da632f02c5bda4.bin",
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "chunks": [
+          {
+            "offset": 0,
+            "length": 777,
+            "atMs": 29.29918399999997,
+            "sha256": "a431663b6c54fbcb63c87200d7a504cc141f3b7ad6eed4ceb3309e04c5c59286"
+          }
+        ],
+        "size": 777,
+        "submittedBytes": 777,
+        "sha256": "a431663b6c54fbcb63c87200d7a504cc141f3b7ad6eed4ceb3309e04c5c59286",
+        "terminal": {
+          "kind": "complete",
+          "atMs": 29.634491000000025
+        },
+        "headersAtMs": 29.14844599999992,
+        "protocolFacts": {
+          "protocol": "anthropic",
+          "basis": "captured_body",
+          "terminalMarker": "seen",
+          "marker": "message_stop"
+        }
+      }
+    },
+    {
+      "identity": {
+        "owner": "root",
         "execution": "turn-1",
         "call": "reason:1",
         "attempt": 1,
@@ -44,18 +440,18 @@
           ],
           "patternSha256": "f0bbb3969a718a44a396941367e401b9e9f3fcd97fed905612176eefaaffa0ed",
           "recorded": {
-            "path:work": "/tmp/peri-wire-e2e-GKLFvF/work",
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-bpQItF/work",
             "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1edd9-88fb-7923-bdd9-e56818b0bae8"
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a2-0399-7010-ab24-fdb2f96f4e9c"
           },
           "live": {
-            "path:work": "/tmp/peri-wire-e2e-GKLFvF/work",
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-bpQItF/work",
             "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1edd9-88fb-7923-bdd9-e56818b0bae8"
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a2-0399-7010-ab24-fdb2f96f4e9c"
           }
         }
       ],
@@ -79,7 +475,7 @@
           {
             "offset": 0,
             "length": 893,
-            "atMs": 32.95721300000014,
+            "atMs": 70.2056329999998,
             "sha256": "9e313558deb07457556ba81a1f771c16f53d6e2be3a90f1ae83799a710a0a01e"
           }
         ],
@@ -88,9 +484,9 @@
         "sha256": "9e313558deb07457556ba81a1f771c16f53d6e2be3a90f1ae83799a710a0a01e",
         "terminal": {
           "kind": "complete",
-          "atMs": 34.13108000000011
+          "atMs": 71.82955700000002
         },
-        "headersAtMs": 32.40511500000002,
+        "headersAtMs": 69.52434299999982,
         "protocolFacts": {
           "protocol": "anthropic",
           "basis": "captured_body",
@@ -128,12 +524,12 @@
           ],
           "patternSha256": "1010b38e3948af12bad1d1e6cf06dbe0251395343121ed9795fa74fe30df9ed4",
           "recorded": {
-            "task:task-B06-spawn": "bg-01a1edd9-8ec8-7f53-bb43-a564dffbe989",
-            "thread:child-worker": "01a1edd9-8ec8-7f53-bb43-a556a28e7ff6"
+            "task:task-B06-spawn": "bg-01a2c7a2-06be-7ea2-9a50-d411971664d2",
+            "thread:child-worker": "01a2c7a2-06be-7ea2-9a50-d4008287a4de"
           },
           "live": {
-            "task:task-B06-spawn": "bg-01a1edd9-8ec8-7f53-bb43-a564dffbe989",
-            "thread:child-worker": "01a1edd9-8ec8-7f53-bb43-a556a28e7ff6"
+            "task:task-B06-spawn": "bg-01a2c7a2-06be-7ea2-9a50-d411971664d2",
+            "thread:child-worker": "01a2c7a2-06be-7ea2-9a50-d4008287a4de"
           }
         },
         {
@@ -164,18 +560,18 @@
           ],
           "patternSha256": "f0bbb3969a718a44a396941367e401b9e9f3fcd97fed905612176eefaaffa0ed",
           "recorded": {
-            "path:work": "/tmp/peri-wire-e2e-GKLFvF/work",
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-bpQItF/work",
             "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1edd9-88fb-7923-bdd9-e56818b0bae8"
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a2-0399-7010-ab24-fdb2f96f4e9c"
           },
           "live": {
-            "path:work": "/tmp/peri-wire-e2e-GKLFvF/work",
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-bpQItF/work",
             "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1edd9-88fb-7923-bdd9-e56818b0bae8"
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a2-0399-7010-ab24-fdb2f96f4e9c"
           }
         }
       ],
@@ -199,18 +595,18 @@
           {
             "offset": 0,
             "length": 935,
-            "atMs": 21.219552999999905,
-            "sha256": "91f6162f79948fbb54d44e83cc34d6b05e745d9f35a3cab5eacc134b29da5047"
+            "atMs": 45.16179799999986,
+            "sha256": "0e0d0a205443b505db723f50ea00a016e217b5b7341e11e264cfe7e99791451d"
           }
         ],
         "size": 935,
         "submittedBytes": 935,
-        "sha256": "91f6162f79948fbb54d44e83cc34d6b05e745d9f35a3cab5eacc134b29da5047",
+        "sha256": "0e0d0a205443b505db723f50ea00a016e217b5b7341e11e264cfe7e99791451d",
         "terminal": {
           "kind": "complete",
-          "atMs": 21.830754999999954
+          "atMs": 49.11982899999998
         },
-        "headersAtMs": 20.95653799999991,
+        "headersAtMs": 44.146964000000025,
         "protocolFacts": {
           "protocol": "anthropic",
           "basis": "captured_body",
@@ -248,12 +644,12 @@
           ],
           "patternSha256": "1010b38e3948af12bad1d1e6cf06dbe0251395343121ed9795fa74fe30df9ed4",
           "recorded": {
-            "task:task-B06-spawn": "bg-01a1edd9-8ec8-7f53-bb43-a564dffbe989",
-            "thread:child-worker": "01a1edd9-8ec8-7f53-bb43-a556a28e7ff6"
+            "task:task-B06-spawn": "bg-01a2c7a2-06be-7ea2-9a50-d411971664d2",
+            "thread:child-worker": "01a2c7a2-06be-7ea2-9a50-d4008287a4de"
           },
           "live": {
-            "task:task-B06-spawn": "bg-01a1edd9-8ec8-7f53-bb43-a564dffbe989",
-            "thread:child-worker": "01a1edd9-8ec8-7f53-bb43-a556a28e7ff6"
+            "task:task-B06-spawn": "bg-01a2c7a2-06be-7ea2-9a50-d411971664d2",
+            "thread:child-worker": "01a2c7a2-06be-7ea2-9a50-d4008287a4de"
           }
         },
         {
@@ -268,10 +664,10 @@
           ],
           "patternSha256": "1daaaba31be05e5246c26b9300b2e1ee7190a2e9255e84bbe2945780d3dedbc9",
           "recorded": {
-            "thread:child-worker": "01a1edd9-8ec8-7f53-bb43-a556a28e7ff6"
+            "thread:child-worker": "01a2c7a2-06be-7ea2-9a50-d4008287a4de"
           },
           "live": {
-            "thread:child-worker": "01a1edd9-8ec8-7f53-bb43-a556a28e7ff6"
+            "thread:child-worker": "01a2c7a2-06be-7ea2-9a50-d4008287a4de"
           }
         },
         {
@@ -290,12 +686,12 @@
           ],
           "patternSha256": "77cf5032b1468aa096044f2a598b4ea5af43e5d65a71fa828aca533d3865eb43",
           "recorded": {
-            "thread:child-worker": "01a1edd9-8ec8-7f53-bb43-a556a28e7ff6",
-            "task:task-B06-spawn": "bg-01a1edd9-8ec8-7f53-bb43-a564dffbe989"
+            "thread:child-worker": "01a2c7a2-06be-7ea2-9a50-d4008287a4de",
+            "task:task-B06-spawn": "bg-01a2c7a2-06be-7ea2-9a50-d411971664d2"
           },
           "live": {
-            "thread:child-worker": "01a1edd9-8ec8-7f53-bb43-a556a28e7ff6",
-            "task:task-B06-spawn": "bg-01a1edd9-8ec8-7f53-bb43-a564dffbe989"
+            "thread:child-worker": "01a2c7a2-06be-7ea2-9a50-d4008287a4de",
+            "task:task-B06-spawn": "bg-01a2c7a2-06be-7ea2-9a50-d411971664d2"
           }
         },
         {
@@ -326,18 +722,18 @@
           ],
           "patternSha256": "f0bbb3969a718a44a396941367e401b9e9f3fcd97fed905612176eefaaffa0ed",
           "recorded": {
-            "path:work": "/tmp/peri-wire-e2e-GKLFvF/work",
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-bpQItF/work",
             "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1edd9-88fb-7923-bdd9-e56818b0bae8"
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a2-0399-7010-ab24-fdb2f96f4e9c"
           },
           "live": {
-            "path:work": "/tmp/peri-wire-e2e-GKLFvF/work",
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-bpQItF/work",
             "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1edd9-88fb-7923-bdd9-e56818b0bae8"
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a2-0399-7010-ab24-fdb2f96f4e9c"
           }
         }
       ],
@@ -361,7 +757,7 @@
           {
             "offset": 0,
             "length": 767,
-            "atMs": 18.60807100000011,
+            "atMs": 14.452845000000025,
             "sha256": "cfddba4bce699f5219eefa0c376c5053e169df86dc76ede522f6ed98cae8a9b6"
           }
         ],
@@ -370,405 +766,9 @@
         "sha256": "cfddba4bce699f5219eefa0c376c5053e169df86dc76ede522f6ed98cae8a9b6",
         "terminal": {
           "kind": "complete",
-          "atMs": 19.027890999999954
+          "atMs": 14.944788000000017
         },
-        "headersAtMs": 18.434704999999894,
-        "protocolFacts": {
-          "protocol": "anthropic",
-          "basis": "captured_body",
-          "terminalMarker": "seen",
-          "marker": "message_stop"
-        }
-      }
-    },
-    {
-      "identity": {
-        "owner": "root",
-        "execution": "turn-1",
-        "call": "reason:4",
-        "attempt": 1,
-        "purpose": "reason"
-      },
-      "requestRules": [
-        {
-          "path": "/messages/3/content/0/content/0/text",
-          "mode": "typed-template",
-          "systemText": false,
-          "pattern": [
-            {
-              "kind": "task",
-              "alias": "task-B06-spawn"
-            },
-            {
-              "kind": "thread",
-              "alias": "child-worker"
-            },
-            {
-              "kind": "thread",
-              "alias": "child-worker"
-            }
-          ],
-          "patternSha256": "1010b38e3948af12bad1d1e6cf06dbe0251395343121ed9795fa74fe30df9ed4",
-          "recorded": {
-            "task:task-B06-spawn": "bg-01a1edd9-8ec8-7f53-bb43-a564dffbe989",
-            "thread:child-worker": "01a1edd9-8ec8-7f53-bb43-a556a28e7ff6"
-          },
-          "live": {
-            "task:task-B06-spawn": "bg-01a1edd9-8ec8-7f53-bb43-a564dffbe989",
-            "thread:child-worker": "01a1edd9-8ec8-7f53-bb43-a556a28e7ff6"
-          }
-        },
-        {
-          "path": "/messages/4/content/0/input/resume_thread_id",
-          "mode": "typed-template",
-          "systemText": false,
-          "pattern": [
-            {
-              "kind": "thread",
-              "alias": "child-worker"
-            }
-          ],
-          "patternSha256": "1daaaba31be05e5246c26b9300b2e1ee7190a2e9255e84bbe2945780d3dedbc9",
-          "recorded": {
-            "thread:child-worker": "01a1edd9-8ec8-7f53-bb43-a556a28e7ff6"
-          },
-          "live": {
-            "thread:child-worker": "01a1edd9-8ec8-7f53-bb43-a556a28e7ff6"
-          }
-        },
-        {
-          "path": "/messages/5/content/0/content/0/text",
-          "mode": "typed-template",
-          "systemText": false,
-          "pattern": [
-            {
-              "kind": "thread",
-              "alias": "child-worker"
-            },
-            {
-              "kind": "task",
-              "alias": "task-B06-spawn"
-            }
-          ],
-          "patternSha256": "77cf5032b1468aa096044f2a598b4ea5af43e5d65a71fa828aca533d3865eb43",
-          "recorded": {
-            "thread:child-worker": "01a1edd9-8ec8-7f53-bb43-a556a28e7ff6",
-            "task:task-B06-spawn": "bg-01a1edd9-8ec8-7f53-bb43-a564dffbe989"
-          },
-          "live": {
-            "thread:child-worker": "01a1edd9-8ec8-7f53-bb43-a556a28e7ff6",
-            "task:task-B06-spawn": "bg-01a1edd9-8ec8-7f53-bb43-a564dffbe989"
-          }
-        },
-        {
-          "path": "/messages/7/content/0/text",
-          "mode": "typed-template",
-          "systemText": false,
-          "pattern": [
-            {
-              "kind": "task",
-              "alias": "task-B06-spawn"
-            },
-            {
-              "kind": "thread",
-              "alias": "child-worker"
-            },
-            {
-              "kind": "task",
-              "alias": "task-B06-spawn"
-            },
-            {
-              "kind": "thread",
-              "alias": "child-worker"
-            },
-            {
-              "kind": "thread",
-              "alias": "child-worker"
-            }
-          ],
-          "patternSha256": "65c85925a58f93ed6c11e0a37cbddeecb3457a93243632b2901651352259fc34",
-          "recorded": {
-            "task:task-B06-spawn": "bg-01a1edd9-8ec8-7f53-bb43-a564dffbe989",
-            "thread:child-worker": "01a1edd9-8ec8-7f53-bb43-a556a28e7ff6"
-          },
-          "live": {
-            "task:task-B06-spawn": "bg-01a1edd9-8ec8-7f53-bb43-a564dffbe989",
-            "thread:child-worker": "01a1edd9-8ec8-7f53-bb43-a556a28e7ff6"
-          }
-        },
-        {
-          "path": "/system/1/text",
-          "mode": "typed-template",
-          "systemText": true,
-          "pattern": [
-            {
-              "kind": "path",
-              "alias": "work"
-            },
-            {
-              "kind": "platform",
-              "alias": "platform"
-            },
-            {
-              "kind": "os_version",
-              "alias": "os_version"
-            },
-            {
-              "kind": "date",
-              "alias": "today"
-            },
-            {
-              "kind": "session",
-              "alias": "root"
-            }
-          ],
-          "patternSha256": "f0bbb3969a718a44a396941367e401b9e9f3fcd97fed905612176eefaaffa0ed",
-          "recorded": {
-            "path:work": "/tmp/peri-wire-e2e-GKLFvF/work",
-            "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1edd9-88fb-7923-bdd9-e56818b0bae8"
-          },
-          "live": {
-            "path:work": "/tmp/peri-wire-e2e-GKLFvF/work",
-            "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1edd9-88fb-7923-bdd9-e56818b0bae8"
-          }
-        }
-      ],
-      "request": {
-        "method": "POST",
-        "target": "http://fixture-model.test/v1/messages",
-        "headers": {
-          "content-type": "application/json",
-          "anthropic-version": "2023-06-01",
-          "anthropic-beta": "prompt-caching-2024-07-31"
-        },
-        "stub": "requests/5e6ba4c7984f6946e1363e9c08b8a30b0750c7d07aa3cf62be03029dec39c8e6.stub.json"
-      },
-      "response": {
-        "file": "responses/5e6ba4c7984f6946e1363e9c08b8a30b0750c7d07aa3cf62be03029dec39c8e6.bin",
-        "status": 200,
-        "headers": {
-          "content-type": "text/event-stream"
-        },
-        "chunks": [
-          {
-            "offset": 0,
-            "length": 829,
-            "atMs": 10.148668000000043,
-            "sha256": "ec152005d978a1ea40805880832f0c0250d9c3faa9befdeeff8833ccfbf98092"
-          }
-        ],
-        "size": 829,
-        "submittedBytes": 829,
-        "sha256": "ec152005d978a1ea40805880832f0c0250d9c3faa9befdeeff8833ccfbf98092",
-        "terminal": {
-          "kind": "complete",
-          "atMs": 10.408914999999979
-        },
-        "headersAtMs": 10.040772999999945,
-        "protocolFacts": {
-          "protocol": "anthropic",
-          "basis": "captured_body",
-          "terminalMarker": "seen",
-          "marker": "message_stop"
-        }
-      }
-    },
-    {
-      "identity": {
-        "owner": "root",
-        "execution": "turn-1",
-        "call": "reason:5",
-        "attempt": 1,
-        "purpose": "reason"
-      },
-      "requestRules": [
-        {
-          "path": "/messages/3/content/0/content/0/text",
-          "mode": "typed-template",
-          "systemText": false,
-          "pattern": [
-            {
-              "kind": "task",
-              "alias": "task-B06-spawn"
-            },
-            {
-              "kind": "thread",
-              "alias": "child-worker"
-            },
-            {
-              "kind": "thread",
-              "alias": "child-worker"
-            }
-          ],
-          "patternSha256": "1010b38e3948af12bad1d1e6cf06dbe0251395343121ed9795fa74fe30df9ed4",
-          "recorded": {
-            "task:task-B06-spawn": "bg-01a1edd9-8ec8-7f53-bb43-a564dffbe989",
-            "thread:child-worker": "01a1edd9-8ec8-7f53-bb43-a556a28e7ff6"
-          },
-          "live": {
-            "task:task-B06-spawn": "bg-01a1edd9-8ec8-7f53-bb43-a564dffbe989",
-            "thread:child-worker": "01a1edd9-8ec8-7f53-bb43-a556a28e7ff6"
-          }
-        },
-        {
-          "path": "/messages/4/content/0/input/resume_thread_id",
-          "mode": "typed-template",
-          "systemText": false,
-          "pattern": [
-            {
-              "kind": "thread",
-              "alias": "child-worker"
-            }
-          ],
-          "patternSha256": "1daaaba31be05e5246c26b9300b2e1ee7190a2e9255e84bbe2945780d3dedbc9",
-          "recorded": {
-            "thread:child-worker": "01a1edd9-8ec8-7f53-bb43-a556a28e7ff6"
-          },
-          "live": {
-            "thread:child-worker": "01a1edd9-8ec8-7f53-bb43-a556a28e7ff6"
-          }
-        },
-        {
-          "path": "/messages/5/content/0/content/0/text",
-          "mode": "typed-template",
-          "systemText": false,
-          "pattern": [
-            {
-              "kind": "thread",
-              "alias": "child-worker"
-            },
-            {
-              "kind": "task",
-              "alias": "task-B06-spawn"
-            }
-          ],
-          "patternSha256": "77cf5032b1468aa096044f2a598b4ea5af43e5d65a71fa828aca533d3865eb43",
-          "recorded": {
-            "thread:child-worker": "01a1edd9-8ec8-7f53-bb43-a556a28e7ff6",
-            "task:task-B06-spawn": "bg-01a1edd9-8ec8-7f53-bb43-a564dffbe989"
-          },
-          "live": {
-            "thread:child-worker": "01a1edd9-8ec8-7f53-bb43-a556a28e7ff6",
-            "task:task-B06-spawn": "bg-01a1edd9-8ec8-7f53-bb43-a564dffbe989"
-          }
-        },
-        {
-          "path": "/messages/7/content/0/text",
-          "mode": "typed-template",
-          "systemText": false,
-          "pattern": [
-            {
-              "kind": "task",
-              "alias": "task-B06-spawn"
-            },
-            {
-              "kind": "thread",
-              "alias": "child-worker"
-            },
-            {
-              "kind": "task",
-              "alias": "task-B06-spawn"
-            },
-            {
-              "kind": "thread",
-              "alias": "child-worker"
-            },
-            {
-              "kind": "thread",
-              "alias": "child-worker"
-            }
-          ],
-          "patternSha256": "65c85925a58f93ed6c11e0a37cbddeecb3457a93243632b2901651352259fc34",
-          "recorded": {
-            "task:task-B06-spawn": "bg-01a1edd9-8ec8-7f53-bb43-a564dffbe989",
-            "thread:child-worker": "01a1edd9-8ec8-7f53-bb43-a556a28e7ff6"
-          },
-          "live": {
-            "task:task-B06-spawn": "bg-01a1edd9-8ec8-7f53-bb43-a564dffbe989",
-            "thread:child-worker": "01a1edd9-8ec8-7f53-bb43-a556a28e7ff6"
-          }
-        },
-        {
-          "path": "/system/1/text",
-          "mode": "typed-template",
-          "systemText": true,
-          "pattern": [
-            {
-              "kind": "path",
-              "alias": "work"
-            },
-            {
-              "kind": "platform",
-              "alias": "platform"
-            },
-            {
-              "kind": "os_version",
-              "alias": "os_version"
-            },
-            {
-              "kind": "date",
-              "alias": "today"
-            },
-            {
-              "kind": "session",
-              "alias": "root"
-            }
-          ],
-          "patternSha256": "f0bbb3969a718a44a396941367e401b9e9f3fcd97fed905612176eefaaffa0ed",
-          "recorded": {
-            "path:work": "/tmp/peri-wire-e2e-GKLFvF/work",
-            "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1edd9-88fb-7923-bdd9-e56818b0bae8"
-          },
-          "live": {
-            "path:work": "/tmp/peri-wire-e2e-GKLFvF/work",
-            "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1edd9-88fb-7923-bdd9-e56818b0bae8"
-          }
-        }
-      ],
-      "request": {
-        "method": "POST",
-        "target": "http://fixture-model.test/v1/messages",
-        "headers": {
-          "content-type": "application/json",
-          "anthropic-version": "2023-06-01",
-          "anthropic-beta": "prompt-caching-2024-07-31"
-        },
-        "stub": "requests/7417df78a17cc228884cd889c6aca88e8ca86732e176f1c30820ab555d02f758.stub.json"
-      },
-      "response": {
-        "file": "responses/7417df78a17cc228884cd889c6aca88e8ca86732e176f1c30820ab555d02f758.bin",
-        "status": 200,
-        "headers": {
-          "content-type": "text/event-stream"
-        },
-        "chunks": [
-          {
-            "offset": 0,
-            "length": 771,
-            "atMs": 9.009982000000036,
-            "sha256": "e934de940ecdecd15e1196b014c825be77c314500bed21867ba61a8e0379ed88"
-          }
-        ],
-        "size": 771,
-        "submittedBytes": 771,
-        "sha256": "e934de940ecdecd15e1196b014c825be77c314500bed21867ba61a8e0379ed88",
-        "terminal": {
-          "kind": "complete",
-          "atMs": 9.340560000000096
-        },
-        "headersAtMs": 8.892720000000054,
+        "headersAtMs": 14.196196999999984,
         "protocolFacts": {
           "protocol": "anthropic",
           "basis": "captured_body",
@@ -820,18 +820,18 @@
           ],
           "patternSha256": "a16880bf66807dc237ad9ad928b45cc7588f62f8525814b2fd956105e047c023",
           "recorded": {
-            "path:work": "/tmp/peri-wire-e2e-GKLFvF/work",
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-bpQItF/work",
             "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "thread:child-worker": "01a1edd9-8ec8-7f53-bb43-a556a28e7ff6"
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "thread:child-worker": "01a2c7a2-06be-7ea2-9a50-d4008287a4de"
           },
           "live": {
-            "path:work": "/tmp/peri-wire-e2e-GKLFvF/work",
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-bpQItF/work",
             "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "thread:child-worker": "01a1edd9-8ec8-7f53-bb43-a556a28e7ff6"
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "thread:child-worker": "01a2c7a2-06be-7ea2-9a50-d4008287a4de"
           }
         }
       ],
@@ -855,7 +855,7 @@
           {
             "offset": 0,
             "length": 875,
-            "atMs": 68.18272100000013,
+            "atMs": 106.68079699999998,
             "sha256": "efd8ba1b5362016e97988fe705477f95757e638307c35ea70bcf34970a294653"
           }
         ],
@@ -864,9 +864,9 @@
         "sha256": "efd8ba1b5362016e97988fe705477f95757e638307c35ea70bcf34970a294653",
         "terminal": {
           "kind": "complete",
-          "atMs": 68.45265200000017
+          "atMs": 109.47653300000002
         },
-        "headersAtMs": 11.142430000000104,
+        "headersAtMs": 44.91421300000002,
         "protocolFacts": {
           "protocol": "anthropic",
           "basis": "captured_body",
@@ -906,12 +906,12 @@
           ],
           "patternSha256": "77cf5032b1468aa096044f2a598b4ea5af43e5d65a71fa828aca533d3865eb43",
           "recorded": {
-            "thread:child-worker": "01a1edd9-8ec8-7f53-bb43-a556a28e7ff6",
-            "task:task-B06-spawn": "bg-01a1edd9-8ec8-7f53-bb43-a564dffbe989"
+            "thread:child-worker": "01a2c7a2-06be-7ea2-9a50-d4008287a4de",
+            "task:task-B06-spawn": "bg-01a2c7a2-06be-7ea2-9a50-d411971664d2"
           },
           "live": {
-            "thread:child-worker": "01a1edd9-8ec8-7f53-bb43-a556a28e7ff6",
-            "task:task-B06-spawn": "bg-01a1edd9-8ec8-7f53-bb43-a564dffbe989"
+            "thread:child-worker": "01a2c7a2-06be-7ea2-9a50-d4008287a4de",
+            "task:task-B06-spawn": "bg-01a2c7a2-06be-7ea2-9a50-d411971664d2"
           }
         },
         {
@@ -942,18 +942,18 @@
           ],
           "patternSha256": "a16880bf66807dc237ad9ad928b45cc7588f62f8525814b2fd956105e047c023",
           "recorded": {
-            "path:work": "/tmp/peri-wire-e2e-GKLFvF/work",
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-bpQItF/work",
             "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "thread:child-worker": "01a1edd9-8ec8-7f53-bb43-a556a28e7ff6"
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "thread:child-worker": "01a2c7a2-06be-7ea2-9a50-d4008287a4de"
           },
           "live": {
-            "path:work": "/tmp/peri-wire-e2e-GKLFvF/work",
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-bpQItF/work",
             "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "thread:child-worker": "01a1edd9-8ec8-7f53-bb43-a556a28e7ff6"
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "thread:child-worker": "01a2c7a2-06be-7ea2-9a50-d4008287a4de"
           }
         }
       ],
@@ -977,7 +977,7 @@
           {
             "offset": 0,
             "length": 883,
-            "atMs": 7.649684999999863,
+            "atMs": 18.420041000000083,
             "sha256": "989db5c2494adbe857c4ed02de6bb57accbf55f258c1ae8707e57e1e90a1c637"
           }
         ],
@@ -986,9 +986,9 @@
         "sha256": "989db5c2494adbe857c4ed02de6bb57accbf55f258c1ae8707e57e1e90a1c637",
         "terminal": {
           "kind": "complete",
-          "atMs": 7.988252999999986
+          "atMs": 18.924823999999944
         },
-        "headersAtMs": 7.498286999999891,
+        "headersAtMs": 18.265957999999955,
         "protocolFacts": {
           "protocol": "anthropic",
           "basis": "captured_body",
@@ -1028,12 +1028,12 @@
           ],
           "patternSha256": "77cf5032b1468aa096044f2a598b4ea5af43e5d65a71fa828aca533d3865eb43",
           "recorded": {
-            "thread:child-worker": "01a1edd9-8ec8-7f53-bb43-a556a28e7ff6",
-            "task:task-B06-spawn": "bg-01a1edd9-8ec8-7f53-bb43-a564dffbe989"
+            "thread:child-worker": "01a2c7a2-06be-7ea2-9a50-d4008287a4de",
+            "task:task-B06-spawn": "bg-01a2c7a2-06be-7ea2-9a50-d411971664d2"
           },
           "live": {
-            "thread:child-worker": "01a1edd9-8ec8-7f53-bb43-a556a28e7ff6",
-            "task:task-B06-spawn": "bg-01a1edd9-8ec8-7f53-bb43-a564dffbe989"
+            "thread:child-worker": "01a2c7a2-06be-7ea2-9a50-d4008287a4de",
+            "task:task-B06-spawn": "bg-01a2c7a2-06be-7ea2-9a50-d411971664d2"
           }
         },
         {
@@ -1064,18 +1064,18 @@
           ],
           "patternSha256": "a16880bf66807dc237ad9ad928b45cc7588f62f8525814b2fd956105e047c023",
           "recorded": {
-            "path:work": "/tmp/peri-wire-e2e-GKLFvF/work",
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-bpQItF/work",
             "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "thread:child-worker": "01a1edd9-8ec8-7f53-bb43-a556a28e7ff6"
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "thread:child-worker": "01a2c7a2-06be-7ea2-9a50-d4008287a4de"
           },
           "live": {
-            "path:work": "/tmp/peri-wire-e2e-GKLFvF/work",
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-bpQItF/work",
             "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "thread:child-worker": "01a1edd9-8ec8-7f53-bb43-a556a28e7ff6"
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "thread:child-worker": "01a2c7a2-06be-7ea2-9a50-d4008287a4de"
           }
         }
       ],
@@ -1099,7 +1099,7 @@
           {
             "offset": 0,
             "length": 778,
-            "atMs": 6.9506719999999405,
+            "atMs": 11.360730999999987,
             "sha256": "4831d4e50e6592b3fd0baa68fbe08ef61e6555c7714dcd803da305d9ee12e078"
           }
         ],
@@ -1108,9 +1108,9 @@
         "sha256": "4831d4e50e6592b3fd0baa68fbe08ef61e6555c7714dcd803da305d9ee12e078",
         "terminal": {
           "kind": "complete",
-          "atMs": 7.171348999999964
+          "atMs": 11.63109899999995
         },
-        "headersAtMs": 6.846180000000004,
+        "headersAtMs": 11.201620000000048,
         "protocolFacts": {
           "protocol": "anthropic",
           "basis": "captured_body",

@@ -34,12 +34,12 @@
     ]
   },
   "recordedWorld": {
-    "root": "/tmp/peri-wire-e2e-TeMr6x",
-    "home": "/tmp/peri-wire-e2e-TeMr6x/home",
-    "work": "/tmp/peri-wire-e2e-TeMr6x/work"
+    "root": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-iakfOV",
+    "home": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-iakfOV/home",
+    "work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-iakfOV/work"
   },
   "recordedSessionIds": {
-    "root": "01a1eddd-516a-7072-9f72-be9ecd067144"
+    "root": "01a2c7a3-25f7-7d30-99d0-acdfe70f92c3"
   },
   "configurationFingerprint": "ca17415e029f1fa7fa1e517eb5cb91e1f299a9602d82186b85206f4c4197b4ab",
   "bindings": [
@@ -47,28 +47,28 @@
       "owner": "world",
       "kind": "path",
       "alias": "root",
-      "recorded": "/tmp/peri-wire-e2e-TeMr6x",
+      "recorded": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-iakfOV",
       "anchor": "isolated scenario root"
     },
     {
       "owner": "world",
       "kind": "path",
       "alias": "home",
-      "recorded": "/tmp/peri-wire-e2e-TeMr6x/home",
+      "recorded": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-iakfOV/home",
       "anchor": "isolated scenario home"
     },
     {
       "owner": "world",
       "kind": "path",
       "alias": "work",
-      "recorded": "/tmp/peri-wire-e2e-TeMr6x/work",
+      "recorded": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-iakfOV/work",
       "anchor": "isolated scenario work"
     },
     {
       "owner": "world",
       "kind": "date",
       "alias": "today",
-      "recorded": "2026-11-18",
+      "recorded": "2026-12-30",
       "anchor": "ambient UTC date in system environment"
     },
     {
@@ -82,35 +82,35 @@
       "owner": "world",
       "kind": "os_version",
       "alias": "os_version",
-      "recorded": "Ubuntu 24.04.5 LTS",
+      "recorded": "Debian GNU/Linux 13 (trixie)",
       "anchor": "ambient OS version in system environment"
     },
     {
       "owner": "world",
       "kind": "session",
       "alias": "root",
-      "recorded": "01a1eddd-516a-7072-9f72-be9ecd067144",
+      "recorded": "01a2c7a3-25f7-7d30-99d0-acdfe70f92c3",
       "anchor": "ACP session/new result"
     },
     {
       "owner": "world",
       "kind": "task",
       "alias": "monitor-m12-host",
-      "recorded": "mcp-01a1eddd-579a-71d0-b6cc-c05340dadcd9",
+      "recorded": "mcp-01a2c7a3-2987-7b40-b80f-055a61b045ff",
       "anchor": "monitor_start host receipt M12-start"
     },
     {
       "owner": "world",
       "kind": "task",
       "alias": "monitor-m12-raw",
-      "recorded": "monitor-01a1eddd-5796-7471-910d-f579f61a16d8",
+      "recorded": "monitor-01a2c7a3-2983-7ad0-93d1-9b9cb88ebba7",
       "anchor": "monitor_start raw receipt M12-start"
     },
     {
       "owner": "world",
       "kind": "timestamp",
       "alias": "monitor-m12-event-1-ts",
-      "recorded": "2026-11-18T08:54:28.579026356+00:00",
+      "recorded": "2026-12-30T15:48:08.787490195+00:00",
       "anchor": "monitor M12-start event seq 1 capture timestamp"
     }
   ],
@@ -118,8 +118,8 @@
     {
       "identity": {
         "owner": "root",
-        "execution": "start",
-        "call": "reason:4",
+        "execution": "terminal",
+        "call": "reason:1",
         "attempt": 1,
         "purpose": "reason"
       },
@@ -148,13 +148,13 @@
         "kind": "utf8",
         "maxBytes": 128
       },
-      "sourceSha256": "fe29f0b6ca4568e7cf703dc6c8924c4e223a0c8a0f5f656e5f4f1f7f6afb051f"
+      "sourceSha256": "625ea3f246fef66c482c58417b935b3f96c0e231c6a4c02528c7eab22c4456fd"
     },
     {
       "identity": {
         "owner": "root",
-        "execution": "start",
-        "call": "reason:5",
+        "execution": "terminal",
+        "call": "reason:2",
         "attempt": 1,
         "purpose": "reason"
       },
@@ -183,7 +183,7 @@
         "kind": "utf8",
         "maxBytes": 128
       },
-      "sourceSha256": "e1f2d6e04e2d928877cec8a1be20c2c6057d5f59e3d32867ee4f710ddb7d2240"
+      "sourceSha256": "142ccfb119332efce5b2b3bfba4768d1ea62d0af61ec533efd3c0221ef07f23d"
     }
   ]
 }
