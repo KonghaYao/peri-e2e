@@ -32,6 +32,14 @@ async function model(responseFor: (body: any) => string) {
 const question = (header: string, multiSelect = false) => ({ header, question: `Choose ${header}`, multiSelect,
   options: [{ label: "Alpha", description: "First option" }, { label: "Beta", description: "Second option" }, { label: "Gamma", description: "Third option" }] });
 
+// These fixture targets are ASCII. SGR coordinates start at one in the current viewport.
+function visibleCell(screen: string, text: string) {
+  const lines = screen.split("\n");
+  const row = lines.findIndex((line) => line.includes(text));
+  if (row < 0) throw new Error(`Missing visible row ${text}\n${screen}`);
+  return { row: row + 1, column: lines[row]!.indexOf(text) + 1 };
+}
+
 describe("replay v2 · user interaction ownership", () => {
   it("U07 single-choice answer reaches the owning tool and model", { timeout: 120_000 }, async () => {
     await runReplayScenario({ id: "U07", title: "AskUser 单选回答返回原工具与模型", upstream: async () => model((body) => {
@@ -44,7 +52,14 @@ describe("replay v2 · user interaction ownership", () => {
       const panel = await tui.waitFor((s) => s.includes("Ask User") && s.includes("SINGLE_TARGET") && s.includes("Alpha"), "single-choice panel");
       expect(panel).not.toContain("SINGLE_CHOICE_CONSUMED");
       await tui.key("Down"); await tui.key("Space");
-      await tui.waitFor((s) => /●.*Beta/.test(s), "Beta selected");
+      await tui.waitFor((s) => s.includes("◉ Beta"), "Beta selected");
+      await tui.key("Escape");
+      const modal = await tui.waitFor((s) => s.includes("Reject Answer") && /Confirm +Back/u.test(s), "reject confirmation over Ask User");
+      const back = visibleCell(modal, "Back");
+      await tui.save("reject-confirmation");
+      await tui.clickAt(back.column + 1, back.row);
+      await tui.waitFor((s) => !s.includes("Reject Answer") && s.includes("Choose SINGLE_TARGET")
+        && s.includes("◉ Beta"), "Back preserves the answer without rejecting or clicking through");
       await tui.save("selected"); await tui.key("Enter");
       await waitForTurnReply(tui, ctx.world, ctx.sessionIds.root!, "SINGLE_CHOICE_CONSUMED", "single-choice complete");
       await ctx.proxy.waitFor(ctx.runId, (s: any) => s.active === 0 && s.calls.length === 2);
@@ -64,12 +79,31 @@ describe("replay v2 · user interaction ownership", () => {
       ctx.identity.arm(ctx.sessionIds.root!, "multiple");
       const tui = await ctx.startTui("root"); await tui.prompt("RUN_MULTIPLE_CHOICE");
       await tui.waitFor((s) => s.includes("Ask User") && s.includes("MULTIPLE_TARGET"), "multiple-choice panel");
-      await tui.key("Space"); await tui.waitFor((s) => /☑.*Alpha/.test(s), "Alpha checked");
-      await tui.key("Down"); await tui.key("Space"); await tui.waitFor((s) => /☑.*Beta/.test(s), "Beta checked");
+      // Force a scroll while the recorded tool call is pending, then click the
+      // description at its new screen row. Ignoring the offset toggles Alpha.
+      await tui.resize(120, 18);
+      await tui.key("Space");
+      const before = await tui.waitFor((s) => s.includes("◼ Alpha") && s.includes("◻ Beta")
+        && s.includes("Second option"), "Alpha checked in the short panel");
+      const original = visibleCell(before, "Second option");
+      await tui.type(`\x1b[<65;${original.column};${original.row}M`);
+      const after = await tui.waitFor((s) => s.includes("Second option")
+        && visibleCell(s, "Second option").row < original.row, "wheel moves the description within Ask User");
+      const target = visibleCell(after, "Second option");
+      await tui.clickAt(target.column, target.row);
+      await tui.waitFor((s) => s.includes("◼ Alpha") && s.includes("◼ Beta")
+        && s.includes("◻ Gamma"), "click selects only Beta and keeps Alpha checked");
+      await tui.save("scrolled-selection");
+      await tui.clickAt(target.column, target.row);
+      await tui.waitFor((s) => s.includes("◼ Alpha") && s.includes("◻ Beta"), "second click unchecks Beta");
+      await tui.resize(120, 40);
+      await tui.waitFor((s) => s.includes("Choose MULTIPLE_TARGET") && s.includes("◼ Alpha"), "restored multiple-choice panel");
+      await tui.key("Down"); await tui.key("Space");
+      await tui.waitFor((s) => s.includes("◼ Alpha") && s.includes("◼ Beta"), "keyboard reselects Beta after mouse toggle");
       await tui.save("multiple-selected"); await tui.key("Tab");
       await tui.waitFor((s) => s.includes("Choose SECOND_TARGET"), "second question");
       await tui.key("Down"); await tui.key("Down"); await tui.key("Space");
-      await tui.waitFor((s) => /●.*Gamma/.test(s), "Gamma selected");
+      await tui.waitFor((s) => s.includes("◉ Gamma"), "Gamma selected");
       await tui.key("Enter");
       await waitForTurnReply(tui, ctx.world, ctx.sessionIds.root!, "MULTI_CHOICE_CONSUMED", "multi-choice complete");
       await ctx.proxy.waitFor(ctx.runId, (s: any) => s.active === 0 && s.calls.length === 2);
@@ -93,6 +127,9 @@ describe("replay v2 · user interaction ownership", () => {
       const tui = await ctx.startTui("root", { permissionMode: "default" });
       ctx.identity.arm(ctx.sessionIds.root!, "denied"); await tui.prompt("RUN_DENY_TOOL");
       await tui.waitFor((s) => s.includes("Approval Required") || s.includes("审批请求"), "approval before denied tool");
+      // A backdrop click must not approve the tool or take ownership away from Escape.
+      await tui.clickAt(1, 1);
+      await tui.waitFor((s) => s.includes("Approval Required") && s.includes("Enter: approve"), "approval remains open after an outside click");
       await tui.save("deny-prompt"); await tui.key("Escape");
       await waitForTurnReply(tui, ctx.world, ctx.sessionIds.root!, "DENIED_ACTION_COMPLETE", "denied action settled");
       await ctx.proxy.waitFor(ctx.runId, (s: any) => s.active === 0 && s.calls.length === 2);

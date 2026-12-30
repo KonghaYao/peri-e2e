@@ -5,6 +5,7 @@ import {
   P01_PLUGIN_NAME, P01_REUSE_CASE, P01_REUSE_DONE, P01_SERVER_KEY,
   startDynamicMcpFixture, startDynamicModelFixture, writeDynamicPluginSeed,
 } from "./dynamic-plugin-fixture.js";
+import { checkDynamicPluginPanels } from "./dynamic-plugin-panels.js";
 import { waitForTurnReply } from "./turn-evidence.js";
 
 function reasonRequests(ctx: ReplayScenarioContext): any[] {
@@ -121,6 +122,12 @@ it("P01 选择插件后经 ToolSearch/ToolInvoke 动态加载真实 MCP 并复�
         expect(mcp.state.initializes, "复用现有连接，不重新 initialize").toBe(1);
         expect(mcp.state.connections, "复用现有连接，不新增 transport").toBe(connectionsAfterFirstTurn);
         expect(mcp.state.businessResults).toEqual([`${P01_ECHO_RESULT}:P01_ECHO_INPUT`, `${P01_ECHO_RESULT}:P01_REUSE_INPUT`]);
+
+        const modelCalls = ctx.requests.length;
+        await checkDynamicPluginPanels(ctx, tui);
+        expect(ctx.requests, "本地面板操作不发送模型请求").toHaveLength(modelCalls);
+        expect(mcp.state.connections, "查看面板不重连 MCP").toBe(connectionsAfterFirstTurn);
+        expect(mcp.state.businessCalls, "查看面板不调用业务工具").toHaveLength(2);
 
         // 关闭会话即关闭 transport：socket 全部释放，不留下后台连接。
         await tui.stop();

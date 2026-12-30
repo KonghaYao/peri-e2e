@@ -11,6 +11,8 @@ import { launchPeri, sendPrompt, takePeriSnapshot } from "../../helpers/peri.js"
 import { judge } from "../../helpers/judge.js";
 import type { TmuxTester } from "tui-tester";
 
+const selectedOption = /^[ \t]*[◉◼] /mu;
+
 async function sendInputAndWait(
   tester: TmuxTester,
   key: "space" | "Tab" | "Enter",
@@ -63,14 +65,14 @@ describe("scenarios: ask user question", () => {
         await sendInputAndWait(
           tester,
           "space",
-          (screen) => /(?:^|\n)\s*[●☑]\s/m.test(screen),
+          (screen) => selectedOption.test(screen),
           `等待第 ${q + 1} 题选中标记`,
         );
         if (q < 2) {
           await sendInputAndWait(
             tester,
             "Tab",
-            (screen) => !/(?:^|\n)\s*[●☑]\s/m.test(screen),
+            (screen) => !selectedOption.test(screen),
             `等待切换到第 ${q + 2} 题`,
           );
         } else {
@@ -113,7 +115,7 @@ describe("scenarios: ask user question", () => {
         ansiRaw: panelCapture.raw,
         criteria: [
           "屏幕上应有 Ask User 内联面板，包含题目文本和选项列表",
-          "面板中应有可选选项（如 ●/○ 单选标记或 ☑/☐ 多选标记）",
+          "面板中应有可选选项（如 ◉/○ 单选标记或 ◼/◻ 多选标记）",
         ],
       });
       console.log("Judge (panel):", JSON.stringify(panelResult, null, 2));
