@@ -420,7 +420,7 @@ This tracks AI contributions for code you authored. Only include it when you are
 
 The following tools are not in your direct tool list. Use `ToolSearch` to search for them, then `ToolInvoke` to invoke.
 
-- DiscoverMCP: 只读查询 MCP 域（JSON-RPC 风格，method ∈ search/list/detail）：search 搜索 MCP server/tool/resource/skill/agent，max_results 默认 5、最多 20；list 列出指定服务器四域清单（tools/resources/skills/agents）；detail 查看服务器连接状态/协议版本/capabilities/OAuth。会话目录的 search/list 工具条目包含 execution_name、original_name、server、direct 和保留完整 JSON Schema 的 tool；隐藏工具不会出现。direct 工具按 execution_name 直接调用，deferred 工具经ToolInvoke 调用。未装配目录时返回原始诊断快照，不保证名称可执行。本工具不执行调用；资源读取走 mcp_read_resource，技能加载走 SkillTool。
+- DiscoverMCP: MCP 域发现与刷新工具（JSON-RPC 风格，method ∈ search/list/detail/update）：search/list/detail 只读：search 搜索 MCP server/tool/resource/skill/agent，max_results 默认 5、最多 20；list 列出指定服务器四域清单（tools/resources/skills/agents）；detail 查看服务器连接状态/协议版本/capabilities/OAuth。update 只刷新当前会话配置支持的 server（params.server，按最新磁盘配置重启或启动；仅影响当前会话，失败保持失败态、修正后可重试；子会话不可用）。会话目录的 search/list 工具条目包含 execution_name、original_name、server、direct 和保留完整 JSON Schema 的 tool；隐藏工具不会出现。direct 工具按 execution_name 直接调用，deferred 工具经ToolSearch 发现后用 ToolInvoke 调用；本工具自身为 deferred 工具。未装配目录时返回原始诊断快照，不保证名称可执行。search/list/detail 不执行调用；资源读取走 mcp_read_resource，技能加载走 SkillTool。
 - goal: Track the user's goal across turns. Continue ordinary task work while the goal is active.
 - create: Record the requested outcome and how to verify it (one goal per session).
 - complete: Mark the goal achieved when concrete results meet the objective. A configured verifier may add an advisory evidence note.
