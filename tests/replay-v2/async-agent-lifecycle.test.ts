@@ -9,18 +9,18 @@ import {
 import { expandCollapsedGroups } from "./transcript-groups.js";
 
 describe("B01–B05 async Agent completion, independent cancellation and real Tasks UI", () => {
-  it("B01 suspended parent stays working and consumes one child result without another user prompt", async () => {
+  it("B01 independent child remains live and wakes a new parent execution without another user prompt", async () => {
     let actors: AgentIdentities;
     const child = identity("worker", "reason:1");
-    await runReplayScenario({ id: "B01", title: "父挂起保持 working，异步结果自动处理且持久化一次", configVersion: CONFIG_VERSION,
+    await runReplayScenario({ id: "B01", title: "父回合退出后子任务保持运行，异步结果独立唤醒且只入史一次", configVersion: CONFIG_VERSION,
       configure: configureBackground,
       upstream: async () => backgroundProvider((call, body) => {
-        if (call.owner === "root" && call.call === "reason:1") return tools(delegate("B01-spawn", "B01_BACKGROUND_WORK", true));
-        if (call.owner === "root" && call.call === "reason:2") { expectResult(body, "B01-spawn", "Background task"); return text("B01_PARENT_WAITING"); }
+        if (call.owner === "root" && call.execution === "turn-1" && call.call === "reason:1") return tools(delegate("B01-spawn", "B01_BACKGROUND_WORK", true));
+        if (call.owner === "root" && call.execution === "turn-1" && call.call === "reason:2") { expectResult(body, "B01-spawn", "Background task"); return text("B01_PARENT_WAITING"); }
         if (call.owner === "worker" && call.call === "reason:1") return tools(write("B01-write", "b01.txt", "B01_CHILD_FILE\n"));
         if (call.owner === "worker" && call.call === "reason:2") { expectResult(body, "B01-write", "b01.txt"); return text("B01_CHILD_REPORT"); }
-        if (call.owner === "root" && call.call === "reason:3") { expect(JSON.stringify(body.messages)).toContain("B01_CHILD_REPORT"); return tools(read("B01-read", "b01.txt")); }
-        if (call.owner === "root" && call.call === "reason:4") { expectResult(body, "B01-read", "B01_CHILD_FILE"); return text("B01_PARENT_FINISHED"); }
+        if (call.owner === "root" && call.execution === "continuation" && call.call === "reason:1") { expect(JSON.stringify(body.messages)).toContain("B01_CHILD_REPORT"); return tools(read("B01-read", "b01.txt")); }
+        if (call.owner === "root" && call.execution === "continuation" && call.call === "reason:2") { expectResult(body, "B01-read", "B01_CHILD_FILE"); return text("B01_PARENT_FINISHED"); }
         return unexpected(call);
       }),
       runOptions(ctx) { const built = options(ctx, [{ tool: "B01-spawn", alias: "worker", background: true }], [child]); actors = built.actors; return built.proxy; },
@@ -29,17 +29,18 @@ describe("B01–B05 async Agent completion, independent cancellation and real Ta
         actors.arm("turn-1"); await tui.prompt("Execute B01.");
         await ctx.run.waitReached(child, { timeout: 30_000 });
         await completed(ctx, tui, "B01_PARENT_WAITING");
-        await assertOsc(tui, "working", "suspended-parent-still-working");
+        await assertOsc(tui, "working", "independent-child-still-working");
         await assertMissingFile(ctx, "b01.txt");
-        ctx.run.release(child);
+        actors.arm("continuation"); ctx.run.release(child);
         await completed(ctx, tui, "B01_PARENT_FINISHED");
         await assertOsc(tui, "done", "last-child-done");
         await assertFile(ctx, "b01.txt", "B01_CHILD_FILE\n");
         assertChildTrace(ctx, actors, "worker", "B01-spawn", "b01.txt", "B01_CHILD_REPORT");
         assertCanonicalResultOnce(ctx, "B01_CHILD_REPORT");
-        expectResult(requestBody(ctx, rootCall("reason:4")), "B01-read", "B01_CHILD_FILE");
+        expectResult(requestBody(ctx, rootCall("reason:2", "continuation")), "B01-read", "B01_CHILD_FILE");
         expect(countRootUserInputs(ctx)).toBe(1);
-        ctx.observe("async-parent-suspend-wake", { userInputs: 1, canonicalResults: 1, states: await oscStates(tui, "state-sequence") });
+        expect(new Set(actors.seen.filter((call) => call.owner === ctx.sessionIds.root).map((call) => call.execution)).size).toBe(2);
+        ctx.observe("async-parent-receives-result", { userInputs: 1, canonicalResults: 1, states: await oscStates(tui, "state-sequence") });
       },
     });
   });

@@ -1,7 +1,7 @@
 {
   "v": 2,
-  "rawBytes": 53874,
-  "rawSha256": "25ef8dd1f42e82bfbc80162ba99d6f8262b14dc94fd5d8397b5372dd3cc2af6b",
+  "rawBytes": 53919,
+  "rawSha256": "bfa6c094b25d987a9d7917af89b018d4eb55e35e3c3eb11d32c4e4d9f72408ea",
   "parts": [
     "{\"model\":\"fixture-model\",\"max_tokens\":32000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"A05_RECOVER_CHILD_TASK\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"A05-failed-read\",\"name\":\"Read\",\"input\":{\"file_path\":\"a05-does-not-exist.txt\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"id\":\"A05-failed-read\",\"tool_use_id\":\"A05-failed-read\",\"content\":[{\"type\":\"text\",\"text\":\"MCP 服务器 \\\"peri\\\" 工具 \\\"Read\\\" 调用失败: tool `Read` failed to execute; Error: File not found at a05-does-not-exist.txt\\nRecovery: File not found. Verify file_path or locate the file with Glob.\\n[Execution status: failed]\"}],\"is_error\":true,\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"A05-recover-write\",\"name\":\"Write\",\"input\":{\"content\":\"A05_RECOVERY_SIDE_EFFECT\\n\",\"file_path\":\"a05-recovered.txt\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"id\":\"A05-recover-write\",\"tool_use_id\":\"A05-recover-write\",\"content\":[{\"type\":\"text\",\"text\":\"Wrote 1 line a05-recovered.txt\\n[Execution status: completed]\"}],\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":",
     {
@@ -10,14 +10,15 @@
     },
     ",\"cache_control\":{\"type\":\"ephemeral\"}},{\"type\":\"text\",\"text\":",
     {
-      "recipe": "sys.block1.subagent.t63",
+      "recipe": "sys.block1.subagent.t81",
       "as": "json-string"
     },
     "}],\"tools\":",
     {
-      "recipe": "tools.anthropic.sub"
+      "recipe": "tools.anthropic.sub",
+      "as": "raw"
     },
     "}"
   ],
-  "canonicalSha256": "ebe92d4bfc6e9c42a10c7b8f54535a79ddb14da9fa438c3643e1dfcb08596eb1"
+  "canonicalSha256": "268fa178d94157f2fde0296009cde511ddb7ca1d2a17da5085a3857e1fdbc290"
 }

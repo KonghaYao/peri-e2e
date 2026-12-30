@@ -1,7 +1,7 @@
 {
   "version": 2,
   "id": "B01",
-  "title": "父挂起保持 working，异步结果自动处理且持久化一次",
+  "title": "父回合退出后子任务保持运行，异步结果独立唤醒且只入史一次",
   "provenance": {
     "source": "local-fixture-model",
     "realLlm": false
@@ -36,12 +36,12 @@
     ]
   },
   "recordedWorld": {
-    "root": "/tmp/peri-wire-e2e-yRWivH",
-    "home": "/tmp/peri-wire-e2e-yRWivH/home",
-    "work": "/tmp/peri-wire-e2e-yRWivH/work"
+    "root": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-FPQy1r",
+    "home": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-FPQy1r/home",
+    "work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-FPQy1r/work"
   },
   "recordedSessionIds": {
-    "root": "01a1eddc-4927-7350-8eac-a0c1f2770ff0"
+    "root": "01a2c7a2-9132-7bd1-a639-aab122d60535"
   },
   "configurationFingerprint": "1199e570291b46eea1f7fdeb8febac877fe6ff8384363528be29d8350f26debc",
   "bindings": [
@@ -49,28 +49,28 @@
       "owner": "world",
       "kind": "path",
       "alias": "root",
-      "recorded": "/tmp/peri-wire-e2e-yRWivH",
+      "recorded": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-FPQy1r",
       "anchor": "isolated scenario root"
     },
     {
       "owner": "world",
       "kind": "path",
       "alias": "home",
-      "recorded": "/tmp/peri-wire-e2e-yRWivH/home",
+      "recorded": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-FPQy1r/home",
       "anchor": "isolated scenario home"
     },
     {
       "owner": "world",
       "kind": "path",
       "alias": "work",
-      "recorded": "/tmp/peri-wire-e2e-yRWivH/work",
+      "recorded": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-FPQy1r/work",
       "anchor": "isolated scenario work"
     },
     {
       "owner": "world",
       "kind": "date",
       "alias": "today",
-      "recorded": "2026-11-18",
+      "recorded": "2026-12-30",
       "anchor": "ambient UTC date in system environment"
     },
     {
@@ -84,28 +84,28 @@
       "owner": "world",
       "kind": "os_version",
       "alias": "os_version",
-      "recorded": "Ubuntu 24.04.5 LTS",
+      "recorded": "Debian GNU/Linux 13 (trixie)",
       "anchor": "ambient OS version in system environment"
     },
     {
       "owner": "world",
       "kind": "session",
       "alias": "root",
-      "recorded": "01a1eddc-4927-7350-8eac-a0c1f2770ff0",
+      "recorded": "01a2c7a2-9132-7bd1-a639-aab122d60535",
       "anchor": "ACP session/new result"
     },
     {
       "owner": "world",
       "kind": "thread",
       "alias": "child-worker",
-      "recorded": "01a1eddc-4ebf-73a2-8140-ab4327638312",
+      "recorded": "01a2c7a2-955f-7ad1-baae-0da1c3fb3f8c",
       "anchor": "created child worker"
     },
     {
       "owner": "world",
       "kind": "task",
       "alias": "task-B01-spawn",
-      "recorded": "bg-01a1eddc-4ec0-7942-acd9-6965747a95e4",
+      "recorded": "bg-01a2c7a2-9560-7ea0-ae4a-cfef5b145382",
       "anchor": "Agent background receipt B01-spawn"
     }
   ],

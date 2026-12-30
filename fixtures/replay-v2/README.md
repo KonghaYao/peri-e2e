@@ -17,8 +17,8 @@
 | T03 | Bash 执行 | stdout 与实际文件副作用 |
 | T04 | 缺失文件后的工具修复 | 首次错误、Write 补齐、再次 Read 成功 |
 | T05 | MCP 资源读取 | 实际 MCP 内容进入下一次模型请求 |
-| T06 | Prompt hook 修改工具输入 | hook 有独立录制调用、文件为修改后的结果 |
-| A01 | 同步子 Agent | 子任务创建、工具卡、父任务实际消费结果 |
+| T06 | 旧 Prompt Hook 不再生效 | 无辅助模型调用，Bash 按原始输入执行，校验 stdout 和文件只追加一次 |
+| A01 | 子 Agent 完成后唤醒父会话 | 子任务创建、工具卡、父任务实际消费结果 |
 | A02 | 同名子 Agent 并发反序完成 | 父调用锚点区分子任务、结果和工具卡不串线 |
 | A03 | 异步子 Agent 回送 | 后台终态、无需新用户输入的结果回送 |
 | A04 | 子 Agent resume | 使用本轮真实子会话身份并保留历史 |
@@ -29,10 +29,10 @@
 | I03 | 一会话取消、另一会话继续 | 目标取消、旧 requestId 的迟到 Stop 不影响新执行 |
 | U01 | 进程重启后续聊 | 新进程加载原会话、旧回复进入续聊请求 |
 | U02 | 同一 TUI 流式期间切换会话 | 旧流随 session/close 取消、目标会话隔离、切回可续聊 |
-| U03 | 忙时连续输入排队 | 用户顺序、每项一次、正确历史前缀 |
+| U03 | 忙时连续输入两条被动 Steer | 首轮结束仍有两条待发，逐条点击 ↑ 发送。单发后另一条保留，三次请求的顺序、输入 ID 和历史前缀均与实际交付一致 |
 | U04 | /clear 后新会话 | 新 owner、旧上下文不泄漏 |
 | U05 | 长 Markdown 与终端缩放 | 窄屏草稿保留、提交一次、历史内容完整 |
-| U06 | 手动 compact 后续聊 | compact 辅助调用、摘要落盘、下一轮使用摘要 |
+| U06 | 异步压缩后重启续聊 | 同一执行中摘要与推理并发、原文和摘要互相引用、重启后按逻辑顺序保留用户输入与新回答 |
 | U07 | AskUser 单选 | 选项交给原工具，下一次模型请求包含真实回答 |
 | U08 | AskUser 多题多选 | 多选集合与题目顺序保持 |
 | U09 | 审批拒绝后明确允许 | 拒绝零副作用、下一轮批准恰好执行一次 |
@@ -46,7 +46,7 @@
 
 | ID | 场景 | 必须核对的行为 |
 | --- | --- | --- |
-| B01 | 父挂起保持 working | 异步结果自动处理、只持久化一次、无第二次用户输入 |
+| B01 | 父退出后子任务仍在运行 | 异步结果自动处理、只持久化一次、无第二次用户输入 |
 | B02 | 双异步 child 逆序完成 | 阻塞：Linux CI 上右侧结果处理后左侧仍在运行，但 OSC 落到 idle；working 终态未保持 |
 | B03 | 取消普通父回合 | 不杀 Independent child，结果只自动续跑一次 |
 | B04 | Tasks 面板取消 child | Write 不发生、取消可见、父回合继续 |
@@ -55,8 +55,8 @@
 | B07 | 已完成 child 后台恢复 | 同线程新执行、历史可读、旧执行不复用 |
 | B08 | 无效 Agent 定义 | 明确失败，无幽灵线程或后台任务 |
 | B09 | full-async-tools | Agent 缺省与显式 false 均强制后台 |
-| B10 | 真实 120 秒 TurnDone | 交接后 child 回调无需用户新输入（慢例，保留生产计时） |
-| B11 | 停止自动续跑 | 晚到 child 不复活父回合，显式输入后只消费一次 |
+| B10 | 退出后独立唤醒 | 子任务受控阻塞时父回合先发出 TurnDone，解除阻塞后无需额外输入 |
+| B11 | 分次停止 | 旧结果不自行补跑，新 child 结果可唤醒，每份结果只消费一次 |
 | B12 | 进程重启 | 恢复 child 历史，不恢复旧执行、工具副作用或 working |
 
 ### 异步 Shell（H01–H12，10/12 回放通过）
@@ -72,8 +72,8 @@
 | H07 | 跨会话取消 | 明确拒绝、两任务均完成、TUI 历史隔离 |
 | H08 | 忙时 Shell 完成 | 通知恰好一次合入活动执行，无竞争执行 |
 | H09 | 后台超时 | 真实 timed_out，阻止超时后的迟写（慢例，保留生产计时） |
-| H10 | 关闭会话 | 清理后台进程，重载不复活旧 Shell |
-| H11 | full-async-tools | Bash 缺省走后台，显式 false 保持前台 |
+| H10 | 关闭会话 | 清理后台进程，重载只处理一次原任务终态，不复活 Shell。当前取消降级为 failed 时须有明确的 MCP Cancelled 诊断，详见 H05/H12 |
+| H11 | Bash 前后台选择 | 省略 run_in_background 或显式 false 时走前台，显式 true 时走后台 |
 | H12 | ACP 取消 | 阻塞：同 H05，取消后缺少 cancelled 快照与输出引用 |
 
 ### monitor（M01–M12，10/12 回放通过）
@@ -92,7 +92,7 @@
 | M10 | 跨 owner 控制面 | 阻塞：standalone monitor 在 transport EOF 时以 “Workspace shell task cleanup incomplete” 退出 1 |
 | M11 | monitor 实例重启 | 阻塞：同 M10，正常 EOF 无法优雅退出；旧 task ID 不复活断言未获通过 |
 | M12 | 非零退出 | 失败状态与 stderr 传播，终态仍可读全部事件 |
-| P01 | 选择插件动态加载 MCP | 选择前零连接；Loader 后业务工具 schema 完整；真实 echo 结果与计数；复用轮不重连 |
+| P01 | 选择 Peri 原生插件动态加载 MCP | 选择前零连接；Loader 后业务工具 schema 完整；真实 echo 结果与计数；复用轮不重连 |
 
 B02、H05、H12、M10、M11 的原断言保留在 `tests/replay-v2/*.blocked.ts`，不进入默认回放，也不计为通过；阻塞原因见 `config/replay-blocked.json`。默认门禁为 62 个可执行场景，catalog 仍按 67 个 ID 校验。D/J/L 尚未接回。
 
@@ -107,9 +107,9 @@ cassette `formatVersion` 为 2 时，请求正文不再各存一份完整 system
 - `world/system/block1.<class>.prefix.txt` 对应 `07_runtime`、`10_hitl`、`11_subagent`、`12_ask_user` 四个源段；agent catalog 与 subagent persona 是录制快照，固定在 `llm-replay/world-source-templates/block1.*`，稳定 leaf 为 `sys.block1.<class>.prefix`；
 - `world/system/block1.*.tail.txt`、其余 `world/tools/*.json` 由录制内容按字节拆分；
 - `world/system/block1.main.t171.{head,prompt,suffix}.txt` 是 U04 fresh block1 tail 的三段拆分：`head`/`suffix` 是固定前后段（含外层标签与环境块），`prompt` 是 `peri-tui/prompts/tui.md` 的录制快照并登记为 source-anchored leaf。回放期望侧从 `PERI_SOURCE_ROOT` 读取当前正文，恢复会话仍按录制 tail 逐字节匹配；正文 leaf 不参与 `world:sync`；
-- 其余无法映射的 system 段（如 T06 hook prompt）走内容寻址 leaf，`world:sync` 会列出这些未映射 leaf。
+- 其余无法映射的 system 段走内容寻址 leaf，`world:sync` 会列出这些未映射 leaf。
 
-请求 stub 只保留 messages/参数等 per-request 字节与 leaf/recipe 引用；`rawSha256`、`canonicalSha256` 与 response 哈希仍逐条校验，`requestRules` 的 typed-template pattern 在加载时按录制边界重新展开。cassette seal 的 `requestMeta` 保存每个 stub 的语义摘要与录制时 leaf 哈希序列；只有 stub 未变且变化的 leaf 全部属于 `world:sync` 映射时，加载器才报告 `report.worldDrift`。未映射 leaf（block1 tail、T06 hook prompt 等）变化、stub 字面量/哈希字段变化都会让 verify 非零退出。
+请求 stub 只保留 messages/参数等 per-request 字节与 leaf/recipe 引用；`rawSha256`、`canonicalSha256` 与 response 哈希仍逐条校验，`requestRules` 的 typed-template pattern 在加载时按录制边界重新展开。cassette seal 的 `requestMeta` 保存每个 stub 的语义摘要与录制时 leaf 哈希序列；只有 stub 未变且变化的 leaf 全部属于 `world:sync` 映射时，加载器才报告 `report.worldDrift`。未映射 leaf（如 block1 tail）变化、stub 字面量/哈希字段变化都会让 verify 非零退出。
 
 ### literal → ref 迁移与录制约束
 
@@ -127,7 +127,7 @@ cassette `formatVersion` 为 2 时，请求正文不再各存一份完整 system
 3. 审核 `git diff --stat`：`01_intro`–`06_tone_style` 任一变化应只出现 2 个文件（block0 leaf + seal）；`13_skills.md` 变化为 skills leaf + seal；`07_runtime` / `10_hitl` / `11_subagent` / `12_ask_user` 变化为 3 个 block1 prefix leaf + seal（未出现该分类的 leaf 不会被改写）；Agent description/`send_only` 为 2 个 Agent leaf + seal；Bash description 为 2 个 Bash leaf + seal；compact summary 为 1 个 leaf + seal。
 4. `npm --prefix e2e run e2e:replay:verify -- --drift-policy=source-anchored --peri-root <peri>` 应通过，`approvedDrift` 只包含上述映射 leaf；默认 strict 会要求重录，这是提交前的显式审核点。映射 leaf 差异在 `world:check` 中列为 `sourceAnchoredDrift`（`requiresRerecord: false`），非源等值差异列为 `unanchoredDrift`（`requiresRerecord: true`）。
 
-限制：单条消息（如 U06 compact 用户指令）和 `summary_user_prompt.md` 不在 world 映射内，变化必须重录；只改 stub 字面量会被 `requestCoreSha256` 拒绝。`world:sync` 只同步上述源文件，未映射的 prompt 内容变化仍需重录。
+`summary_user_prompt.md` 通过 `sys.compact.user` 映射到 world。摘要输入中未映射的动态消息发生变化时必须重录；只改 stub 字面量会被 `requestCoreSha256` 拒绝。`world:sync` 只同步上述源文件，未映射的 prompt 内容变化仍需重录。
 
 ## 证据与范围
 

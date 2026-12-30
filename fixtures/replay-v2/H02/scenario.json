@@ -28,12 +28,12 @@
     ]
   },
   "recordedWorld": {
-    "root": "/tmp/peri-wire-e2e-oQO2gd",
-    "home": "/tmp/peri-wire-e2e-oQO2gd/home",
-    "work": "/tmp/peri-wire-e2e-oQO2gd/work"
+    "root": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-FySzjZ",
+    "home": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-FySzjZ/home",
+    "work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-FySzjZ/work"
   },
   "recordedSessionIds": {
-    "root": "01a1eddc-8e67-7eb3-8106-5b7ea16958b9"
+    "root": "01a2c7a2-acd6-70d3-b0ba-75d49451f376"
   },
   "configurationFingerprint": "4a1d5d692078b67440f2cc31b28e9096eeb1aa1d61b14c5b01be47b31e61d133",
   "bindings": [
@@ -41,28 +41,28 @@
       "owner": "world",
       "kind": "path",
       "alias": "root",
-      "recorded": "/tmp/peri-wire-e2e-oQO2gd",
+      "recorded": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-FySzjZ",
       "anchor": "isolated scenario root"
     },
     {
       "owner": "world",
       "kind": "path",
       "alias": "home",
-      "recorded": "/tmp/peri-wire-e2e-oQO2gd/home",
+      "recorded": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-FySzjZ/home",
       "anchor": "isolated scenario home"
     },
     {
       "owner": "world",
       "kind": "path",
       "alias": "work",
-      "recorded": "/tmp/peri-wire-e2e-oQO2gd/work",
+      "recorded": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-FySzjZ/work",
       "anchor": "isolated scenario work"
     },
     {
       "owner": "world",
       "kind": "date",
       "alias": "today",
-      "recorded": "2026-11-18",
+      "recorded": "2026-12-30",
       "anchor": "ambient UTC date in system environment"
     },
     {
@@ -76,42 +76,42 @@
       "owner": "world",
       "kind": "os_version",
       "alias": "os_version",
-      "recorded": "Ubuntu 24.04.5 LTS",
+      "recorded": "Debian GNU/Linux 13 (trixie)",
       "anchor": "ambient OS version in system environment"
     },
     {
       "owner": "world",
       "kind": "session",
       "alias": "root",
-      "recorded": "01a1eddc-8e67-7eb3-8106-5b7ea16958b9",
+      "recorded": "01a2c7a2-acd6-70d3-b0ba-75d49451f376",
       "anchor": "ACP session/new result"
     },
     {
       "owner": "world",
       "kind": "task",
       "alias": "shell-h02",
-      "recorded": "mcp-01a1eddc-944a-7262-961b-b91deaea01dd",
+      "recorded": "mcp-01a2c7a2-b07f-7e81-85c5-d76915b08b54",
       "anchor": "Bash tool receipt H02-bash"
     },
     {
       "owner": "world",
       "kind": "task",
       "alias": "shell-h02-remote",
-      "recorded": "shell-01a1eddc-9446-7d00-b104-9909a068be69",
+      "recorded": "shell-01a2c7a2-b077-7701-864a-aee845092a4c",
       "anchor": "MCP remote task linked to Bash tool H02-bash"
     },
     {
       "owner": "world",
       "kind": "path",
       "alias": "shell-h02-stdout",
-      "recorded": "/tmp/peri-wire-e2e-oQO2gd/home/tmp/peri-bg-shell-01a1eddc-9446-7d00-b104-9909a068be69-b78b9c1a-fbe6-45dc-a991-20d728591ae8-stdout.log",
+      "recorded": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-FySzjZ/home/tmp/peri-bg-shell-01a2c7a2-b077-7701-864a-aee845092a4c-bde4b978-43a2-4996-863f-dbafaf62a2b4-stdout.log",
       "anchor": "terminal stdout reference for H02-bash"
     },
     {
       "owner": "world",
       "kind": "path",
       "alias": "shell-h02-stderr",
-      "recorded": "/tmp/peri-wire-e2e-oQO2gd/home/tmp/peri-bg-shell-01a1eddc-9446-7d00-b104-9909a068be69-19d96c2e-a364-4eb1-ae47-f1410d4cf44c-stderr.log",
+      "recorded": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-FySzjZ/home/tmp/peri-bg-shell-01a2c7a2-b077-7701-864a-aee845092a4c-5d55e922-2e36-4de6-a4fd-8c9898d0dc7d-stderr.log",
       "anchor": "terminal stderr reference for H02-bash"
     }
   ],
@@ -119,8 +119,8 @@
     {
       "identity": {
         "owner": "root",
-        "execution": "start",
-        "call": "reason:3",
+        "execution": "completion",
+        "call": "reason:1",
         "attempt": 1,
         "purpose": "reason"
       },
@@ -144,13 +144,13 @@
         "kind": "utf8",
         "maxBytes": 128
       },
-      "sourceSha256": "1b6c60f8ea1f9f95afaac64e26d061f9dfda11d7aa0f844c5b84d0fb1a823bfb"
+      "sourceSha256": "4e2940a29267cc175a2b007115fc2325871a6cbcbe4a4de284ae085f337e069f"
     },
     {
       "identity": {
         "owner": "root",
-        "execution": "start",
-        "call": "reason:4",
+        "execution": "completion",
+        "call": "reason:2",
         "attempt": 1,
         "purpose": "reason"
       },
@@ -174,7 +174,7 @@
         "kind": "utf8",
         "maxBytes": 128
       },
-      "sourceSha256": "cfca86945ae73c47c7bf6b1c7d1c34b38607877f09d5450e8fc7a9dddec14970"
+      "sourceSha256": "0f0c57084095884f2b56d7c11efcd4a455567946371aa5c1b5dedaa9195f1508"
     }
   ]
 }

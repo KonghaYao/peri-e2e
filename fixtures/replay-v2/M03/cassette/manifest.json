@@ -44,18 +44,18 @@
           ],
           "patternSha256": "f0bbb3969a718a44a396941367e401b9e9f3fcd97fed905612176eefaaffa0ed",
           "recorded": {
-            "path:work": "/tmp/peri-wire-e2e-pIVpui/work",
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-Vb3kpN/work",
             "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1eddd-1403-7662-9e85-76eea554ce7d"
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a2-fa36-77b2-b276-1514f8a4635d"
           },
           "live": {
-            "path:work": "/tmp/peri-wire-e2e-pIVpui/work",
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-Vb3kpN/work",
             "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1eddd-1403-7662-9e85-76eea554ce7d"
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a2-fa36-77b2-b276-1514f8a4635d"
           }
         }
       ],
@@ -79,7 +79,7 @@
           {
             "offset": 0,
             "length": 929,
-            "atMs": 19.439585999999508,
+            "atMs": 24.79545599999983,
             "sha256": "6feb115ecd2ce3540617f899c13dc5214e87ac712dbe5d2e06101b11670456fa"
           }
         ],
@@ -88,9 +88,9 @@
         "sha256": "6feb115ecd2ce3540617f899c13dc5214e87ac712dbe5d2e06101b11670456fa",
         "terminal": {
           "kind": "complete",
-          "atMs": 19.866126999999324
+          "atMs": 25.095659999999953
         },
-        "headersAtMs": 19.254785999999513,
+        "headersAtMs": 24.63252999999986,
         "protocolFacts": {
           "protocol": "anthropic",
           "basis": "captured_body",
@@ -136,18 +136,18 @@
           ],
           "patternSha256": "f0bbb3969a718a44a396941367e401b9e9f3fcd97fed905612176eefaaffa0ed",
           "recorded": {
-            "path:work": "/tmp/peri-wire-e2e-pIVpui/work",
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-Vb3kpN/work",
             "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1eddd-1403-7662-9e85-76eea554ce7d"
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a2-fa36-77b2-b276-1514f8a4635d"
           },
           "live": {
-            "path:work": "/tmp/peri-wire-e2e-pIVpui/work",
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-Vb3kpN/work",
             "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1eddd-1403-7662-9e85-76eea554ce7d"
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a2-fa36-77b2-b276-1514f8a4635d"
           }
         }
       ],
@@ -171,7 +171,7 @@
           {
             "offset": 0,
             "length": 941,
-            "atMs": 9.71853099999953,
+            "atMs": 13.54131200000029,
             "sha256": "a42deab2140581e86f74b1a734f8ff6f49c0178743f8414cae937f2ae9d1f400"
           }
         ],
@@ -180,9 +180,9 @@
         "sha256": "a42deab2140581e86f74b1a734f8ff6f49c0178743f8414cae937f2ae9d1f400",
         "terminal": {
           "kind": "complete",
-          "atMs": 9.976023000000168
+          "atMs": 13.777609000000666
         },
-        "headersAtMs": 9.570894999999837,
+        "headersAtMs": 13.429662999999891,
         "protocolFacts": {
           "protocol": "anthropic",
           "basis": "captured_body",
@@ -224,12 +224,12 @@
           ],
           "patternSha256": "6468bab91d156b3bc8e7028e7858657ac8e5f83b019e57f848e44d85a17d7fb3",
           "recorded": {
-            "task:monitor-m03-host": "mcp-01a1eddd-1a2f-7fe3-b698-1af71850d087",
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063"
+            "task:monitor-m03-host": "mcp-01a2c7a2-fdff-7d93-bb64-d1b0a6d3d153",
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45"
           },
           "live": {
-            "task:monitor-m03-host": "mcp-01a1eddd-1a2f-7fe3-b698-1af71850d087",
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063"
+            "task:monitor-m03-host": "mcp-01a2c7a2-fdff-7d93-bb64-d1b0a6d3d153",
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45"
           }
         },
         {
@@ -260,18 +260,18 @@
           ],
           "patternSha256": "f0bbb3969a718a44a396941367e401b9e9f3fcd97fed905612176eefaaffa0ed",
           "recorded": {
-            "path:work": "/tmp/peri-wire-e2e-pIVpui/work",
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-Vb3kpN/work",
             "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1eddd-1403-7662-9e85-76eea554ce7d"
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a2-fa36-77b2-b276-1514f8a4635d"
           },
           "live": {
-            "path:work": "/tmp/peri-wire-e2e-pIVpui/work",
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-Vb3kpN/work",
             "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1eddd-1403-7662-9e85-76eea554ce7d"
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a2-fa36-77b2-b276-1514f8a4635d"
           }
         }
       ],
@@ -295,7 +295,7 @@
           {
             "offset": 0,
             "length": 760,
-            "atMs": 11.160044999999627,
+            "atMs": 17.85924900000009,
             "sha256": "ced0e896330d6c449a45af8209f861b0a4c150974c9cd609be7575c88b5450da"
           }
         ],
@@ -304,9 +304,9 @@
         "sha256": "ced0e896330d6c449a45af8209f861b0a4c150974c9cd609be7575c88b5450da",
         "terminal": {
           "kind": "complete",
-          "atMs": 11.598207000000002
+          "atMs": 22.672225000000253
         },
-        "headersAtMs": 10.958792999999787,
+        "headersAtMs": 17.73413999999957,
         "protocolFacts": {
           "protocol": "anthropic",
           "basis": "captured_body",
@@ -318,7 +318,634 @@
     {
       "identity": {
         "owner": "root",
-        "execution": "start",
+        "execution": "terminal",
+        "call": "reason:1",
+        "attempt": 1,
+        "purpose": "reason"
+      },
+      "requestRules": [
+        {
+          "path": "/messages/5/content/0/content/0/text",
+          "mode": "typed-template",
+          "systemText": false,
+          "pattern": [
+            {
+              "kind": "task",
+              "alias": "monitor-m03-host"
+            },
+            {
+              "kind": "task",
+              "alias": "monitor-m03-host"
+            },
+            {
+              "kind": "task",
+              "alias": "monitor-m03-raw"
+            },
+            {
+              "kind": "task",
+              "alias": "monitor-m03-host"
+            }
+          ],
+          "patternSha256": "6468bab91d156b3bc8e7028e7858657ac8e5f83b019e57f848e44d85a17d7fb3",
+          "recorded": {
+            "task:monitor-m03-host": "mcp-01a2c7a2-fdff-7d93-bb64-d1b0a6d3d153",
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45"
+          },
+          "live": {
+            "task:monitor-m03-host": "mcp-01a2c7a2-fdff-7d93-bb64-d1b0a6d3d153",
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45"
+          }
+        },
+        {
+          "path": "/messages/7/content/0/text",
+          "mode": "typed-template",
+          "systemText": false,
+          "pattern": [
+            {
+              "kind": "task",
+              "alias": "monitor-m03-host"
+            },
+            {
+              "kind": "task",
+              "alias": "monitor-m03-raw"
+            },
+            {
+              "kind": "session",
+              "alias": "root"
+            },
+            {
+              "kind": "session",
+              "alias": "root"
+            },
+            {
+              "kind": "task",
+              "alias": "monitor-m03-raw"
+            }
+          ],
+          "patternSha256": "0c5b0bdd39f371f08a17da4729825836c00d55fb224fccca8612efbdaae0193c",
+          "recorded": {
+            "task:monitor-m03-host": "mcp-01a2c7a2-fdff-7d93-bb64-d1b0a6d3d153",
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45",
+            "session:root": "01a2c7a2-fa36-77b2-b276-1514f8a4635d"
+          },
+          "live": {
+            "task:monitor-m03-host": "mcp-01a2c7a2-fdff-7d93-bb64-d1b0a6d3d153",
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45",
+            "session:root": "01a2c7a2-fa36-77b2-b276-1514f8a4635d"
+          }
+        },
+        {
+          "path": "/system/1/text",
+          "mode": "typed-template",
+          "systemText": true,
+          "pattern": [
+            {
+              "kind": "path",
+              "alias": "work"
+            },
+            {
+              "kind": "platform",
+              "alias": "platform"
+            },
+            {
+              "kind": "os_version",
+              "alias": "os_version"
+            },
+            {
+              "kind": "date",
+              "alias": "today"
+            },
+            {
+              "kind": "session",
+              "alias": "root"
+            }
+          ],
+          "patternSha256": "f0bbb3969a718a44a396941367e401b9e9f3fcd97fed905612176eefaaffa0ed",
+          "recorded": {
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-Vb3kpN/work",
+            "platform:platform": "linux",
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a2-fa36-77b2-b276-1514f8a4635d"
+          },
+          "live": {
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-Vb3kpN/work",
+            "platform:platform": "linux",
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a2-fa36-77b2-b276-1514f8a4635d"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "target": "http://fixture-model.test/v1/messages",
+        "headers": {
+          "content-type": "application/json",
+          "anthropic-version": "2023-06-01",
+          "anthropic-beta": "prompt-caching-2024-07-31"
+        },
+        "stub": "requests/1c6e118fb6ec9e781eeacc5b0d08edf0a9335f1f2ca58a24d3bb9ed075bd206d.stub.json"
+      },
+      "response": {
+        "file": "responses/1c6e118fb6ec9e781eeacc5b0d08edf0a9335f1f2ca58a24d3bb9ed075bd206d.bin",
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "chunks": [
+          {
+            "offset": 0,
+            "length": 976,
+            "atMs": 28.071281999999883,
+            "sha256": "1a61490846fe557fbc2f427728a5edcb8962dccbd4b33502da162e9569dd3550"
+          }
+        ],
+        "size": 976,
+        "submittedBytes": 976,
+        "sha256": "1a61490846fe557fbc2f427728a5edcb8962dccbd4b33502da162e9569dd3550",
+        "terminal": {
+          "kind": "complete",
+          "atMs": 29.057082000000264
+        },
+        "headersAtMs": 27.93854100000044,
+        "protocolFacts": {
+          "protocol": "anthropic",
+          "basis": "captured_body",
+          "terminalMarker": "seen",
+          "marker": "message_stop"
+        }
+      }
+    },
+    {
+      "identity": {
+        "owner": "root",
+        "execution": "terminal",
+        "call": "reason:2",
+        "attempt": 1,
+        "purpose": "reason"
+      },
+      "requestRules": [
+        {
+          "path": "/messages/5/content/0/content/0/text",
+          "mode": "typed-template",
+          "systemText": false,
+          "pattern": [
+            {
+              "kind": "task",
+              "alias": "monitor-m03-host"
+            },
+            {
+              "kind": "task",
+              "alias": "monitor-m03-host"
+            },
+            {
+              "kind": "task",
+              "alias": "monitor-m03-raw"
+            },
+            {
+              "kind": "task",
+              "alias": "monitor-m03-host"
+            }
+          ],
+          "patternSha256": "6468bab91d156b3bc8e7028e7858657ac8e5f83b019e57f848e44d85a17d7fb3",
+          "recorded": {
+            "task:monitor-m03-host": "mcp-01a2c7a2-fdff-7d93-bb64-d1b0a6d3d153",
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45"
+          },
+          "live": {
+            "task:monitor-m03-host": "mcp-01a2c7a2-fdff-7d93-bb64-d1b0a6d3d153",
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45"
+          }
+        },
+        {
+          "path": "/messages/7/content/0/text",
+          "mode": "typed-template",
+          "systemText": false,
+          "pattern": [
+            {
+              "kind": "task",
+              "alias": "monitor-m03-host"
+            },
+            {
+              "kind": "task",
+              "alias": "monitor-m03-raw"
+            },
+            {
+              "kind": "session",
+              "alias": "root"
+            },
+            {
+              "kind": "session",
+              "alias": "root"
+            },
+            {
+              "kind": "task",
+              "alias": "monitor-m03-raw"
+            }
+          ],
+          "patternSha256": "0c5b0bdd39f371f08a17da4729825836c00d55fb224fccca8612efbdaae0193c",
+          "recorded": {
+            "task:monitor-m03-host": "mcp-01a2c7a2-fdff-7d93-bb64-d1b0a6d3d153",
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45",
+            "session:root": "01a2c7a2-fa36-77b2-b276-1514f8a4635d"
+          },
+          "live": {
+            "task:monitor-m03-host": "mcp-01a2c7a2-fdff-7d93-bb64-d1b0a6d3d153",
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45",
+            "session:root": "01a2c7a2-fa36-77b2-b276-1514f8a4635d"
+          }
+        },
+        {
+          "path": "/messages/8/content/0/input/params/task_id",
+          "mode": "typed-template",
+          "systemText": false,
+          "pattern": [
+            {
+              "kind": "task",
+              "alias": "monitor-m03-raw"
+            }
+          ],
+          "patternSha256": "3ec97b4d1c2cdd48f8277f9dfeec59fe65153905b1fa665a6640a8b2cd533340",
+          "recorded": {
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45"
+          },
+          "live": {
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45"
+          }
+        },
+        {
+          "path": "/system/1/text",
+          "mode": "typed-template",
+          "systemText": true,
+          "pattern": [
+            {
+              "kind": "path",
+              "alias": "work"
+            },
+            {
+              "kind": "platform",
+              "alias": "platform"
+            },
+            {
+              "kind": "os_version",
+              "alias": "os_version"
+            },
+            {
+              "kind": "date",
+              "alias": "today"
+            },
+            {
+              "kind": "session",
+              "alias": "root"
+            }
+          ],
+          "patternSha256": "f0bbb3969a718a44a396941367e401b9e9f3fcd97fed905612176eefaaffa0ed",
+          "recorded": {
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-Vb3kpN/work",
+            "platform:platform": "linux",
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a2-fa36-77b2-b276-1514f8a4635d"
+          },
+          "live": {
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-Vb3kpN/work",
+            "platform:platform": "linux",
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a2-fa36-77b2-b276-1514f8a4635d"
+          }
+        },
+        {
+          "path": "/messages/9/content/0/content/0/text",
+          "mode": "typed-template",
+          "pattern": [
+            {
+              "kind": "timestamp",
+              "alias": "monitor-m03-event-1-ts"
+            },
+            {
+              "kind": "timestamp",
+              "alias": "monitor-m03-event-2-ts"
+            },
+            {
+              "kind": "timestamp",
+              "alias": "monitor-m03-event-3-ts"
+            }
+          ],
+          "patternSha256": "3d63b950418f23913cf89970361d920eef19066eb96f086c0bdf34899823d597",
+          "recorded": {
+            "timestamp:monitor-m03-event-1-ts": "2026-12-30T15:47:57.647811481+00:00",
+            "timestamp:monitor-m03-event-2-ts": "2026-12-30T15:47:57.647858993+00:00",
+            "timestamp:monitor-m03-event-3-ts": "2026-12-30T15:47:57.647863950+00:00"
+          },
+          "live": {
+            "timestamp:monitor-m03-event-1-ts": "2026-12-30T15:47:57.647811481+00:00",
+            "timestamp:monitor-m03-event-2-ts": "2026-12-30T15:47:57.647858993+00:00",
+            "timestamp:monitor-m03-event-3-ts": "2026-12-30T15:47:57.647863950+00:00"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "target": "http://fixture-model.test/v1/messages",
+        "headers": {
+          "content-type": "application/json",
+          "anthropic-version": "2023-06-01",
+          "anthropic-beta": "prompt-caching-2024-07-31"
+        },
+        "stub": "requests/79e3605935946fdef43a8ed17f6ac80e35aa16fd4b3cb3d9c1305dc2c8299abc.stub.json"
+      },
+      "response": {
+        "file": "responses/79e3605935946fdef43a8ed17f6ac80e35aa16fd4b3cb3d9c1305dc2c8299abc.bin",
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "chunks": [
+          {
+            "offset": 0,
+            "length": 976,
+            "atMs": 15.777343000000656,
+            "sha256": "6ab71478355d867a0596bd12472ad1cefee08a27b2ce109c4a17ad01df84b9e2"
+          }
+        ],
+        "size": 976,
+        "submittedBytes": 976,
+        "sha256": "6ab71478355d867a0596bd12472ad1cefee08a27b2ce109c4a17ad01df84b9e2",
+        "terminal": {
+          "kind": "complete",
+          "atMs": 15.994721000000027
+        },
+        "headersAtMs": 15.641057000000728,
+        "protocolFacts": {
+          "protocol": "anthropic",
+          "basis": "captured_body",
+          "terminalMarker": "seen",
+          "marker": "message_stop"
+        }
+      }
+    },
+    {
+      "identity": {
+        "owner": "root",
+        "execution": "terminal",
+        "call": "reason:3",
+        "attempt": 1,
+        "purpose": "reason"
+      },
+      "requestRules": [
+        {
+          "path": "/messages/5/content/0/content/0/text",
+          "mode": "typed-template",
+          "systemText": false,
+          "pattern": [
+            {
+              "kind": "task",
+              "alias": "monitor-m03-host"
+            },
+            {
+              "kind": "task",
+              "alias": "monitor-m03-host"
+            },
+            {
+              "kind": "task",
+              "alias": "monitor-m03-raw"
+            },
+            {
+              "kind": "task",
+              "alias": "monitor-m03-host"
+            }
+          ],
+          "patternSha256": "6468bab91d156b3bc8e7028e7858657ac8e5f83b019e57f848e44d85a17d7fb3",
+          "recorded": {
+            "task:monitor-m03-host": "mcp-01a2c7a2-fdff-7d93-bb64-d1b0a6d3d153",
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45"
+          },
+          "live": {
+            "task:monitor-m03-host": "mcp-01a2c7a2-fdff-7d93-bb64-d1b0a6d3d153",
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45"
+          }
+        },
+        {
+          "path": "/messages/7/content/0/text",
+          "mode": "typed-template",
+          "systemText": false,
+          "pattern": [
+            {
+              "kind": "task",
+              "alias": "monitor-m03-host"
+            },
+            {
+              "kind": "task",
+              "alias": "monitor-m03-raw"
+            },
+            {
+              "kind": "session",
+              "alias": "root"
+            },
+            {
+              "kind": "session",
+              "alias": "root"
+            },
+            {
+              "kind": "task",
+              "alias": "monitor-m03-raw"
+            }
+          ],
+          "patternSha256": "0c5b0bdd39f371f08a17da4729825836c00d55fb224fccca8612efbdaae0193c",
+          "recorded": {
+            "task:monitor-m03-host": "mcp-01a2c7a2-fdff-7d93-bb64-d1b0a6d3d153",
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45",
+            "session:root": "01a2c7a2-fa36-77b2-b276-1514f8a4635d"
+          },
+          "live": {
+            "task:monitor-m03-host": "mcp-01a2c7a2-fdff-7d93-bb64-d1b0a6d3d153",
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45",
+            "session:root": "01a2c7a2-fa36-77b2-b276-1514f8a4635d"
+          }
+        },
+        {
+          "path": "/messages/8/content/0/input/params/task_id",
+          "mode": "typed-template",
+          "systemText": false,
+          "pattern": [
+            {
+              "kind": "task",
+              "alias": "monitor-m03-raw"
+            }
+          ],
+          "patternSha256": "3ec97b4d1c2cdd48f8277f9dfeec59fe65153905b1fa665a6640a8b2cd533340",
+          "recorded": {
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45"
+          },
+          "live": {
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45"
+          }
+        },
+        {
+          "path": "/messages/10/content/0/input/params/task_id",
+          "mode": "typed-template",
+          "systemText": false,
+          "pattern": [
+            {
+              "kind": "task",
+              "alias": "monitor-m03-raw"
+            }
+          ],
+          "patternSha256": "3ec97b4d1c2cdd48f8277f9dfeec59fe65153905b1fa665a6640a8b2cd533340",
+          "recorded": {
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45"
+          },
+          "live": {
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45"
+          }
+        },
+        {
+          "path": "/system/1/text",
+          "mode": "typed-template",
+          "systemText": true,
+          "pattern": [
+            {
+              "kind": "path",
+              "alias": "work"
+            },
+            {
+              "kind": "platform",
+              "alias": "platform"
+            },
+            {
+              "kind": "os_version",
+              "alias": "os_version"
+            },
+            {
+              "kind": "date",
+              "alias": "today"
+            },
+            {
+              "kind": "session",
+              "alias": "root"
+            }
+          ],
+          "patternSha256": "f0bbb3969a718a44a396941367e401b9e9f3fcd97fed905612176eefaaffa0ed",
+          "recorded": {
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-Vb3kpN/work",
+            "platform:platform": "linux",
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a2-fa36-77b2-b276-1514f8a4635d"
+          },
+          "live": {
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-Vb3kpN/work",
+            "platform:platform": "linux",
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a2-fa36-77b2-b276-1514f8a4635d"
+          }
+        },
+        {
+          "path": "/messages/9/content/0/content/0/text",
+          "mode": "typed-template",
+          "pattern": [
+            {
+              "kind": "timestamp",
+              "alias": "monitor-m03-event-1-ts"
+            },
+            {
+              "kind": "timestamp",
+              "alias": "monitor-m03-event-2-ts"
+            },
+            {
+              "kind": "timestamp",
+              "alias": "monitor-m03-event-3-ts"
+            }
+          ],
+          "patternSha256": "3d63b950418f23913cf89970361d920eef19066eb96f086c0bdf34899823d597",
+          "recorded": {
+            "timestamp:monitor-m03-event-1-ts": "2026-12-30T15:47:57.647811481+00:00",
+            "timestamp:monitor-m03-event-2-ts": "2026-12-30T15:47:57.647858993+00:00",
+            "timestamp:monitor-m03-event-3-ts": "2026-12-30T15:47:57.647863950+00:00"
+          },
+          "live": {
+            "timestamp:monitor-m03-event-1-ts": "2026-12-30T15:47:57.647811481+00:00",
+            "timestamp:monitor-m03-event-2-ts": "2026-12-30T15:47:57.647858993+00:00",
+            "timestamp:monitor-m03-event-3-ts": "2026-12-30T15:47:57.647863950+00:00"
+          }
+        },
+        {
+          "path": "/messages/11/content/0/content/0/text",
+          "mode": "typed-template",
+          "pattern": [
+            {
+              "kind": "timestamp",
+              "alias": "monitor-m03-event-4-ts"
+            },
+            {
+              "kind": "timestamp",
+              "alias": "monitor-m03-event-5-ts"
+            },
+            {
+              "kind": "timestamp",
+              "alias": "monitor-m03-event-6-ts"
+            }
+          ],
+          "patternSha256": "48ae3f5b16f90baa9b6fa76e292279161a26a268686a468bdf179f66f969914e",
+          "recorded": {
+            "timestamp:monitor-m03-event-4-ts": "2026-12-30T15:47:57.647868377+00:00",
+            "timestamp:monitor-m03-event-5-ts": "2026-12-30T15:47:57.647871812+00:00",
+            "timestamp:monitor-m03-event-6-ts": "2026-12-30T15:47:57.647882558+00:00"
+          },
+          "live": {
+            "timestamp:monitor-m03-event-4-ts": "2026-12-30T15:47:57.647868377+00:00",
+            "timestamp:monitor-m03-event-5-ts": "2026-12-30T15:47:57.647871812+00:00",
+            "timestamp:monitor-m03-event-6-ts": "2026-12-30T15:47:57.647882558+00:00"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "target": "http://fixture-model.test/v1/messages",
+        "headers": {
+          "content-type": "application/json",
+          "anthropic-version": "2023-06-01",
+          "anthropic-beta": "prompt-caching-2024-07-31"
+        },
+        "stub": "requests/35154f2f800d49c7a284d7695e9627dfb6c979bd0219afc30b1c8e83f4bc171d.stub.json"
+      },
+      "response": {
+        "file": "responses/35154f2f800d49c7a284d7695e9627dfb6c979bd0219afc30b1c8e83f4bc171d.bin",
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "chunks": [
+          {
+            "offset": 0,
+            "length": 976,
+            "atMs": 26.955471000000216,
+            "sha256": "f5dfcc2df2e4e008b561ee216f6b57a71aaff9a82515e93264c08cbd2da5d705"
+          }
+        ],
+        "size": 976,
+        "submittedBytes": 976,
+        "sha256": "f5dfcc2df2e4e008b561ee216f6b57a71aaff9a82515e93264c08cbd2da5d705",
+        "terminal": {
+          "kind": "complete",
+          "atMs": 28.18615099999988
+        },
+        "headersAtMs": 26.858715000000302,
+        "protocolFacts": {
+          "protocol": "anthropic",
+          "basis": "captured_body",
+          "terminalMarker": "seen",
+          "marker": "message_stop"
+        }
+      }
+    },
+    {
+      "identity": {
+        "owner": "root",
+        "execution": "terminal",
         "call": "reason:4",
         "attempt": 1,
         "purpose": "reason"
@@ -348,12 +975,12 @@
           ],
           "patternSha256": "6468bab91d156b3bc8e7028e7858657ac8e5f83b019e57f848e44d85a17d7fb3",
           "recorded": {
-            "task:monitor-m03-host": "mcp-01a1eddd-1a2f-7fe3-b698-1af71850d087",
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063"
+            "task:monitor-m03-host": "mcp-01a2c7a2-fdff-7d93-bb64-d1b0a6d3d153",
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45"
           },
           "live": {
-            "task:monitor-m03-host": "mcp-01a1eddd-1a2f-7fe3-b698-1af71850d087",
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063"
+            "task:monitor-m03-host": "mcp-01a2c7a2-fdff-7d93-bb64-d1b0a6d3d153",
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45"
           }
         },
         {
@@ -384,14 +1011,68 @@
           ],
           "patternSha256": "0c5b0bdd39f371f08a17da4729825836c00d55fb224fccca8612efbdaae0193c",
           "recorded": {
-            "task:monitor-m03-host": "mcp-01a1eddd-1a2f-7fe3-b698-1af71850d087",
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063",
-            "session:root": "01a1eddd-1403-7662-9e85-76eea554ce7d"
+            "task:monitor-m03-host": "mcp-01a2c7a2-fdff-7d93-bb64-d1b0a6d3d153",
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45",
+            "session:root": "01a2c7a2-fa36-77b2-b276-1514f8a4635d"
           },
           "live": {
-            "task:monitor-m03-host": "mcp-01a1eddd-1a2f-7fe3-b698-1af71850d087",
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063",
-            "session:root": "01a1eddd-1403-7662-9e85-76eea554ce7d"
+            "task:monitor-m03-host": "mcp-01a2c7a2-fdff-7d93-bb64-d1b0a6d3d153",
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45",
+            "session:root": "01a2c7a2-fa36-77b2-b276-1514f8a4635d"
+          }
+        },
+        {
+          "path": "/messages/8/content/0/input/params/task_id",
+          "mode": "typed-template",
+          "systemText": false,
+          "pattern": [
+            {
+              "kind": "task",
+              "alias": "monitor-m03-raw"
+            }
+          ],
+          "patternSha256": "3ec97b4d1c2cdd48f8277f9dfeec59fe65153905b1fa665a6640a8b2cd533340",
+          "recorded": {
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45"
+          },
+          "live": {
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45"
+          }
+        },
+        {
+          "path": "/messages/10/content/0/input/params/task_id",
+          "mode": "typed-template",
+          "systemText": false,
+          "pattern": [
+            {
+              "kind": "task",
+              "alias": "monitor-m03-raw"
+            }
+          ],
+          "patternSha256": "3ec97b4d1c2cdd48f8277f9dfeec59fe65153905b1fa665a6640a8b2cd533340",
+          "recorded": {
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45"
+          },
+          "live": {
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45"
+          }
+        },
+        {
+          "path": "/messages/12/content/0/input/params/task_id",
+          "mode": "typed-template",
+          "systemText": false,
+          "pattern": [
+            {
+              "kind": "task",
+              "alias": "monitor-m03-raw"
+            }
+          ],
+          "patternSha256": "3ec97b4d1c2cdd48f8277f9dfeec59fe65153905b1fa665a6640a8b2cd533340",
+          "recorded": {
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45"
+          },
+          "live": {
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45"
           }
         },
         {
@@ -422,18 +1103,93 @@
           ],
           "patternSha256": "f0bbb3969a718a44a396941367e401b9e9f3fcd97fed905612176eefaaffa0ed",
           "recorded": {
-            "path:work": "/tmp/peri-wire-e2e-pIVpui/work",
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-Vb3kpN/work",
             "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1eddd-1403-7662-9e85-76eea554ce7d"
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a2-fa36-77b2-b276-1514f8a4635d"
           },
           "live": {
-            "path:work": "/tmp/peri-wire-e2e-pIVpui/work",
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-Vb3kpN/work",
             "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1eddd-1403-7662-9e85-76eea554ce7d"
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a2-fa36-77b2-b276-1514f8a4635d"
+          }
+        },
+        {
+          "path": "/messages/9/content/0/content/0/text",
+          "mode": "typed-template",
+          "pattern": [
+            {
+              "kind": "timestamp",
+              "alias": "monitor-m03-event-1-ts"
+            },
+            {
+              "kind": "timestamp",
+              "alias": "monitor-m03-event-2-ts"
+            },
+            {
+              "kind": "timestamp",
+              "alias": "monitor-m03-event-3-ts"
+            }
+          ],
+          "patternSha256": "3d63b950418f23913cf89970361d920eef19066eb96f086c0bdf34899823d597",
+          "recorded": {
+            "timestamp:monitor-m03-event-1-ts": "2026-12-30T15:47:57.647811481+00:00",
+            "timestamp:monitor-m03-event-2-ts": "2026-12-30T15:47:57.647858993+00:00",
+            "timestamp:monitor-m03-event-3-ts": "2026-12-30T15:47:57.647863950+00:00"
+          },
+          "live": {
+            "timestamp:monitor-m03-event-1-ts": "2026-12-30T15:47:57.647811481+00:00",
+            "timestamp:monitor-m03-event-2-ts": "2026-12-30T15:47:57.647858993+00:00",
+            "timestamp:monitor-m03-event-3-ts": "2026-12-30T15:47:57.647863950+00:00"
+          }
+        },
+        {
+          "path": "/messages/11/content/0/content/0/text",
+          "mode": "typed-template",
+          "pattern": [
+            {
+              "kind": "timestamp",
+              "alias": "monitor-m03-event-4-ts"
+            },
+            {
+              "kind": "timestamp",
+              "alias": "monitor-m03-event-5-ts"
+            },
+            {
+              "kind": "timestamp",
+              "alias": "monitor-m03-event-6-ts"
+            }
+          ],
+          "patternSha256": "48ae3f5b16f90baa9b6fa76e292279161a26a268686a468bdf179f66f969914e",
+          "recorded": {
+            "timestamp:monitor-m03-event-4-ts": "2026-12-30T15:47:57.647868377+00:00",
+            "timestamp:monitor-m03-event-5-ts": "2026-12-30T15:47:57.647871812+00:00",
+            "timestamp:monitor-m03-event-6-ts": "2026-12-30T15:47:57.647882558+00:00"
+          },
+          "live": {
+            "timestamp:monitor-m03-event-4-ts": "2026-12-30T15:47:57.647868377+00:00",
+            "timestamp:monitor-m03-event-5-ts": "2026-12-30T15:47:57.647871812+00:00",
+            "timestamp:monitor-m03-event-6-ts": "2026-12-30T15:47:57.647882558+00:00"
+          }
+        },
+        {
+          "path": "/messages/13/content/0/content/0/text",
+          "mode": "typed-template",
+          "pattern": [
+            {
+              "kind": "timestamp",
+              "alias": "monitor-m03-event-7-ts"
+            }
+          ],
+          "patternSha256": "8c2632abfa182c8cefd6aa90cd4c241a6d4e352d0b036c18075a87a5ab2981ed",
+          "recorded": {
+            "timestamp:monitor-m03-event-7-ts": "2026-12-30T15:47:57.647914657+00:00"
+          },
+          "live": {
+            "timestamp:monitor-m03-event-7-ts": "2026-12-30T15:47:57.647914657+00:00"
           }
         }
       ],
@@ -445,10 +1201,10 @@
           "anthropic-version": "2023-06-01",
           "anthropic-beta": "prompt-caching-2024-07-31"
         },
-        "stub": "requests/db551377d7cfac3b7be9c3177ae0477dcebb8ec3fb3d483a4435654528a914d6.stub.json"
+        "stub": "requests/814443fe3f142a02a8dead3c94a15a002c86f399a6fcc278f50117c21f201f32.stub.json"
       },
       "response": {
-        "file": "responses/db551377d7cfac3b7be9c3177ae0477dcebb8ec3fb3d483a4435654528a914d6.bin",
+        "file": "responses/814443fe3f142a02a8dead3c94a15a002c86f399a6fcc278f50117c21f201f32.bin",
         "status": 200,
         "headers": {
           "content-type": "text/event-stream"
@@ -456,19 +1212,19 @@
         "chunks": [
           {
             "offset": 0,
-            "length": 973,
-            "atMs": 11.901386999999886,
-            "sha256": "4061769553bc529af475f0fd4148e375ab74deb85124c2f9d728a2c4a18104c5"
+            "length": 976,
+            "atMs": 29.660139999999956,
+            "sha256": "e00b8ce863e2fa0149d292c9206a70cb4ed92f8fa497a48e7a8c20a2c81dd639"
           }
         ],
-        "size": 973,
-        "submittedBytes": 973,
-        "sha256": "4061769553bc529af475f0fd4148e375ab74deb85124c2f9d728a2c4a18104c5",
+        "size": 976,
+        "submittedBytes": 976,
+        "sha256": "e00b8ce863e2fa0149d292c9206a70cb4ed92f8fa497a48e7a8c20a2c81dd639",
         "terminal": {
           "kind": "complete",
-          "atMs": 12.330035999999382
+          "atMs": 30.059463999999934
         },
-        "headersAtMs": 11.700879999998506,
+        "headersAtMs": 29.49579199999971,
         "protocolFacts": {
           "protocol": "anthropic",
           "basis": "captured_body",
@@ -480,7 +1236,7 @@
     {
       "identity": {
         "owner": "root",
-        "execution": "start",
+        "execution": "terminal",
         "call": "reason:5",
         "attempt": 1,
         "purpose": "reason"
@@ -510,12 +1266,12 @@
           ],
           "patternSha256": "6468bab91d156b3bc8e7028e7858657ac8e5f83b019e57f848e44d85a17d7fb3",
           "recorded": {
-            "task:monitor-m03-host": "mcp-01a1eddd-1a2f-7fe3-b698-1af71850d087",
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063"
+            "task:monitor-m03-host": "mcp-01a2c7a2-fdff-7d93-bb64-d1b0a6d3d153",
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45"
           },
           "live": {
-            "task:monitor-m03-host": "mcp-01a1eddd-1a2f-7fe3-b698-1af71850d087",
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063"
+            "task:monitor-m03-host": "mcp-01a2c7a2-fdff-7d93-bb64-d1b0a6d3d153",
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45"
           }
         },
         {
@@ -546,14 +1302,14 @@
           ],
           "patternSha256": "0c5b0bdd39f371f08a17da4729825836c00d55fb224fccca8612efbdaae0193c",
           "recorded": {
-            "task:monitor-m03-host": "mcp-01a1eddd-1a2f-7fe3-b698-1af71850d087",
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063",
-            "session:root": "01a1eddd-1403-7662-9e85-76eea554ce7d"
+            "task:monitor-m03-host": "mcp-01a2c7a2-fdff-7d93-bb64-d1b0a6d3d153",
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45",
+            "session:root": "01a2c7a2-fa36-77b2-b276-1514f8a4635d"
           },
           "live": {
-            "task:monitor-m03-host": "mcp-01a1eddd-1a2f-7fe3-b698-1af71850d087",
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063",
-            "session:root": "01a1eddd-1403-7662-9e85-76eea554ce7d"
+            "task:monitor-m03-host": "mcp-01a2c7a2-fdff-7d93-bb64-d1b0a6d3d153",
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45",
+            "session:root": "01a2c7a2-fa36-77b2-b276-1514f8a4635d"
           }
         },
         {
@@ -568,219 +1324,10 @@
           ],
           "patternSha256": "3ec97b4d1c2cdd48f8277f9dfeec59fe65153905b1fa665a6640a8b2cd533340",
           "recorded": {
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063"
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45"
           },
           "live": {
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063"
-          }
-        },
-        {
-          "path": "/system/1/text",
-          "mode": "typed-template",
-          "systemText": true,
-          "pattern": [
-            {
-              "kind": "path",
-              "alias": "work"
-            },
-            {
-              "kind": "platform",
-              "alias": "platform"
-            },
-            {
-              "kind": "os_version",
-              "alias": "os_version"
-            },
-            {
-              "kind": "date",
-              "alias": "today"
-            },
-            {
-              "kind": "session",
-              "alias": "root"
-            }
-          ],
-          "patternSha256": "f0bbb3969a718a44a396941367e401b9e9f3fcd97fed905612176eefaaffa0ed",
-          "recorded": {
-            "path:work": "/tmp/peri-wire-e2e-pIVpui/work",
-            "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1eddd-1403-7662-9e85-76eea554ce7d"
-          },
-          "live": {
-            "path:work": "/tmp/peri-wire-e2e-pIVpui/work",
-            "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1eddd-1403-7662-9e85-76eea554ce7d"
-          }
-        },
-        {
-          "path": "/messages/9/content/0/content/0/text",
-          "mode": "typed-template",
-          "pattern": [
-            {
-              "kind": "timestamp",
-              "alias": "monitor-m03-event-1-ts"
-            },
-            {
-              "kind": "timestamp",
-              "alias": "monitor-m03-event-2-ts"
-            },
-            {
-              "kind": "timestamp",
-              "alias": "monitor-m03-event-3-ts"
-            }
-          ],
-          "patternSha256": "3d63b950418f23913cf89970361d920eef19066eb96f086c0bdf34899823d597",
-          "recorded": {
-            "timestamp:monitor-m03-event-1-ts": "2026-11-18T08:54:12.856038901+00:00",
-            "timestamp:monitor-m03-event-2-ts": "2026-11-18T08:54:12.856088548+00:00",
-            "timestamp:monitor-m03-event-3-ts": "2026-11-18T08:54:12.856091238+00:00"
-          },
-          "live": {
-            "timestamp:monitor-m03-event-1-ts": "2026-11-18T08:54:12.856038901+00:00",
-            "timestamp:monitor-m03-event-2-ts": "2026-11-18T08:54:12.856088548+00:00",
-            "timestamp:monitor-m03-event-3-ts": "2026-11-18T08:54:12.856091238+00:00"
-          }
-        }
-      ],
-      "request": {
-        "method": "POST",
-        "target": "http://fixture-model.test/v1/messages",
-        "headers": {
-          "content-type": "application/json",
-          "anthropic-version": "2023-06-01",
-          "anthropic-beta": "prompt-caching-2024-07-31"
-        },
-        "stub": "requests/e180276468618b6a85886ad27bc2ec54049acbdd998cdb6feaf0f54b6b7f6719.stub.json"
-      },
-      "response": {
-        "file": "responses/e180276468618b6a85886ad27bc2ec54049acbdd998cdb6feaf0f54b6b7f6719.bin",
-        "status": 200,
-        "headers": {
-          "content-type": "text/event-stream"
-        },
-        "chunks": [
-          {
-            "offset": 0,
-            "length": 973,
-            "atMs": 13.83463699999993,
-            "sha256": "92a95fc95262b478733fd9ec3fb6b4d9ed58e4e8e4dc84f92c3b410f4a08c7d2"
-          }
-        ],
-        "size": 973,
-        "submittedBytes": 973,
-        "sha256": "92a95fc95262b478733fd9ec3fb6b4d9ed58e4e8e4dc84f92c3b410f4a08c7d2",
-        "terminal": {
-          "kind": "complete",
-          "atMs": 14.055841999999757
-        },
-        "headersAtMs": 13.701922999998715,
-        "protocolFacts": {
-          "protocol": "anthropic",
-          "basis": "captured_body",
-          "terminalMarker": "seen",
-          "marker": "message_stop"
-        }
-      }
-    },
-    {
-      "identity": {
-        "owner": "root",
-        "execution": "start",
-        "call": "reason:6",
-        "attempt": 1,
-        "purpose": "reason"
-      },
-      "requestRules": [
-        {
-          "path": "/messages/5/content/0/content/0/text",
-          "mode": "typed-template",
-          "systemText": false,
-          "pattern": [
-            {
-              "kind": "task",
-              "alias": "monitor-m03-host"
-            },
-            {
-              "kind": "task",
-              "alias": "monitor-m03-host"
-            },
-            {
-              "kind": "task",
-              "alias": "monitor-m03-raw"
-            },
-            {
-              "kind": "task",
-              "alias": "monitor-m03-host"
-            }
-          ],
-          "patternSha256": "6468bab91d156b3bc8e7028e7858657ac8e5f83b019e57f848e44d85a17d7fb3",
-          "recorded": {
-            "task:monitor-m03-host": "mcp-01a1eddd-1a2f-7fe3-b698-1af71850d087",
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063"
-          },
-          "live": {
-            "task:monitor-m03-host": "mcp-01a1eddd-1a2f-7fe3-b698-1af71850d087",
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063"
-          }
-        },
-        {
-          "path": "/messages/7/content/0/text",
-          "mode": "typed-template",
-          "systemText": false,
-          "pattern": [
-            {
-              "kind": "task",
-              "alias": "monitor-m03-host"
-            },
-            {
-              "kind": "task",
-              "alias": "monitor-m03-raw"
-            },
-            {
-              "kind": "session",
-              "alias": "root"
-            },
-            {
-              "kind": "session",
-              "alias": "root"
-            },
-            {
-              "kind": "task",
-              "alias": "monitor-m03-raw"
-            }
-          ],
-          "patternSha256": "0c5b0bdd39f371f08a17da4729825836c00d55fb224fccca8612efbdaae0193c",
-          "recorded": {
-            "task:monitor-m03-host": "mcp-01a1eddd-1a2f-7fe3-b698-1af71850d087",
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063",
-            "session:root": "01a1eddd-1403-7662-9e85-76eea554ce7d"
-          },
-          "live": {
-            "task:monitor-m03-host": "mcp-01a1eddd-1a2f-7fe3-b698-1af71850d087",
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063",
-            "session:root": "01a1eddd-1403-7662-9e85-76eea554ce7d"
-          }
-        },
-        {
-          "path": "/messages/8/content/0/input/params/task_id",
-          "mode": "typed-template",
-          "systemText": false,
-          "pattern": [
-            {
-              "kind": "task",
-              "alias": "monitor-m03-raw"
-            }
-          ],
-          "patternSha256": "3ec97b4d1c2cdd48f8277f9dfeec59fe65153905b1fa665a6640a8b2cd533340",
-          "recorded": {
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063"
-          },
-          "live": {
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063"
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45"
           }
         },
         {
@@ -795,266 +1342,10 @@
           ],
           "patternSha256": "3ec97b4d1c2cdd48f8277f9dfeec59fe65153905b1fa665a6640a8b2cd533340",
           "recorded": {
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063"
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45"
           },
           "live": {
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063"
-          }
-        },
-        {
-          "path": "/system/1/text",
-          "mode": "typed-template",
-          "systemText": true,
-          "pattern": [
-            {
-              "kind": "path",
-              "alias": "work"
-            },
-            {
-              "kind": "platform",
-              "alias": "platform"
-            },
-            {
-              "kind": "os_version",
-              "alias": "os_version"
-            },
-            {
-              "kind": "date",
-              "alias": "today"
-            },
-            {
-              "kind": "session",
-              "alias": "root"
-            }
-          ],
-          "patternSha256": "f0bbb3969a718a44a396941367e401b9e9f3fcd97fed905612176eefaaffa0ed",
-          "recorded": {
-            "path:work": "/tmp/peri-wire-e2e-pIVpui/work",
-            "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1eddd-1403-7662-9e85-76eea554ce7d"
-          },
-          "live": {
-            "path:work": "/tmp/peri-wire-e2e-pIVpui/work",
-            "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1eddd-1403-7662-9e85-76eea554ce7d"
-          }
-        },
-        {
-          "path": "/messages/9/content/0/content/0/text",
-          "mode": "typed-template",
-          "pattern": [
-            {
-              "kind": "timestamp",
-              "alias": "monitor-m03-event-1-ts"
-            },
-            {
-              "kind": "timestamp",
-              "alias": "monitor-m03-event-2-ts"
-            },
-            {
-              "kind": "timestamp",
-              "alias": "monitor-m03-event-3-ts"
-            }
-          ],
-          "patternSha256": "3d63b950418f23913cf89970361d920eef19066eb96f086c0bdf34899823d597",
-          "recorded": {
-            "timestamp:monitor-m03-event-1-ts": "2026-11-18T08:54:12.856038901+00:00",
-            "timestamp:monitor-m03-event-2-ts": "2026-11-18T08:54:12.856088548+00:00",
-            "timestamp:monitor-m03-event-3-ts": "2026-11-18T08:54:12.856091238+00:00"
-          },
-          "live": {
-            "timestamp:monitor-m03-event-1-ts": "2026-11-18T08:54:12.856038901+00:00",
-            "timestamp:monitor-m03-event-2-ts": "2026-11-18T08:54:12.856088548+00:00",
-            "timestamp:monitor-m03-event-3-ts": "2026-11-18T08:54:12.856091238+00:00"
-          }
-        },
-        {
-          "path": "/messages/11/content/0/content/0/text",
-          "mode": "typed-template",
-          "pattern": [
-            {
-              "kind": "timestamp",
-              "alias": "monitor-m03-event-4-ts"
-            },
-            {
-              "kind": "timestamp",
-              "alias": "monitor-m03-event-5-ts"
-            },
-            {
-              "kind": "timestamp",
-              "alias": "monitor-m03-event-6-ts"
-            }
-          ],
-          "patternSha256": "48ae3f5b16f90baa9b6fa76e292279161a26a268686a468bdf179f66f969914e",
-          "recorded": {
-            "timestamp:monitor-m03-event-4-ts": "2026-11-18T08:54:12.856093011+00:00",
-            "timestamp:monitor-m03-event-5-ts": "2026-11-18T08:54:12.856094678+00:00",
-            "timestamp:monitor-m03-event-6-ts": "2026-11-18T08:54:12.856097951+00:00"
-          },
-          "live": {
-            "timestamp:monitor-m03-event-4-ts": "2026-11-18T08:54:12.856093011+00:00",
-            "timestamp:monitor-m03-event-5-ts": "2026-11-18T08:54:12.856094678+00:00",
-            "timestamp:monitor-m03-event-6-ts": "2026-11-18T08:54:12.856097951+00:00"
-          }
-        }
-      ],
-      "request": {
-        "method": "POST",
-        "target": "http://fixture-model.test/v1/messages",
-        "headers": {
-          "content-type": "application/json",
-          "anthropic-version": "2023-06-01",
-          "anthropic-beta": "prompt-caching-2024-07-31"
-        },
-        "stub": "requests/1c2453ec3be78215265b63d59f86765f91def8495108f4f236b14dced1684dff.stub.json"
-      },
-      "response": {
-        "file": "responses/1c2453ec3be78215265b63d59f86765f91def8495108f4f236b14dced1684dff.bin",
-        "status": 200,
-        "headers": {
-          "content-type": "text/event-stream"
-        },
-        "chunks": [
-          {
-            "offset": 0,
-            "length": 973,
-            "atMs": 12.55588699999862,
-            "sha256": "0a6ef5f26b9924818ecce01cb0d54a7789d22a8af316e8e4beacab30fa2abf1e"
-          }
-        ],
-        "size": 973,
-        "submittedBytes": 973,
-        "sha256": "0a6ef5f26b9924818ecce01cb0d54a7789d22a8af316e8e4beacab30fa2abf1e",
-        "terminal": {
-          "kind": "complete",
-          "atMs": 12.801155999999537
-        },
-        "headersAtMs": 12.408706999998685,
-        "protocolFacts": {
-          "protocol": "anthropic",
-          "basis": "captured_body",
-          "terminalMarker": "seen",
-          "marker": "message_stop"
-        }
-      }
-    },
-    {
-      "identity": {
-        "owner": "root",
-        "execution": "start",
-        "call": "reason:7",
-        "attempt": 1,
-        "purpose": "reason"
-      },
-      "requestRules": [
-        {
-          "path": "/messages/5/content/0/content/0/text",
-          "mode": "typed-template",
-          "systemText": false,
-          "pattern": [
-            {
-              "kind": "task",
-              "alias": "monitor-m03-host"
-            },
-            {
-              "kind": "task",
-              "alias": "monitor-m03-host"
-            },
-            {
-              "kind": "task",
-              "alias": "monitor-m03-raw"
-            },
-            {
-              "kind": "task",
-              "alias": "monitor-m03-host"
-            }
-          ],
-          "patternSha256": "6468bab91d156b3bc8e7028e7858657ac8e5f83b019e57f848e44d85a17d7fb3",
-          "recorded": {
-            "task:monitor-m03-host": "mcp-01a1eddd-1a2f-7fe3-b698-1af71850d087",
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063"
-          },
-          "live": {
-            "task:monitor-m03-host": "mcp-01a1eddd-1a2f-7fe3-b698-1af71850d087",
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063"
-          }
-        },
-        {
-          "path": "/messages/7/content/0/text",
-          "mode": "typed-template",
-          "systemText": false,
-          "pattern": [
-            {
-              "kind": "task",
-              "alias": "monitor-m03-host"
-            },
-            {
-              "kind": "task",
-              "alias": "monitor-m03-raw"
-            },
-            {
-              "kind": "session",
-              "alias": "root"
-            },
-            {
-              "kind": "session",
-              "alias": "root"
-            },
-            {
-              "kind": "task",
-              "alias": "monitor-m03-raw"
-            }
-          ],
-          "patternSha256": "0c5b0bdd39f371f08a17da4729825836c00d55fb224fccca8612efbdaae0193c",
-          "recorded": {
-            "task:monitor-m03-host": "mcp-01a1eddd-1a2f-7fe3-b698-1af71850d087",
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063",
-            "session:root": "01a1eddd-1403-7662-9e85-76eea554ce7d"
-          },
-          "live": {
-            "task:monitor-m03-host": "mcp-01a1eddd-1a2f-7fe3-b698-1af71850d087",
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063",
-            "session:root": "01a1eddd-1403-7662-9e85-76eea554ce7d"
-          }
-        },
-        {
-          "path": "/messages/8/content/0/input/params/task_id",
-          "mode": "typed-template",
-          "systemText": false,
-          "pattern": [
-            {
-              "kind": "task",
-              "alias": "monitor-m03-raw"
-            }
-          ],
-          "patternSha256": "3ec97b4d1c2cdd48f8277f9dfeec59fe65153905b1fa665a6640a8b2cd533340",
-          "recorded": {
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063"
-          },
-          "live": {
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063"
-          }
-        },
-        {
-          "path": "/messages/10/content/0/input/params/task_id",
-          "mode": "typed-template",
-          "systemText": false,
-          "pattern": [
-            {
-              "kind": "task",
-              "alias": "monitor-m03-raw"
-            }
-          ],
-          "patternSha256": "3ec97b4d1c2cdd48f8277f9dfeec59fe65153905b1fa665a6640a8b2cd533340",
-          "recorded": {
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063"
-          },
-          "live": {
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063"
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45"
           }
         },
         {
@@ -1069,301 +1360,10 @@
           ],
           "patternSha256": "3ec97b4d1c2cdd48f8277f9dfeec59fe65153905b1fa665a6640a8b2cd533340",
           "recorded": {
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063"
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45"
           },
           "live": {
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063"
-          }
-        },
-        {
-          "path": "/system/1/text",
-          "mode": "typed-template",
-          "systemText": true,
-          "pattern": [
-            {
-              "kind": "path",
-              "alias": "work"
-            },
-            {
-              "kind": "platform",
-              "alias": "platform"
-            },
-            {
-              "kind": "os_version",
-              "alias": "os_version"
-            },
-            {
-              "kind": "date",
-              "alias": "today"
-            },
-            {
-              "kind": "session",
-              "alias": "root"
-            }
-          ],
-          "patternSha256": "f0bbb3969a718a44a396941367e401b9e9f3fcd97fed905612176eefaaffa0ed",
-          "recorded": {
-            "path:work": "/tmp/peri-wire-e2e-pIVpui/work",
-            "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1eddd-1403-7662-9e85-76eea554ce7d"
-          },
-          "live": {
-            "path:work": "/tmp/peri-wire-e2e-pIVpui/work",
-            "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1eddd-1403-7662-9e85-76eea554ce7d"
-          }
-        },
-        {
-          "path": "/messages/9/content/0/content/0/text",
-          "mode": "typed-template",
-          "pattern": [
-            {
-              "kind": "timestamp",
-              "alias": "monitor-m03-event-1-ts"
-            },
-            {
-              "kind": "timestamp",
-              "alias": "monitor-m03-event-2-ts"
-            },
-            {
-              "kind": "timestamp",
-              "alias": "monitor-m03-event-3-ts"
-            }
-          ],
-          "patternSha256": "3d63b950418f23913cf89970361d920eef19066eb96f086c0bdf34899823d597",
-          "recorded": {
-            "timestamp:monitor-m03-event-1-ts": "2026-11-18T08:54:12.856038901+00:00",
-            "timestamp:monitor-m03-event-2-ts": "2026-11-18T08:54:12.856088548+00:00",
-            "timestamp:monitor-m03-event-3-ts": "2026-11-18T08:54:12.856091238+00:00"
-          },
-          "live": {
-            "timestamp:monitor-m03-event-1-ts": "2026-11-18T08:54:12.856038901+00:00",
-            "timestamp:monitor-m03-event-2-ts": "2026-11-18T08:54:12.856088548+00:00",
-            "timestamp:monitor-m03-event-3-ts": "2026-11-18T08:54:12.856091238+00:00"
-          }
-        },
-        {
-          "path": "/messages/11/content/0/content/0/text",
-          "mode": "typed-template",
-          "pattern": [
-            {
-              "kind": "timestamp",
-              "alias": "monitor-m03-event-4-ts"
-            },
-            {
-              "kind": "timestamp",
-              "alias": "monitor-m03-event-5-ts"
-            },
-            {
-              "kind": "timestamp",
-              "alias": "monitor-m03-event-6-ts"
-            }
-          ],
-          "patternSha256": "48ae3f5b16f90baa9b6fa76e292279161a26a268686a468bdf179f66f969914e",
-          "recorded": {
-            "timestamp:monitor-m03-event-4-ts": "2026-11-18T08:54:12.856093011+00:00",
-            "timestamp:monitor-m03-event-5-ts": "2026-11-18T08:54:12.856094678+00:00",
-            "timestamp:monitor-m03-event-6-ts": "2026-11-18T08:54:12.856097951+00:00"
-          },
-          "live": {
-            "timestamp:monitor-m03-event-4-ts": "2026-11-18T08:54:12.856093011+00:00",
-            "timestamp:monitor-m03-event-5-ts": "2026-11-18T08:54:12.856094678+00:00",
-            "timestamp:monitor-m03-event-6-ts": "2026-11-18T08:54:12.856097951+00:00"
-          }
-        },
-        {
-          "path": "/messages/13/content/0/content/0/text",
-          "mode": "typed-template",
-          "pattern": [
-            {
-              "kind": "timestamp",
-              "alias": "monitor-m03-event-7-ts"
-            }
-          ],
-          "patternSha256": "8c2632abfa182c8cefd6aa90cd4c241a6d4e352d0b036c18075a87a5ab2981ed",
-          "recorded": {
-            "timestamp:monitor-m03-event-7-ts": "2026-11-18T08:54:12.856099802+00:00"
-          },
-          "live": {
-            "timestamp:monitor-m03-event-7-ts": "2026-11-18T08:54:12.856099802+00:00"
-          }
-        }
-      ],
-      "request": {
-        "method": "POST",
-        "target": "http://fixture-model.test/v1/messages",
-        "headers": {
-          "content-type": "application/json",
-          "anthropic-version": "2023-06-01",
-          "anthropic-beta": "prompt-caching-2024-07-31"
-        },
-        "stub": "requests/52d9b9e607d0b2cc94d522456c3612174dd11f863f26330e0b95f11877d7637d.stub.json"
-      },
-      "response": {
-        "file": "responses/52d9b9e607d0b2cc94d522456c3612174dd11f863f26330e0b95f11877d7637d.bin",
-        "status": 200,
-        "headers": {
-          "content-type": "text/event-stream"
-        },
-        "chunks": [
-          {
-            "offset": 0,
-            "length": 973,
-            "atMs": 12.147734000000128,
-            "sha256": "bfa6f89eac30b74962de9e4be6b62ee538b0ee85fca2548f0fbf872d30822809"
-          }
-        ],
-        "size": 973,
-        "submittedBytes": 973,
-        "sha256": "bfa6f89eac30b74962de9e4be6b62ee538b0ee85fca2548f0fbf872d30822809",
-        "terminal": {
-          "kind": "complete",
-          "atMs": 12.405612000000474
-        },
-        "headersAtMs": 11.986215999999331,
-        "protocolFacts": {
-          "protocol": "anthropic",
-          "basis": "captured_body",
-          "terminalMarker": "seen",
-          "marker": "message_stop"
-        }
-      }
-    },
-    {
-      "identity": {
-        "owner": "root",
-        "execution": "start",
-        "call": "reason:8",
-        "attempt": 1,
-        "purpose": "reason"
-      },
-      "requestRules": [
-        {
-          "path": "/messages/5/content/0/content/0/text",
-          "mode": "typed-template",
-          "systemText": false,
-          "pattern": [
-            {
-              "kind": "task",
-              "alias": "monitor-m03-host"
-            },
-            {
-              "kind": "task",
-              "alias": "monitor-m03-host"
-            },
-            {
-              "kind": "task",
-              "alias": "monitor-m03-raw"
-            },
-            {
-              "kind": "task",
-              "alias": "monitor-m03-host"
-            }
-          ],
-          "patternSha256": "6468bab91d156b3bc8e7028e7858657ac8e5f83b019e57f848e44d85a17d7fb3",
-          "recorded": {
-            "task:monitor-m03-host": "mcp-01a1eddd-1a2f-7fe3-b698-1af71850d087",
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063"
-          },
-          "live": {
-            "task:monitor-m03-host": "mcp-01a1eddd-1a2f-7fe3-b698-1af71850d087",
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063"
-          }
-        },
-        {
-          "path": "/messages/7/content/0/text",
-          "mode": "typed-template",
-          "systemText": false,
-          "pattern": [
-            {
-              "kind": "task",
-              "alias": "monitor-m03-host"
-            },
-            {
-              "kind": "task",
-              "alias": "monitor-m03-raw"
-            },
-            {
-              "kind": "session",
-              "alias": "root"
-            },
-            {
-              "kind": "session",
-              "alias": "root"
-            },
-            {
-              "kind": "task",
-              "alias": "monitor-m03-raw"
-            }
-          ],
-          "patternSha256": "0c5b0bdd39f371f08a17da4729825836c00d55fb224fccca8612efbdaae0193c",
-          "recorded": {
-            "task:monitor-m03-host": "mcp-01a1eddd-1a2f-7fe3-b698-1af71850d087",
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063",
-            "session:root": "01a1eddd-1403-7662-9e85-76eea554ce7d"
-          },
-          "live": {
-            "task:monitor-m03-host": "mcp-01a1eddd-1a2f-7fe3-b698-1af71850d087",
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063",
-            "session:root": "01a1eddd-1403-7662-9e85-76eea554ce7d"
-          }
-        },
-        {
-          "path": "/messages/8/content/0/input/params/task_id",
-          "mode": "typed-template",
-          "systemText": false,
-          "pattern": [
-            {
-              "kind": "task",
-              "alias": "monitor-m03-raw"
-            }
-          ],
-          "patternSha256": "3ec97b4d1c2cdd48f8277f9dfeec59fe65153905b1fa665a6640a8b2cd533340",
-          "recorded": {
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063"
-          },
-          "live": {
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063"
-          }
-        },
-        {
-          "path": "/messages/10/content/0/input/params/task_id",
-          "mode": "typed-template",
-          "systemText": false,
-          "pattern": [
-            {
-              "kind": "task",
-              "alias": "monitor-m03-raw"
-            }
-          ],
-          "patternSha256": "3ec97b4d1c2cdd48f8277f9dfeec59fe65153905b1fa665a6640a8b2cd533340",
-          "recorded": {
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063"
-          },
-          "live": {
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063"
-          }
-        },
-        {
-          "path": "/messages/12/content/0/input/params/task_id",
-          "mode": "typed-template",
-          "systemText": false,
-          "pattern": [
-            {
-              "kind": "task",
-              "alias": "monitor-m03-raw"
-            }
-          ],
-          "patternSha256": "3ec97b4d1c2cdd48f8277f9dfeec59fe65153905b1fa665a6640a8b2cd533340",
-          "recorded": {
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063"
-          },
-          "live": {
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063"
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45"
           }
         },
         {
@@ -1378,10 +1378,10 @@
           ],
           "patternSha256": "3ec97b4d1c2cdd48f8277f9dfeec59fe65153905b1fa665a6640a8b2cd533340",
           "recorded": {
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063"
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45"
           },
           "live": {
-            "task:monitor-m03-raw": "monitor-01a1eddd-1a2b-73f3-9ade-099b61c3e063"
+            "task:monitor-m03-raw": "monitor-01a2c7a2-fdfb-7b53-bcc5-f22cb0879c45"
           }
         },
         {
@@ -1412,18 +1412,18 @@
           ],
           "patternSha256": "f0bbb3969a718a44a396941367e401b9e9f3fcd97fed905612176eefaaffa0ed",
           "recorded": {
-            "path:work": "/tmp/peri-wire-e2e-pIVpui/work",
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-Vb3kpN/work",
             "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1eddd-1403-7662-9e85-76eea554ce7d"
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a2-fa36-77b2-b276-1514f8a4635d"
           },
           "live": {
-            "path:work": "/tmp/peri-wire-e2e-pIVpui/work",
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-Vb3kpN/work",
             "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1eddd-1403-7662-9e85-76eea554ce7d"
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a2-fa36-77b2-b276-1514f8a4635d"
           }
         },
         {
@@ -1445,14 +1445,14 @@
           ],
           "patternSha256": "3d63b950418f23913cf89970361d920eef19066eb96f086c0bdf34899823d597",
           "recorded": {
-            "timestamp:monitor-m03-event-1-ts": "2026-11-18T08:54:12.856038901+00:00",
-            "timestamp:monitor-m03-event-2-ts": "2026-11-18T08:54:12.856088548+00:00",
-            "timestamp:monitor-m03-event-3-ts": "2026-11-18T08:54:12.856091238+00:00"
+            "timestamp:monitor-m03-event-1-ts": "2026-12-30T15:47:57.647811481+00:00",
+            "timestamp:monitor-m03-event-2-ts": "2026-12-30T15:47:57.647858993+00:00",
+            "timestamp:monitor-m03-event-3-ts": "2026-12-30T15:47:57.647863950+00:00"
           },
           "live": {
-            "timestamp:monitor-m03-event-1-ts": "2026-11-18T08:54:12.856038901+00:00",
-            "timestamp:monitor-m03-event-2-ts": "2026-11-18T08:54:12.856088548+00:00",
-            "timestamp:monitor-m03-event-3-ts": "2026-11-18T08:54:12.856091238+00:00"
+            "timestamp:monitor-m03-event-1-ts": "2026-12-30T15:47:57.647811481+00:00",
+            "timestamp:monitor-m03-event-2-ts": "2026-12-30T15:47:57.647858993+00:00",
+            "timestamp:monitor-m03-event-3-ts": "2026-12-30T15:47:57.647863950+00:00"
           }
         },
         {
@@ -1474,14 +1474,14 @@
           ],
           "patternSha256": "48ae3f5b16f90baa9b6fa76e292279161a26a268686a468bdf179f66f969914e",
           "recorded": {
-            "timestamp:monitor-m03-event-4-ts": "2026-11-18T08:54:12.856093011+00:00",
-            "timestamp:monitor-m03-event-5-ts": "2026-11-18T08:54:12.856094678+00:00",
-            "timestamp:monitor-m03-event-6-ts": "2026-11-18T08:54:12.856097951+00:00"
+            "timestamp:monitor-m03-event-4-ts": "2026-12-30T15:47:57.647868377+00:00",
+            "timestamp:monitor-m03-event-5-ts": "2026-12-30T15:47:57.647871812+00:00",
+            "timestamp:monitor-m03-event-6-ts": "2026-12-30T15:47:57.647882558+00:00"
           },
           "live": {
-            "timestamp:monitor-m03-event-4-ts": "2026-11-18T08:54:12.856093011+00:00",
-            "timestamp:monitor-m03-event-5-ts": "2026-11-18T08:54:12.856094678+00:00",
-            "timestamp:monitor-m03-event-6-ts": "2026-11-18T08:54:12.856097951+00:00"
+            "timestamp:monitor-m03-event-4-ts": "2026-12-30T15:47:57.647868377+00:00",
+            "timestamp:monitor-m03-event-5-ts": "2026-12-30T15:47:57.647871812+00:00",
+            "timestamp:monitor-m03-event-6-ts": "2026-12-30T15:47:57.647882558+00:00"
           }
         },
         {
@@ -1495,10 +1495,10 @@
           ],
           "patternSha256": "8c2632abfa182c8cefd6aa90cd4c241a6d4e352d0b036c18075a87a5ab2981ed",
           "recorded": {
-            "timestamp:monitor-m03-event-7-ts": "2026-11-18T08:54:12.856099802+00:00"
+            "timestamp:monitor-m03-event-7-ts": "2026-12-30T15:47:57.647914657+00:00"
           },
           "live": {
-            "timestamp:monitor-m03-event-7-ts": "2026-11-18T08:54:12.856099802+00:00"
+            "timestamp:monitor-m03-event-7-ts": "2026-12-30T15:47:57.647914657+00:00"
           }
         }
       ],
@@ -1510,10 +1510,10 @@
           "anthropic-version": "2023-06-01",
           "anthropic-beta": "prompt-caching-2024-07-31"
         },
-        "stub": "requests/8605a07b3b0836c441689bdfabd8cbb29b0e8df96346f1e28ad62549158f98ed.stub.json"
+        "stub": "requests/152a48decc9f4cc82f9a068df007944efd42a4720e8254f0c219798130e093d4.stub.json"
       },
       "response": {
-        "file": "responses/8605a07b3b0836c441689bdfabd8cbb29b0e8df96346f1e28ad62549158f98ed.bin",
+        "file": "responses/152a48decc9f4cc82f9a068df007944efd42a4720e8254f0c219798130e093d4.bin",
         "status": 200,
         "headers": {
           "content-type": "text/event-stream"
@@ -1521,19 +1521,19 @@
         "chunks": [
           {
             "offset": 0,
-            "length": 764,
-            "atMs": 14.135744999999588,
-            "sha256": "4fae404fe3c965ed028bfb6bd90d1605396a0303761b621292c29a09c1e6f5e4"
+            "length": 767,
+            "atMs": 29.43107300000065,
+            "sha256": "378ad0e077c1aa08c58f80f0a365936abd7944329f753386c7255593926d779e"
           }
         ],
-        "size": 764,
-        "submittedBytes": 764,
-        "sha256": "4fae404fe3c965ed028bfb6bd90d1605396a0303761b621292c29a09c1e6f5e4",
+        "size": 767,
+        "submittedBytes": 767,
+        "sha256": "378ad0e077c1aa08c58f80f0a365936abd7944329f753386c7255593926d779e",
         "terminal": {
           "kind": "complete",
-          "atMs": 14.329665999999634
+          "atMs": 29.73834700000043
         },
-        "headersAtMs": 13.999945999999909,
+        "headersAtMs": 29.202707000000373,
         "protocolFacts": {
           "protocol": "anthropic",
           "basis": "captured_body",

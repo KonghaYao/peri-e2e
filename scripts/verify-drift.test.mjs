@@ -320,7 +320,10 @@ test('篡改 U06 compact stub 并重封文件哈希仍被 requestCoreSha256 拒�
   const stubRelative = compact.request.stub;
   const stubFile = path.join(cassette, stubRelative);
   const stub = JSON.parse(await readFile(stubFile, 'utf8'));
-  stub.parts[0] = stub.parts[0].replace('COMPACT_SEED_INPUT_731', 'COMPACT_SEED_INPUT_TAMPERED');
+  // Async compaction summarizes the closed reply, keeping the seed prompt in place.
+  const source = stub.parts.findIndex(part => typeof part === 'string' && part.includes('ORIGINAL_LONG_REPLY_731'));
+  assert.notEqual(source, -1, 'U06 必须实际包含被篡改的摘要来源');
+  stub.parts[source] = stub.parts[source].replace('ORIGINAL_LONG_REPLY_731', 'ORIGINAL_LONG_REPLY_TAMPERED');
   const tampered = Buffer.from(`${JSON.stringify(stub, null, 2)}\n`);
   await writeFile(stubFile, tampered);
 

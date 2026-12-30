@@ -1,7 +1,7 @@
 {
   "version": 2,
   "id": "H10",
-  "title": "关闭会话清理后台进程，重载独立 session store 不复活旧 Shell",
+  "title": "关闭会话后只交付一次 Shell 终态，重载不复活旧进程",
   "provenance": {
     "source": "local-fixture-model",
     "realLlm": false
@@ -28,41 +28,41 @@
     ]
   },
   "recordedWorld": {
-    "root": "/tmp/peri-wire-e2e-l7pMyr",
-    "home": "/tmp/peri-wire-e2e-l7pMyr/home",
-    "work": "/tmp/peri-wire-e2e-l7pMyr/work"
+    "root": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-rmFU1n",
+    "home": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-rmFU1n/home",
+    "work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-rmFU1n/work"
   },
   "recordedSessionIds": {
-    "root": "01a1eddc-2bea-7212-b49b-61def6d42b34"
+    "root": "01a2c7a2-8227-7f41-b3d9-5cf9439e7527"
   },
-  "configurationFingerprint": "2db5e06102399f3795e3a3e1122e26b818b3656a08223d85c71c7f02fa2baa21",
+  "configurationFingerprint": "51f89bb72cc451da10bbdde42b5ebf81821b1f78d8a50f8089df52a399aefb33",
   "bindings": [
     {
       "owner": "world",
       "kind": "path",
       "alias": "root",
-      "recorded": "/tmp/peri-wire-e2e-l7pMyr",
+      "recorded": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-rmFU1n",
       "anchor": "isolated scenario root"
     },
     {
       "owner": "world",
       "kind": "path",
       "alias": "home",
-      "recorded": "/tmp/peri-wire-e2e-l7pMyr/home",
+      "recorded": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-rmFU1n/home",
       "anchor": "isolated scenario home"
     },
     {
       "owner": "world",
       "kind": "path",
       "alias": "work",
-      "recorded": "/tmp/peri-wire-e2e-l7pMyr/work",
+      "recorded": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-rmFU1n/work",
       "anchor": "isolated scenario work"
     },
     {
       "owner": "world",
       "kind": "date",
       "alias": "today",
-      "recorded": "2026-11-18",
+      "recorded": "2026-12-30",
       "anchor": "ambient UTC date in system environment"
     },
     {
@@ -76,22 +76,29 @@
       "owner": "world",
       "kind": "os_version",
       "alias": "os_version",
-      "recorded": "Ubuntu 24.04.5 LTS",
+      "recorded": "Debian GNU/Linux 13 (trixie)",
       "anchor": "ambient OS version in system environment"
     },
     {
       "owner": "world",
       "kind": "session",
       "alias": "root",
-      "recorded": "01a1eddc-2bea-7212-b49b-61def6d42b34",
+      "recorded": "01a2c7a2-8227-7f41-b3d9-5cf9439e7527",
       "anchor": "ACP session/new result"
     },
     {
       "owner": "world",
       "kind": "task",
       "alias": "shell-h10",
-      "recorded": "mcp-01a1eddc-310e-7e82-86fa-43535a715280",
+      "recorded": "mcp-01a2c7a2-844f-7123-ac9a-332551bcc1ca",
       "anchor": "Bash tool receipt H10-bash"
+    },
+    {
+      "owner": "world",
+      "kind": "task",
+      "alias": "shell-h10-remote",
+      "recorded": "shell-01a2c7a2-8449-7c21-8be9-94faf66d3ba2",
+      "anchor": "MCP cancellation for H10-bash"
     }
   ],
   "portableResponses": []

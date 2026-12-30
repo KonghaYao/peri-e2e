@@ -1,7 +1,7 @@
 {
   "v": 2,
-  "rawBytes": 52950,
-  "rawSha256": "0250a5f598119b8f328c6832d213e34a2326c2a6760bf588a706ffc5ccc1bc09",
+  "rawBytes": 52995,
+  "rawSha256": "b682a16efbd974d4016eef1a32901310ec4765ff945cc386c9803fe038930989",
   "parts": [
     "{\"model\":\"fixture-model\",\"max_tokens\":32000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"B11_FIRST_WORK\",\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":",
     {
@@ -10,14 +10,15 @@
     },
     ",\"cache_control\":{\"type\":\"ephemeral\"}},{\"type\":\"text\",\"text\":",
     {
-      "recipe": "sys.block1.subagent.t71",
+      "recipe": "sys.block1.subagent.t85",
       "as": "json-string"
     },
     "}],\"tools\":",
     {
-      "recipe": "tools.anthropic.sub"
+      "recipe": "tools.anthropic.sub",
+      "as": "raw"
     },
     ",\"thinking\":{\"type\":\"enabled\",\"budget_tokens\":10000},\"output_config\":{\"effort\":\"medium\"}}"
   ],
-  "canonicalSha256": "866e6e70055b3402b77a19053849fa6ab627d2cc885bc88abec29458b47b0a14"
+  "canonicalSha256": "0d7355bd44932c4ce5dd8f2f7616728de899910f9cd341a89f9c473ef447af50"
 }

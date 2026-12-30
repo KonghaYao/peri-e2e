@@ -70,6 +70,20 @@ export class ShellBindings {
     if (!task) throw new Error(`Bash receipt missing task ${alias}`);
     return task;
   }
+  /** Only the result of this already-accepted task may open this owner's next execution. */
+  follow(alias: string, { owner = "root", after = "start", action = "completion" } = {}) {
+    const id = this.task(alias);
+    const spec = this.specs.find(item => item.alias === alias)!;
+    if (this.outputs.has(alias)) throw new Error(`terminal result already observed for ${alias}`);
+    this.ctx.identity.follow(this.ctx.sessionIds[owner]!, action, {
+      after, anchor: `Bash receipt ${spec.id} -> terminal reminder ${id}`,
+      verify: body => {
+        const result = resultFromBody(body, id);
+        return !!result?.state && resultText(body, spec.id).includes(`Background task started: ${id}.`) &&
+          requestText(body).split(`task_id: ${id}\n`).length === 2;
+      },
+    });
+  }
   output(alias: string): ShellResult {
     const value = this.outputs.get(alias);
     if (!value) throw new Error(`Shell terminal reminder missing ${alias}`);
@@ -120,18 +134,14 @@ export async function finished(ctx: ReplayScenarioContext, tui: ReplayTui, marke
 }
 
 export async function assertReceipt(ctx: ReplayScenarioContext, toolId: string, execution = "start"): Promise<string> {
-  await ctx.waitForCalls((snapshot) => snapshot.calls.some((call: any) => call.identity.execution === execution && call.identity.call === "reason:2"));
+  await ctx.waitForCalls((snapshot) => snapshot.calls.some((call: any) =>
+    call.identity.execution === execution && call.identity.call === "reason:2" && call.state === "complete"));
   const request = ctx.requests.find((call) => call.context.execution === execution && call.context.call === "reason:2");
   expect(request).toBeDefined();
   const text = resultText(JSON.parse(request!.request.body.toString()), toolId);
   expect(text).toContain("Background task started: mcp-");
   expect(text).not.toMatch(/(?:^|\n)(?:stdout|stderr|pid):/u);
   return text;
-}
-
-export async function terminalBody(ctx: ReplayScenarioContext, execution = "completion"): Promise<any> {
-  await ctx.waitForCalls((snapshot) => snapshot.calls.some((call: any) => call.identity.execution === execution && call.identity.call === "reason:1"));
-  return JSON.parse(ctx.requests.find((call) => call.context.execution === execution && call.context.call === "reason:1")!.request.body.toString());
 }
 
 export async function assertStartedOnce(ctx: ReplayScenarioContext, name: string) {

@@ -11,7 +11,7 @@ const cases: Array<{ id: ToolCaseId; title: string; file?: string; content?: str
   { id: "T03", title: "Bash 的标准输出和真实文件副作用", file: "command-result.txt", content: "T03_FILE_EFFECT\n", visibleTool: /Shell/ },
   { id: "T04", title: "Read 失败后 Write 修复再成功 Read", file: "missing.txt", content: "T04_REPAIRED_CONTENT\n", visibleTool: /Read/ },
   { id: "T05", title: "发现 MCP 资源工具并读取真实 workspace 资源", visibleTool: /mcp_read_resource|ExecuteExtraTool/ },
-  { id: "T06", title: "Prompt hook 的真实模型判定改写 Bash 输入", file: "hook-result.txt", content: "T06_HOOK_APPROVED\n", visibleTool: /Shell/ },
+  { id: "T06", title: "旧 Prompt Hook 不调用模型、不改写 Bash 输入", file: "hook-result.txt", content: "T06_ORIGINAL_INPUT\n", visibleTool: /Shell/ },
 ];
 
 async function assertBusiness(ctx: ReplayScenarioContext, business: typeof cases[number]): Promise<void> {
@@ -25,7 +25,7 @@ async function assertBusiness(ctx: ReplayScenarioContext, business: typeof cases
   await tui.prompt(`${business.id}_BUSINESS_CASE`);
   const screen = await waitForTurnReply(tui, ctx.world, sessionId, `${business.id}_BUSINESS_DONE`, "tool result and completed business turn", { timeoutMs: 60_000, predicate: ctx.checked(() => true) });
   expect(screen).toMatch(business.visibleTool);
-  const expectedCalls = plan.length + 1 + Number(business.id === "T06");
+  const expectedCalls = plan.length + 1;
   await ctx.waitForCalls((state) => state.active === 0 && state.calls.length === expectedCalls, 15_000);
   ctx.identity.finish(sessionId);
   const main = ctx.requests.filter((request) => request.context.purpose === "reason");
@@ -36,13 +36,17 @@ async function assertBusiness(ctx: ReplayScenarioContext, business: typeof cases
     expect(results.map((result) => Boolean(result.is_error))).toEqual([true, false, false]);
   }
   const hooks = ctx.requests.filter((request) => request.context.purpose === "hook");
+  expect(hooks).toHaveLength(0);
   if (business.id === "T06") {
-    expect(hooks).toHaveLength(1);
-    expect(hooks[0]!.context.execution).toBe(main[0]!.context.execution);
-    expect(hooks[0]!.context.owner).toBe(main[0]!.context.owner);
-    expect(hooks[0]!.context.call).toContain("PreToolUse:reason:1:t06-hooked-bash:");
-    expect(JSON.parse(hooks[0]!.request.body.toString("utf8")).system).toBeDefined();
-  } else expect(hooks).toHaveLength(0);
+    expect(main[1]!.context.execution).toBe(main[0]!.context.execution);
+    expect(main[1]!.context.owner).toBe(main[0]!.context.owner);
+    for (const request of main) expect(request.request.body.toString("utf8")).not.toContain("T06_HOOK_EVALUATION");
+    const calls = lastBody.messages.flatMap((message: any) => Array.isArray(message.content) ? message.content : [])
+      .filter((block: any) => block.type === "tool_use");
+    expect(calls).toHaveLength(1);
+    expect(calls[0]).toMatchObject({ id: plan[0]!.id, name: "Bash" });
+    expect(calls[0].input).toEqual(plan[0]!.input);
+  }
   if (business.file) {
     const content = await readFile(path.join(ctx.world.work, business.file), "utf8");
     expect(content).toBe(business.content);
@@ -62,6 +66,7 @@ describe("T01–T06 真实工具业务录制和离线回放", () => {
         async configure(world) {
           if (business.id === "T02") await writeFile(path.join(world.work, "config.txt"), "mode=old\nkeep=stable\n");
           if (business.id === "T06") {
+            // 负向对照：旧配置仍在磁盘，加载或执行其中的 Hook 均应使测试失败。
             const claude = path.join(world.home, ".claude");
             await mkdir(claude, { recursive: true });
             await writeFile(path.join(claude, "settings.json"), JSON.stringify({ hooks: {

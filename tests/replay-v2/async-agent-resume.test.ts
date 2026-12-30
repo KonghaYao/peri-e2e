@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { runReplayScenario } from "../../helpers/llm-replay-suite.js";
 import {
   AgentIdentities, CONFIG_VERSION, assertCanonicalResultOnce, assertFile, assertOsc, backgroundProvider,
-  childIdFromResult, completed, configureBackground, configureForcedBackground, countRootUserInputs,
+  childIdFromResult, completed, configureBackground, configureForcedBackground, contentText, countRootUserInputs,
   delegate, expectResult, healthy, identity, options, persistedTrace, read, requestBody, resultText,
   rootCall, text, tool, tools, unexpected, waitCall, write,
 } from "./async-agent-fixture.js";
@@ -14,11 +14,11 @@ describe("B06–B09 active send, resumed executions, rejected definitions and fo
     await runReplayScenario({ id: "B06", title: "active child resume 为 Defer 补充消息，同执行且真实工具收到补充", configVersion: CONFIG_VERSION,
       configure: configureBackground,
       upstream: async () => backgroundProvider((call, body) => {
-        if (call.owner === "root" && call.call === "reason:1") return tools(delegate("B06-spawn", "B06_INITIAL_WORK", true));
-        if (call.owner === "root" && call.call === "reason:2") return tools(tool("B06-send", "Agent", {
+        if (call.owner === "root" && call.execution === "turn-1" && call.call === "reason:1") return tools(delegate("B06-spawn", "B06_INITIAL_WORK", true));
+        if (call.owner === "root" && call.execution === "turn-1" && call.call === "reason:2") return tools(tool("B06-send", "Agent", {
           resume_thread_id: childIdFromResult(body, "B06-spawn"), prompt: "B06_SUPPLEMENT_WRITE_SECOND_FILE", run_in_background: false,
         }));
-        if (call.owner === "root" && call.call === "reason:3") {
+        if (call.owner === "root" && call.execution === "turn-1" && call.call === "reason:3") {
           expectResult(body, "B06-send", "action: send"); expectResult(body, "B06-send", "status: queued");
           expect(childIdFromResult(body, "B06-send")).toBe(childIdFromResult(body, "B06-spawn")); return text("B06_SUPPLEMENT_QUEUED");
         }
@@ -28,8 +28,8 @@ describe("B06–B09 active send, resumed executions, rejected definitions and fo
           return tools(write("B06-second-write", "b06-second.txt", "B06_SUPPLEMENT_APPLIED\n"));
         }
         if (call.owner === "worker" && call.call === "reason:3") { expectResult(body, "B06-second-write", "b06-second.txt"); return text("B06_CHILD_ACCEPTED_SUPPLEMENT"); }
-        if (call.owner === "root" && call.call === "reason:4") { expect(JSON.stringify(body.messages)).toContain("B06_CHILD_ACCEPTED_SUPPLEMENT"); return tools(read("B06-read", "b06-second.txt")); }
-        if (call.owner === "root" && call.call === "reason:5") { expectResult(body, "B06-read", "B06_SUPPLEMENT_APPLIED"); return text("B06_ACTIVE_SEND_CONFIRMED"); }
+        if (call.owner === "root" && call.execution === "continuation" && call.call === "reason:1") { expect(JSON.stringify(body.messages)).toContain("B06_CHILD_ACCEPTED_SUPPLEMENT"); return tools(read("B06-read", "b06-second.txt")); }
+        if (call.owner === "root" && call.execution === "continuation" && call.call === "reason:2") { expectResult(body, "B06-read", "B06_SUPPLEMENT_APPLIED"); return text("B06_ACTIVE_SEND_CONFIRMED"); }
         return unexpected(call);
       }),
       runOptions(ctx) { const built = options(ctx, [{ tool: "B06-spawn", alias: "worker", background: true }], [child]); actors = built.actors; return built.proxy; },
@@ -39,7 +39,7 @@ describe("B06–B09 active send, resumed executions, rejected definitions and fo
         await ctx.run.waitReached(child, { timeout: 30_000 }); await completed(ctx, tui, "B06_SUPPLEMENT_QUEUED");
         await assertOsc(tui, "working", "active-send-child-running");
         expectResult(requestBody(ctx, rootCall("reason:3")), "B06-send", "status: queued");
-        ctx.run.release(child); await completed(ctx, tui, "B06_ACTIVE_SEND_CONFIRMED");
+        actors.arm("continuation"); ctx.run.release(child); await completed(ctx, tui, "B06_ACTIVE_SEND_CONFIRMED");
         await assertFile(ctx, "b06-first.txt", "B06_INITIAL_FILE\n"); await assertFile(ctx, "b06-second.txt", "B06_SUPPLEMENT_APPLIED\n");
         expect(persistedTrace(ctx).children).toHaveLength(1);
         expect(new Set(actors.seen.filter((call) => call.owner === actors.children.get("worker")).map((call) => call.execution)).size).toBe(1);
@@ -59,7 +59,7 @@ describe("B06–B09 active send, resumed executions, rejected definitions and fo
       upstream: async () => backgroundProvider((call, body) => {
         if (call.owner === "root" && call.execution === "turn-1" && call.call === "reason:1") return tools(delegate("B07-spawn", "B07_FIRST_RUN", true));
         if (call.owner === "root" && call.execution === "turn-1" && call.call === "reason:2") return text("B07_FIRST_WAITING");
-        if (call.owner === "root" && call.execution === "turn-1" && call.call === "reason:3") { expect(JSON.stringify(body.messages)).toContain("B07_FIRST_CHILD_REPORT"); return text("B07_FIRST_RUN_COMPLETE"); }
+        if (call.owner === "root" && call.execution === "first-report" && call.call === "reason:1") { expect(JSON.stringify(body.messages)).toContain("B07_FIRST_CHILD_REPORT"); return text("B07_FIRST_RUN_COMPLETE"); }
         if (call.owner === "worker" && call.execution === "created" && call.call === "reason:1") return tools(write("B07-first-write", "b07-first.txt", "B07_FIRST_FILE\n"));
         if (call.owner === "worker" && call.execution === "created" && call.call === "reason:2") return text("B07_FIRST_CHILD_REPORT");
         if (call.owner === "root" && call.execution === "turn-2" && call.call === "reason:1") return tools(tool("B07-resume", "Agent", {
@@ -72,8 +72,8 @@ describe("B06–B09 active send, resumed executions, rejected definitions and fo
         }
         if (call.owner === "worker" && call.execution === "resumed" && call.call === "reason:2") { expectResult(body, "B07-child-read", "B07_FIRST_FILE"); return tools(write("B07-resumed-write", "b07-resumed.txt", "B07_HISTORY_REUSED\n")); }
         if (call.owner === "worker" && call.execution === "resumed" && call.call === "reason:3") return text("B07_RESUMED_CHILD_REPORT");
-        if (call.owner === "root" && call.execution === "turn-2" && call.call === "reason:3") { expect(JSON.stringify(body.messages)).toContain("B07_RESUMED_CHILD_REPORT"); return tools(read("B07-parent-read", "b07-resumed.txt")); }
-        if (call.owner === "root" && call.execution === "turn-2" && call.call === "reason:4") { expectResult(body, "B07-parent-read", "B07_HISTORY_REUSED"); return text("B07_RESUMED_RUN_COMPLETE"); }
+        if (call.owner === "root" && call.execution === "resumed-report" && call.call === "reason:1") { expect(JSON.stringify(body.messages)).toContain("B07_RESUMED_CHILD_REPORT"); return tools(read("B07-parent-read", "b07-resumed.txt")); }
+        if (call.owner === "root" && call.execution === "resumed-report" && call.call === "reason:2") { expectResult(body, "B07-parent-read", "B07_HISTORY_REUSED"); return text("B07_RESUMED_RUN_COMPLETE"); }
         return unexpected(call);
       }),
       runOptions(ctx) { const built = options(ctx, [{ tool: "B07-spawn", alias: "worker", background: true },
@@ -82,20 +82,37 @@ describe("B06–B09 active send, resumed executions, rejected definitions and fo
         const tui = await ctx.startTui("root", { rows: 65 });
         actors.arm("turn-1"); await tui.prompt("Execute B07 first run.");
         await ctx.run.waitReached(first, { timeout: 30_000 }); await completed(ctx, tui, "B07_FIRST_WAITING");
-        ctx.run.release(first); await completed(ctx, tui, "B07_FIRST_RUN_COMPLETE"); await assertOsc(tui, "done", "first-execution-done");
+        actors.arm("first-report"); ctx.run.release(first); await completed(ctx, tui, "B07_FIRST_RUN_COMPLETE"); await assertOsc(tui, "done", "first-execution-done");
         const thread = actors.children.get("worker");
         actors.arm("turn-2"); await tui.prompt("Execute B07 resumed run.");
         await ctx.run.waitReached(resumed, { timeout: 30_000 }); await completed(ctx, tui, "B07_RESUMED_WAITING");
-        await tui.command("tasks"); await tui.waitFor(healthy(ctx, (screen) => screen.includes("B07_RESUMED_RUN")), "resumed task owns new prompt in Tasks panel");
+        const receipt = requestBody(ctx, rootCall("reason:2", "turn-2"));
+        const firstTask = resultText(receipt, "B07-spawn").match(/Background task (bg-[0-9a-f-]{36}) started\./u)?.[1];
+        const nextTask = resultText(receipt, "B07-resume").match(/Background task (bg-[0-9a-f-]{36}) started\./u)?.[1];
+        expect(firstTask).toBeDefined(); expect(nextTask).toBeDefined(); expect(nextTask).not.toBe(firstTask);
+        expect(childIdFromResult(receipt, "B07-spawn")).toBe(thread);
+        expect(childIdFromResult(receipt, "B07-resume")).toBe(thread);
+        await tui.command("tasks");
+        await tui.waitFor(healthy(ctx, screen => screen.includes("Background Tasks") &&
+          screen.split("\n").some(line => line.includes(nextTask!) && /\[running\]\s+B07_RESUMED_RUN/u.test(line))),
+        "resumed task ID owns the live row in the Tasks panel");
         await tui.save("resumed-task-live"); await tui.key("Escape");
-        await assertOsc(tui, "working", "resumed-live-child"); ctx.run.release(resumed);
+        await assertOsc(tui, "working", "resumed-live-child"); actors.arm("resumed-report"); ctx.run.release(resumed);
         await completed(ctx, tui, "B07_RESUMED_RUN_COMPLETE"); await assertOsc(tui, "done", "resumed-child-done");
         expect(actors.children.get("worker")).toBe(thread); expect(persistedTrace(ctx).children).toHaveLength(1);
         expect(new Set(actors.seen.filter((call) => call.owner === thread).map((call) => call.execution)).size).toBe(2);
-        const receipt = requestBody(ctx, rootCall("reason:2", "turn-2"));
-        const firstTask = resultText(receipt, "B07-spawn").match(/Background task (bg-[0-9a-f-]+)/u)?.[1];
-        const nextTask = resultText(receipt, "B07-resume").match(/Background task (bg-[0-9a-f-]+)/u)?.[1];
-        expect(firstTask).toBeDefined(); expect(nextTask).toBeDefined(); expect(nextTask).not.toBe(firstTask);
+        const history = contentText(requestBody(ctx, resumed).messages);
+        expect(history).toContain("B07_FIRST_CHILD_REPORT");
+        expect(history).toContain("B07_RESUMED_RUN");
+        for (const [execution, task, report] of [
+          ["first-report", firstTask, "B07_FIRST_CHILD_REPORT"], ["resumed-report", nextTask, "B07_RESUMED_CHILD_REPORT"],
+        ] as const) {
+          const body = requestBody(ctx, rootCall("reason:1", execution));
+          const reminders = contentText(body.messages).split("<system-reminder ").slice(1)
+            .map(part => part.split("</system-reminder>")[0]!).filter(part => part.includes(`\ntask_id: ${task}\n`));
+          expect(reminders).toHaveLength(1);
+          expect(reminders[0]).toContain(`\nresult:\n${report}\nchild_thread_id: ${thread} `);
+        }
         await assertFile(ctx, "b07-first.txt", "B07_FIRST_FILE\n"); await assertFile(ctx, "b07-resumed.txt", "B07_HISTORY_REUSED\n");
         assertCanonicalResultOnce(ctx, "B07_FIRST_CHILD_REPORT"); assertCanonicalResultOnce(ctx, "B07_RESUMED_CHILD_REPORT");
         expect(countRootUserInputs(ctx)).toBe(2); ctx.observe("resume-history-vs-execution", { childThreads: 1, childExecutions: 2, taskIds: 2, userInputs: 2 });

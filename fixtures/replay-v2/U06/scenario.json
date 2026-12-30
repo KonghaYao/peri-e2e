@@ -1,7 +1,7 @@
 {
   "version": 2,
   "id": "U06",
-  "title": "手动 compact 辅助调用被录制，续聊使用已提交摘要",
+  "title": "异步压缩与推理并发，重启后按原位置使用已提交摘要",
   "provenance": {
     "source": "local-fixture-model",
     "realLlm": false
@@ -21,48 +21,48 @@
     "files": [
       {
         "path": "home/.peri/settings.json",
-        "sha256": "bf0303d1d85e9be8a95ae762af78670b6f8e75a8b649cc60ccae34f043272ff9",
-        "size": 585,
+        "sha256": "eaf1702b051fa3a462b399f67be348a4ec10a1230a5dcd334b50e4d7eb15f164",
+        "size": 714,
         "mode": 384
       }
     ]
   },
   "recordedWorld": {
-    "root": "/tmp/peri-wire-e2e-gDFmiP",
-    "home": "/tmp/peri-wire-e2e-gDFmiP/home",
-    "work": "/tmp/peri-wire-e2e-gDFmiP/work"
+    "root": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-8x5tft",
+    "home": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-8x5tft/home",
+    "work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-8x5tft/work"
   },
   "recordedSessionIds": {
-    "root": "01a1f7e2-aa12-7e03-9af8-c64fdbfc4489"
+    "root": "01a2c7a0-e89b-7062-873c-550442cc497e"
   },
-  "configurationFingerprint": "064824d7e12ef51b5ca40a47f4501683b3a277a9366d51e5aa628281dc1f8081",
+  "configurationFingerprint": "2e74bef246033cfa9a5061564dba62127ad306b1051259ff7cf43c3399000e4b",
   "bindings": [
     {
       "owner": "world",
       "kind": "path",
       "alias": "root",
-      "recorded": "/tmp/peri-wire-e2e-gDFmiP",
+      "recorded": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-8x5tft",
       "anchor": "isolated scenario root"
     },
     {
       "owner": "world",
       "kind": "path",
       "alias": "home",
-      "recorded": "/tmp/peri-wire-e2e-gDFmiP/home",
+      "recorded": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-8x5tft/home",
       "anchor": "isolated scenario home"
     },
     {
       "owner": "world",
       "kind": "path",
       "alias": "work",
-      "recorded": "/tmp/peri-wire-e2e-gDFmiP/work",
+      "recorded": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-8x5tft/work",
       "anchor": "isolated scenario work"
     },
     {
       "owner": "world",
       "kind": "date",
       "alias": "today",
-      "recorded": "2026-11-20",
+      "recorded": "2026-12-30",
       "anchor": "ambient UTC date in system environment"
     },
     {
@@ -83,7 +83,7 @@
       "owner": "world",
       "kind": "session",
       "alias": "root",
-      "recorded": "01a1f7e2-aa12-7e03-9af8-c64fdbfc4489",
+      "recorded": "01a2c7a0-e89b-7062-873c-550442cc497e",
       "anchor": "ACP session/new result"
     }
   ],

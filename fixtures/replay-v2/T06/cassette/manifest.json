@@ -11,55 +11,6 @@
       "identity": {
         "owner": "root",
         "execution": "business-turn",
-        "call": "hook:group:0:PreToolUse:reason:1:t06-hooked-bash:0",
-        "attempt": 1,
-        "purpose": "hook"
-      },
-      "requestRules": [],
-      "request": {
-        "method": "POST",
-        "target": "http://fixture-model.test/v1/messages",
-        "headers": {
-          "content-type": "application/json",
-          "anthropic-version": "2023-06-01",
-          "anthropic-beta": "prompt-caching-2024-07-31"
-        },
-        "stub": "requests/3e68f4129e61ca1d422c0fa9b29f28110a164da9d461144d23b1e64f8dcc2359.stub.json"
-      },
-      "response": {
-        "file": "responses/3e68f4129e61ca1d422c0fa9b29f28110a164da9d461144d23b1e64f8dcc2359.bin",
-        "status": 200,
-        "headers": {
-          "content-type": "text/event-stream"
-        },
-        "chunks": [
-          {
-            "offset": 0,
-            "length": 961,
-            "atMs": 2.159893000000011,
-            "sha256": "1223409187718a9fa72c5b19698c1ba8cb9da23f56c3407712e6c75cbdd7272a"
-          }
-        ],
-        "size": 961,
-        "submittedBytes": 961,
-        "sha256": "1223409187718a9fa72c5b19698c1ba8cb9da23f56c3407712e6c75cbdd7272a",
-        "terminal": {
-          "kind": "complete",
-          "atMs": 2.4846489999999903
-        },
-        "headersAtMs": 2.0287889999999607,
-        "protocolFacts": {
-          "protocol": "anthropic",
-          "basis": "captured_body",
-          "terminalMarker": "seen",
-          "marker": "message_stop"
-        }
-      }
-    },
-    {
-      "identity": {
-        "owner": "root",
-        "execution": "business-turn",
         "call": "reason:1",
         "attempt": 1,
         "purpose": "reason"
@@ -93,18 +44,18 @@
           ],
           "patternSha256": "f0bbb3969a718a44a396941367e401b9e9f3fcd97fed905612176eefaaffa0ed",
           "recorded": {
-            "path:work": "/tmp/peri-wire-e2e-B6hwA3/work",
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-cCUxM9/work",
             "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1eddd-d5aa-7171-a64a-c827e3966468"
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a3-54c1-7973-9fe5-7ba5dc6f6621"
           },
           "live": {
-            "path:work": "/tmp/peri-wire-e2e-B6hwA3/work",
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-cCUxM9/work",
             "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1eddd-d5aa-7171-a64a-c827e3966468"
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a3-54c1-7973-9fe5-7ba5dc6f6621"
           }
         }
       ],
@@ -127,19 +78,19 @@
         "chunks": [
           {
             "offset": 0,
-            "length": 857,
-            "atMs": 13.424475000001621,
-            "sha256": "ab2f55ba78a00661f5a7da3096ba23ed8c08119df8a6f759f6955f1ae88ca73b"
+            "length": 902,
+            "atMs": 51.34209600000008,
+            "sha256": "782362df99be9a4ed51499c0790c3594d69d0c154c7d88fa7ce95033bc72e3f7"
           }
         ],
-        "size": 857,
-        "submittedBytes": 857,
-        "sha256": "ab2f55ba78a00661f5a7da3096ba23ed8c08119df8a6f759f6955f1ae88ca73b",
+        "size": 902,
+        "submittedBytes": 902,
+        "sha256": "782362df99be9a4ed51499c0790c3594d69d0c154c7d88fa7ce95033bc72e3f7",
         "terminal": {
           "kind": "complete",
-          "atMs": 13.690946000000622
+          "atMs": 52.67046400000004
         },
-        "headersAtMs": 13.277569000001677,
+        "headersAtMs": 50.7374420000001,
         "protocolFacts": {
           "protocol": "anthropic",
           "basis": "captured_body",
@@ -185,18 +136,18 @@
           ],
           "patternSha256": "f0bbb3969a718a44a396941367e401b9e9f3fcd97fed905612176eefaaffa0ed",
           "recorded": {
-            "path:work": "/tmp/peri-wire-e2e-B6hwA3/work",
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-cCUxM9/work",
             "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1eddd-d5aa-7171-a64a-c827e3966468"
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a3-54c1-7973-9fe5-7ba5dc6f6621"
           },
           "live": {
-            "path:work": "/tmp/peri-wire-e2e-B6hwA3/work",
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-cCUxM9/work",
             "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1eddd-d5aa-7171-a64a-c827e3966468"
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a3-54c1-7973-9fe5-7ba5dc6f6621"
           }
         }
       ],
@@ -220,7 +171,7 @@
           {
             "offset": 0,
             "length": 755,
-            "atMs": 7.669838000001619,
+            "atMs": 17.42434000000003,
             "sha256": "47b8fd4384d8a026799182e7e84d35b945ec209cc512aec2937b2062fc6e51c3"
           }
         ],
@@ -229,9 +180,9 @@
         "sha256": "47b8fd4384d8a026799182e7e84d35b945ec209cc512aec2937b2062fc6e51c3",
         "terminal": {
           "kind": "complete",
-          "atMs": 7.863300000000891
+          "atMs": 18.12484900000004
         },
-        "headersAtMs": 7.562710000000152,
+        "headersAtMs": 17.12076100000013,
         "protocolFacts": {
           "protocol": "anthropic",
           "basis": "captured_body",

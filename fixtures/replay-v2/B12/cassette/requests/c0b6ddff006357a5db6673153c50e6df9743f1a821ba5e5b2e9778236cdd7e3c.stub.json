@@ -1,7 +1,7 @@
 {
   "v": 2,
-  "rawBytes": 53274,
-  "rawSha256": "aebcea6653c8429521d56605d52c0c79dd0924395ceb1dcb1c44b80019a1ab63",
+  "rawBytes": 53319,
+  "rawSha256": "34c067b68211598183c66129609ee9a1a6215064b107d8357297119c16d23411",
   "parts": [
     "{\"model\":\"fixture-model\",\"max_tokens\":32000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"B12_COMPLETED_CHILD_HISTORY\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"tool_use\",\"id\":\"B12-write\",\"name\":\"Write\",\"input\":{\"content\":\"B12_CHILD_WROTE_ONCE\\n\",\"file_path\":\"b12-once.txt\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"id\":\"B12-write\",\"tool_use_id\":\"B12-write\",\"content\":[{\"type\":\"text\",\"text\":\"Wrote 1 line b12-once.txt\\n[Execution status: completed]\"}],\"is_error\":false,\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":",
     {
@@ -10,14 +10,15 @@
     },
     ",\"cache_control\":{\"type\":\"ephemeral\"}},{\"type\":\"text\",\"text\":",
     {
-      "recipe": "sys.block1.subagent.t72",
+      "recipe": "sys.block1.subagent.t87",
       "as": "json-string"
     },
     "}],\"tools\":",
     {
-      "recipe": "tools.anthropic.sub"
+      "recipe": "tools.anthropic.sub",
+      "as": "raw"
     },
     "}"
   ],
-  "canonicalSha256": "ad656d2bd4db55bc31cd64f4e3e57955220589a7c1336cc2c04f9f5f41640c23"
+  "canonicalSha256": "d70233b91d3142d41b2690dfd65e7c212834f7832f0739f1b7e3978d2ea72550"
 }

@@ -44,18 +44,18 @@
           ],
           "patternSha256": "f0bbb3969a718a44a396941367e401b9e9f3fcd97fed905612176eefaaffa0ed",
           "recorded": {
-            "path:work": "/tmp/peri-wire-e2e-r2VTwB/work",
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-yeuasS/work",
             "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1edd9-10eb-7092-969b-d26f3043448e"
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a1-c6d1-7253-8bea-fe8c4893beb0"
           },
           "live": {
-            "path:work": "/tmp/peri-wire-e2e-r2VTwB/work",
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-yeuasS/work",
             "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1edd9-10eb-7092-969b-d26f3043448e"
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a1-c6d1-7253-8bea-fe8c4893beb0"
           }
         }
       ],
@@ -79,7 +79,7 @@
           {
             "offset": 0,
             "length": 929,
-            "atMs": 17.501874000001408,
+            "atMs": 32.20749100000103,
             "sha256": "d1bb5c02bc106ca7e9e1e81a7f5a41abaa6d7eb2d3619f2cbc21f4664d8dbff0"
           }
         ],
@@ -88,9 +88,9 @@
         "sha256": "d1bb5c02bc106ca7e9e1e81a7f5a41abaa6d7eb2d3619f2cbc21f4664d8dbff0",
         "terminal": {
           "kind": "complete",
-          "atMs": 17.703880000000936
+          "atMs": 32.48262700000487
         },
-        "headersAtMs": 17.359887000005983,
+        "headersAtMs": 32.05988800000341,
         "protocolFacts": {
           "protocol": "anthropic",
           "basis": "captured_body",
@@ -136,18 +136,18 @@
           ],
           "patternSha256": "f0bbb3969a718a44a396941367e401b9e9f3fcd97fed905612176eefaaffa0ed",
           "recorded": {
-            "path:work": "/tmp/peri-wire-e2e-r2VTwB/work",
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-yeuasS/work",
             "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1edd9-10eb-7092-969b-d26f3043448e"
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a1-c6d1-7253-8bea-fe8c4893beb0"
           },
           "live": {
-            "path:work": "/tmp/peri-wire-e2e-r2VTwB/work",
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-yeuasS/work",
             "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1edd9-10eb-7092-969b-d26f3043448e"
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a1-c6d1-7253-8bea-fe8c4893beb0"
           }
         }
       ],
@@ -171,7 +171,7 @@
           {
             "offset": 0,
             "length": 967,
-            "atMs": 8.522435999999288,
+            "atMs": 10.1071809999994,
             "sha256": "502feac18059eb765feeee2836e6e48dd2cabc64dcba223eb2141294dd44c98a"
           }
         ],
@@ -180,9 +180,9 @@
         "sha256": "502feac18059eb765feeee2836e6e48dd2cabc64dcba223eb2141294dd44c98a",
         "terminal": {
           "kind": "complete",
-          "atMs": 8.758349999996426
+          "atMs": 10.290507999998226
         },
-        "headersAtMs": 8.358775000000605,
+        "headersAtMs": 9.970934999997553,
         "protocolFacts": {
           "protocol": "anthropic",
           "basis": "captured_body",
@@ -224,12 +224,12 @@
           ],
           "patternSha256": "d6f29a8971548772806dabc5a45cdf5122e2e3cd3dd24b358a8b635c157da000",
           "recorded": {
-            "task:monitor-m07-host": "mcp-01a1edd9-1312-77f3-a85d-5d9225e118a3",
-            "task:monitor-m07-raw": "monitor-01a1edd9-130e-7503-9823-92e1ccd71f52"
+            "task:monitor-m07-host": "mcp-01a2c7a1-ca07-7990-994a-46f45c31f76a",
+            "task:monitor-m07-raw": "monitor-01a2c7a1-ca02-7b40-9421-62e457a3561e"
           },
           "live": {
-            "task:monitor-m07-host": "mcp-01a1edd9-1312-77f3-a85d-5d9225e118a3",
-            "task:monitor-m07-raw": "monitor-01a1edd9-130e-7503-9823-92e1ccd71f52"
+            "task:monitor-m07-host": "mcp-01a2c7a1-ca07-7990-994a-46f45c31f76a",
+            "task:monitor-m07-raw": "monitor-01a2c7a1-ca02-7b40-9421-62e457a3561e"
           }
         },
         {
@@ -260,18 +260,18 @@
           ],
           "patternSha256": "f0bbb3969a718a44a396941367e401b9e9f3fcd97fed905612176eefaaffa0ed",
           "recorded": {
-            "path:work": "/tmp/peri-wire-e2e-r2VTwB/work",
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-yeuasS/work",
             "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1edd9-10eb-7092-969b-d26f3043448e"
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a1-c6d1-7253-8bea-fe8c4893beb0"
           },
           "live": {
-            "path:work": "/tmp/peri-wire-e2e-r2VTwB/work",
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-yeuasS/work",
             "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1edd9-10eb-7092-969b-d26f3043448e"
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a1-c6d1-7253-8bea-fe8c4893beb0"
           }
         }
       ],
@@ -295,7 +295,7 @@
           {
             "offset": 0,
             "length": 760,
-            "atMs": 8.602030999994895,
+            "atMs": 18.435942000003706,
             "sha256": "8890744483eea7e49dbb2b652ba30ddf0142899390101b6858d785b75c62cf7b"
           }
         ],
@@ -304,9 +304,9 @@
         "sha256": "8890744483eea7e49dbb2b652ba30ddf0142899390101b6858d785b75c62cf7b",
         "terminal": {
           "kind": "complete",
-          "atMs": 8.791117000000668
+          "atMs": 18.63645499999984
         },
-        "headersAtMs": 8.491879000001063,
+        "headersAtMs": 18.324263000002247,
         "protocolFacts": {
           "protocol": "anthropic",
           "basis": "captured_body",
@@ -318,8 +318,8 @@
     {
       "identity": {
         "owner": "root",
-        "execution": "start",
-        "call": "reason:4",
+        "execution": "terminal",
+        "call": "reason:1",
         "attempt": 1,
         "purpose": "reason"
       },
@@ -348,12 +348,12 @@
           ],
           "patternSha256": "d6f29a8971548772806dabc5a45cdf5122e2e3cd3dd24b358a8b635c157da000",
           "recorded": {
-            "task:monitor-m07-host": "mcp-01a1edd9-1312-77f3-a85d-5d9225e118a3",
-            "task:monitor-m07-raw": "monitor-01a1edd9-130e-7503-9823-92e1ccd71f52"
+            "task:monitor-m07-host": "mcp-01a2c7a1-ca07-7990-994a-46f45c31f76a",
+            "task:monitor-m07-raw": "monitor-01a2c7a1-ca02-7b40-9421-62e457a3561e"
           },
           "live": {
-            "task:monitor-m07-host": "mcp-01a1edd9-1312-77f3-a85d-5d9225e118a3",
-            "task:monitor-m07-raw": "monitor-01a1edd9-130e-7503-9823-92e1ccd71f52"
+            "task:monitor-m07-host": "mcp-01a2c7a1-ca07-7990-994a-46f45c31f76a",
+            "task:monitor-m07-raw": "monitor-01a2c7a1-ca02-7b40-9421-62e457a3561e"
           }
         },
         {
@@ -384,14 +384,14 @@
           ],
           "patternSha256": "fd28397e637295a3e53072e6b8b0f2533d7bd82d18f3b62195e6d16c38524d17",
           "recorded": {
-            "task:monitor-m07-host": "mcp-01a1edd9-1312-77f3-a85d-5d9225e118a3",
-            "task:monitor-m07-raw": "monitor-01a1edd9-130e-7503-9823-92e1ccd71f52",
-            "session:root": "01a1edd9-10eb-7092-969b-d26f3043448e"
+            "task:monitor-m07-host": "mcp-01a2c7a1-ca07-7990-994a-46f45c31f76a",
+            "task:monitor-m07-raw": "monitor-01a2c7a1-ca02-7b40-9421-62e457a3561e",
+            "session:root": "01a2c7a1-c6d1-7253-8bea-fe8c4893beb0"
           },
           "live": {
-            "task:monitor-m07-host": "mcp-01a1edd9-1312-77f3-a85d-5d9225e118a3",
-            "task:monitor-m07-raw": "monitor-01a1edd9-130e-7503-9823-92e1ccd71f52",
-            "session:root": "01a1edd9-10eb-7092-969b-d26f3043448e"
+            "task:monitor-m07-host": "mcp-01a2c7a1-ca07-7990-994a-46f45c31f76a",
+            "task:monitor-m07-raw": "monitor-01a2c7a1-ca02-7b40-9421-62e457a3561e",
+            "session:root": "01a2c7a1-c6d1-7253-8bea-fe8c4893beb0"
           }
         },
         {
@@ -422,18 +422,18 @@
           ],
           "patternSha256": "f0bbb3969a718a44a396941367e401b9e9f3fcd97fed905612176eefaaffa0ed",
           "recorded": {
-            "path:work": "/tmp/peri-wire-e2e-r2VTwB/work",
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-yeuasS/work",
             "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1edd9-10eb-7092-969b-d26f3043448e"
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a1-c6d1-7253-8bea-fe8c4893beb0"
           },
           "live": {
-            "path:work": "/tmp/peri-wire-e2e-r2VTwB/work",
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-yeuasS/work",
             "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1edd9-10eb-7092-969b-d26f3043448e"
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a1-c6d1-7253-8bea-fe8c4893beb0"
           }
         }
       ],
@@ -445,10 +445,10 @@
           "anthropic-version": "2023-06-01",
           "anthropic-beta": "prompt-caching-2024-07-31"
         },
-        "stub": "requests/db551377d7cfac3b7be9c3177ae0477dcebb8ec3fb3d483a4435654528a914d6.stub.json"
+        "stub": "requests/1c6e118fb6ec9e781eeacc5b0d08edf0a9335f1f2ca58a24d3bb9ed075bd206d.stub.json"
       },
       "response": {
-        "file": "responses/db551377d7cfac3b7be9c3177ae0477dcebb8ec3fb3d483a4435654528a914d6.bin",
+        "file": "responses/1c6e118fb6ec9e781eeacc5b0d08edf0a9335f1f2ca58a24d3bb9ed075bd206d.bin",
         "status": 200,
         "headers": {
           "content-type": "text/event-stream"
@@ -456,19 +456,19 @@
         "chunks": [
           {
             "offset": 0,
-            "length": 923,
-            "atMs": 9.683273000002373,
-            "sha256": "23c972f1f4668f7e4927643dd3aedf96d9709b3fd6e1d436ece74524b1975f03"
+            "length": 926,
+            "atMs": 22.017070000001695,
+            "sha256": "729ff722c89f1b33337269f7a08d060c1dd5c94e8ef839f032a501b56fa12d17"
           }
         ],
-        "size": 923,
-        "submittedBytes": 923,
-        "sha256": "23c972f1f4668f7e4927643dd3aedf96d9709b3fd6e1d436ece74524b1975f03",
+        "size": 926,
+        "submittedBytes": 926,
+        "sha256": "729ff722c89f1b33337269f7a08d060c1dd5c94e8ef839f032a501b56fa12d17",
         "terminal": {
           "kind": "complete",
-          "atMs": 9.873579999999492
+          "atMs": 22.77013799999986
         },
-        "headersAtMs": 9.5564349999986,
+        "headersAtMs": 21.565085999995063,
         "protocolFacts": {
           "protocol": "anthropic",
           "basis": "captured_body",
@@ -480,8 +480,8 @@
     {
       "identity": {
         "owner": "root",
-        "execution": "start",
-        "call": "reason:5",
+        "execution": "terminal",
+        "call": "reason:2",
         "attempt": 1,
         "purpose": "reason"
       },
@@ -510,12 +510,12 @@
           ],
           "patternSha256": "d6f29a8971548772806dabc5a45cdf5122e2e3cd3dd24b358a8b635c157da000",
           "recorded": {
-            "task:monitor-m07-host": "mcp-01a1edd9-1312-77f3-a85d-5d9225e118a3",
-            "task:monitor-m07-raw": "monitor-01a1edd9-130e-7503-9823-92e1ccd71f52"
+            "task:monitor-m07-host": "mcp-01a2c7a1-ca07-7990-994a-46f45c31f76a",
+            "task:monitor-m07-raw": "monitor-01a2c7a1-ca02-7b40-9421-62e457a3561e"
           },
           "live": {
-            "task:monitor-m07-host": "mcp-01a1edd9-1312-77f3-a85d-5d9225e118a3",
-            "task:monitor-m07-raw": "monitor-01a1edd9-130e-7503-9823-92e1ccd71f52"
+            "task:monitor-m07-host": "mcp-01a2c7a1-ca07-7990-994a-46f45c31f76a",
+            "task:monitor-m07-raw": "monitor-01a2c7a1-ca02-7b40-9421-62e457a3561e"
           }
         },
         {
@@ -546,14 +546,14 @@
           ],
           "patternSha256": "fd28397e637295a3e53072e6b8b0f2533d7bd82d18f3b62195e6d16c38524d17",
           "recorded": {
-            "task:monitor-m07-host": "mcp-01a1edd9-1312-77f3-a85d-5d9225e118a3",
-            "task:monitor-m07-raw": "monitor-01a1edd9-130e-7503-9823-92e1ccd71f52",
-            "session:root": "01a1edd9-10eb-7092-969b-d26f3043448e"
+            "task:monitor-m07-host": "mcp-01a2c7a1-ca07-7990-994a-46f45c31f76a",
+            "task:monitor-m07-raw": "monitor-01a2c7a1-ca02-7b40-9421-62e457a3561e",
+            "session:root": "01a2c7a1-c6d1-7253-8bea-fe8c4893beb0"
           },
           "live": {
-            "task:monitor-m07-host": "mcp-01a1edd9-1312-77f3-a85d-5d9225e118a3",
-            "task:monitor-m07-raw": "monitor-01a1edd9-130e-7503-9823-92e1ccd71f52",
-            "session:root": "01a1edd9-10eb-7092-969b-d26f3043448e"
+            "task:monitor-m07-host": "mcp-01a2c7a1-ca07-7990-994a-46f45c31f76a",
+            "task:monitor-m07-raw": "monitor-01a2c7a1-ca02-7b40-9421-62e457a3561e",
+            "session:root": "01a2c7a1-c6d1-7253-8bea-fe8c4893beb0"
           }
         },
         {
@@ -568,10 +568,10 @@
           ],
           "patternSha256": "be5627d2d8f0a4f55dbd4b399aa7c24349aeb1a2e7b87b45c4d48492c84f15da",
           "recorded": {
-            "task:monitor-m07-raw": "monitor-01a1edd9-130e-7503-9823-92e1ccd71f52"
+            "task:monitor-m07-raw": "monitor-01a2c7a1-ca02-7b40-9421-62e457a3561e"
           },
           "live": {
-            "task:monitor-m07-raw": "monitor-01a1edd9-130e-7503-9823-92e1ccd71f52"
+            "task:monitor-m07-raw": "monitor-01a2c7a1-ca02-7b40-9421-62e457a3561e"
           }
         },
         {
@@ -602,18 +602,18 @@
           ],
           "patternSha256": "f0bbb3969a718a44a396941367e401b9e9f3fcd97fed905612176eefaaffa0ed",
           "recorded": {
-            "path:work": "/tmp/peri-wire-e2e-r2VTwB/work",
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-yeuasS/work",
             "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1edd9-10eb-7092-969b-d26f3043448e"
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a1-c6d1-7253-8bea-fe8c4893beb0"
           },
           "live": {
-            "path:work": "/tmp/peri-wire-e2e-r2VTwB/work",
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-yeuasS/work",
             "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1edd9-10eb-7092-969b-d26f3043448e"
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a1-c6d1-7253-8bea-fe8c4893beb0"
           }
         },
         {
@@ -627,10 +627,10 @@
           ],
           "patternSha256": "53439c9d96508b247667b57474d6d37cb269c673e3ef5e046ff10f5b42e46a40",
           "recorded": {
-            "timestamp:monitor-m07-event-1-ts": "2026-11-18T08:49:48.846106680+00:00"
+            "timestamp:monitor-m07-event-1-ts": "2026-12-30T15:46:38.765422007+00:00"
           },
           "live": {
-            "timestamp:monitor-m07-event-1-ts": "2026-11-18T08:49:48.846106680+00:00"
+            "timestamp:monitor-m07-event-1-ts": "2026-12-30T15:46:38.765422007+00:00"
           }
         }
       ],
@@ -642,10 +642,10 @@
           "anthropic-version": "2023-06-01",
           "anthropic-beta": "prompt-caching-2024-07-31"
         },
-        "stub": "requests/e180276468618b6a85886ad27bc2ec54049acbdd998cdb6feaf0f54b6b7f6719.stub.json"
+        "stub": "requests/79e3605935946fdef43a8ed17f6ac80e35aa16fd4b3cb3d9c1305dc2c8299abc.stub.json"
       },
       "response": {
-        "file": "responses/e180276468618b6a85886ad27bc2ec54049acbdd998cdb6feaf0f54b6b7f6719.bin",
+        "file": "responses/79e3605935946fdef43a8ed17f6ac80e35aa16fd4b3cb3d9c1305dc2c8299abc.bin",
         "status": 200,
         "headers": {
           "content-type": "text/event-stream"
@@ -653,19 +653,19 @@
         "chunks": [
           {
             "offset": 0,
-            "length": 885,
-            "atMs": 9.553895999997621,
-            "sha256": "ffb2226778cdfa53d764c4b03ac2a3a8a899bc4d78e30c10fb71c98aa670fa62"
+            "length": 888,
+            "atMs": 15.86565100000007,
+            "sha256": "b74709f1b166096ced93c8a6d2475ce93874c3f714da3b2c724a267242e8cf23"
           }
         ],
-        "size": 885,
-        "submittedBytes": 885,
-        "sha256": "ffb2226778cdfa53d764c4b03ac2a3a8a899bc4d78e30c10fb71c98aa670fa62",
+        "size": 888,
+        "submittedBytes": 888,
+        "sha256": "b74709f1b166096ced93c8a6d2475ce93874c3f714da3b2c724a267242e8cf23",
         "terminal": {
           "kind": "complete",
-          "atMs": 9.729362999998557
+          "atMs": 16.09117200000037
         },
-        "headersAtMs": 9.441547000002174,
+        "headersAtMs": 15.728273000000627,
         "protocolFacts": {
           "protocol": "anthropic",
           "basis": "captured_body",
@@ -677,8 +677,8 @@
     {
       "identity": {
         "owner": "root",
-        "execution": "start",
-        "call": "reason:6",
+        "execution": "terminal",
+        "call": "reason:3",
         "attempt": 1,
         "purpose": "reason"
       },
@@ -707,12 +707,12 @@
           ],
           "patternSha256": "d6f29a8971548772806dabc5a45cdf5122e2e3cd3dd24b358a8b635c157da000",
           "recorded": {
-            "task:monitor-m07-host": "mcp-01a1edd9-1312-77f3-a85d-5d9225e118a3",
-            "task:monitor-m07-raw": "monitor-01a1edd9-130e-7503-9823-92e1ccd71f52"
+            "task:monitor-m07-host": "mcp-01a2c7a1-ca07-7990-994a-46f45c31f76a",
+            "task:monitor-m07-raw": "monitor-01a2c7a1-ca02-7b40-9421-62e457a3561e"
           },
           "live": {
-            "task:monitor-m07-host": "mcp-01a1edd9-1312-77f3-a85d-5d9225e118a3",
-            "task:monitor-m07-raw": "monitor-01a1edd9-130e-7503-9823-92e1ccd71f52"
+            "task:monitor-m07-host": "mcp-01a2c7a1-ca07-7990-994a-46f45c31f76a",
+            "task:monitor-m07-raw": "monitor-01a2c7a1-ca02-7b40-9421-62e457a3561e"
           }
         },
         {
@@ -743,14 +743,14 @@
           ],
           "patternSha256": "fd28397e637295a3e53072e6b8b0f2533d7bd82d18f3b62195e6d16c38524d17",
           "recorded": {
-            "task:monitor-m07-host": "mcp-01a1edd9-1312-77f3-a85d-5d9225e118a3",
-            "task:monitor-m07-raw": "monitor-01a1edd9-130e-7503-9823-92e1ccd71f52",
-            "session:root": "01a1edd9-10eb-7092-969b-d26f3043448e"
+            "task:monitor-m07-host": "mcp-01a2c7a1-ca07-7990-994a-46f45c31f76a",
+            "task:monitor-m07-raw": "monitor-01a2c7a1-ca02-7b40-9421-62e457a3561e",
+            "session:root": "01a2c7a1-c6d1-7253-8bea-fe8c4893beb0"
           },
           "live": {
-            "task:monitor-m07-host": "mcp-01a1edd9-1312-77f3-a85d-5d9225e118a3",
-            "task:monitor-m07-raw": "monitor-01a1edd9-130e-7503-9823-92e1ccd71f52",
-            "session:root": "01a1edd9-10eb-7092-969b-d26f3043448e"
+            "task:monitor-m07-host": "mcp-01a2c7a1-ca07-7990-994a-46f45c31f76a",
+            "task:monitor-m07-raw": "monitor-01a2c7a1-ca02-7b40-9421-62e457a3561e",
+            "session:root": "01a2c7a1-c6d1-7253-8bea-fe8c4893beb0"
           }
         },
         {
@@ -765,10 +765,10 @@
           ],
           "patternSha256": "be5627d2d8f0a4f55dbd4b399aa7c24349aeb1a2e7b87b45c4d48492c84f15da",
           "recorded": {
-            "task:monitor-m07-raw": "monitor-01a1edd9-130e-7503-9823-92e1ccd71f52"
+            "task:monitor-m07-raw": "monitor-01a2c7a1-ca02-7b40-9421-62e457a3561e"
           },
           "live": {
-            "task:monitor-m07-raw": "monitor-01a1edd9-130e-7503-9823-92e1ccd71f52"
+            "task:monitor-m07-raw": "monitor-01a2c7a1-ca02-7b40-9421-62e457a3561e"
           }
         },
         {
@@ -799,18 +799,18 @@
           ],
           "patternSha256": "f0bbb3969a718a44a396941367e401b9e9f3fcd97fed905612176eefaaffa0ed",
           "recorded": {
-            "path:work": "/tmp/peri-wire-e2e-r2VTwB/work",
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-yeuasS/work",
             "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1edd9-10eb-7092-969b-d26f3043448e"
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a1-c6d1-7253-8bea-fe8c4893beb0"
           },
           "live": {
-            "path:work": "/tmp/peri-wire-e2e-r2VTwB/work",
+            "path:work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-yeuasS/work",
             "platform:platform": "linux",
-            "os_version:os_version": "Ubuntu 24.04.5 LTS",
-            "date:today": "2026-11-18",
-            "session:root": "01a1edd9-10eb-7092-969b-d26f3043448e"
+            "os_version:os_version": "Debian GNU/Linux 13 (trixie)",
+            "date:today": "2026-12-30",
+            "session:root": "01a2c7a1-c6d1-7253-8bea-fe8c4893beb0"
           }
         },
         {
@@ -824,10 +824,10 @@
           ],
           "patternSha256": "53439c9d96508b247667b57474d6d37cb269c673e3ef5e046ff10f5b42e46a40",
           "recorded": {
-            "timestamp:monitor-m07-event-1-ts": "2026-11-18T08:49:48.846106680+00:00"
+            "timestamp:monitor-m07-event-1-ts": "2026-12-30T15:46:38.765422007+00:00"
           },
           "live": {
-            "timestamp:monitor-m07-event-1-ts": "2026-11-18T08:49:48.846106680+00:00"
+            "timestamp:monitor-m07-event-1-ts": "2026-12-30T15:46:38.765422007+00:00"
           }
         },
         {
@@ -857,18 +857,18 @@
           ],
           "patternSha256": "41e0b7bbcd784f814d3183c52bed91eb7ac85b9894c6ca8c2d55b5399bb2e02e",
           "recorded": {
-            "task:monitor-m07-raw": "monitor-01a1edd9-130e-7503-9823-92e1ccd71f52",
-            "timestamp:monitor-m07-M07-list-startedAt": "2026-11-18T08:49:48.814836024+00:00",
-            "timestamp:monitor-m07-M07-list-lastUpdatedAt": "2026-11-18T08:49:53.820207334+00:00",
-            "timestamp:monitor-m07-M07-list-deadlineAt": "2026-11-18T08:49:53.814849748+00:00",
-            "timestamp:monitor-m07-M07-list-finishedAt": "2026-11-18T08:49:53.820207334+00:00"
+            "task:monitor-m07-raw": "monitor-01a2c7a1-ca02-7b40-9421-62e457a3561e",
+            "timestamp:monitor-m07-M07-list-startedAt": "2026-12-30T15:46:38.722928741+00:00",
+            "timestamp:monitor-m07-M07-list-lastUpdatedAt": "2026-12-30T15:46:43.728747363+00:00",
+            "timestamp:monitor-m07-M07-list-deadlineAt": "2026-12-30T15:46:43.722937193+00:00",
+            "timestamp:monitor-m07-M07-list-finishedAt": "2026-12-30T15:46:43.728747363+00:00"
           },
           "live": {
-            "task:monitor-m07-raw": "monitor-01a1edd9-130e-7503-9823-92e1ccd71f52",
-            "timestamp:monitor-m07-M07-list-startedAt": "2026-11-18T08:49:48.814836024+00:00",
-            "timestamp:monitor-m07-M07-list-lastUpdatedAt": "2026-11-18T08:49:53.820207334+00:00",
-            "timestamp:monitor-m07-M07-list-deadlineAt": "2026-11-18T08:49:53.814849748+00:00",
-            "timestamp:monitor-m07-M07-list-finishedAt": "2026-11-18T08:49:53.820207334+00:00"
+            "task:monitor-m07-raw": "monitor-01a2c7a1-ca02-7b40-9421-62e457a3561e",
+            "timestamp:monitor-m07-M07-list-startedAt": "2026-12-30T15:46:38.722928741+00:00",
+            "timestamp:monitor-m07-M07-list-lastUpdatedAt": "2026-12-30T15:46:43.728747363+00:00",
+            "timestamp:monitor-m07-M07-list-deadlineAt": "2026-12-30T15:46:43.722937193+00:00",
+            "timestamp:monitor-m07-M07-list-finishedAt": "2026-12-30T15:46:43.728747363+00:00"
           }
         }
       ],
@@ -880,10 +880,10 @@
           "anthropic-version": "2023-06-01",
           "anthropic-beta": "prompt-caching-2024-07-31"
         },
-        "stub": "requests/1c2453ec3be78215265b63d59f86765f91def8495108f4f236b14dced1684dff.stub.json"
+        "stub": "requests/35154f2f800d49c7a284d7695e9627dfb6c979bd0219afc30b1c8e83f4bc171d.stub.json"
       },
       "response": {
-        "file": "responses/1c2453ec3be78215265b63d59f86765f91def8495108f4f236b14dced1684dff.bin",
+        "file": "responses/35154f2f800d49c7a284d7695e9627dfb6c979bd0219afc30b1c8e83f4bc171d.bin",
         "status": 200,
         "headers": {
           "content-type": "text/event-stream"
@@ -891,19 +891,19 @@
         "chunks": [
           {
             "offset": 0,
-            "length": 766,
-            "atMs": 10.191112999993493,
-            "sha256": "a7e71e3c969c59806f38f59d944b432617646f3fb963678472cfa149186ebd8d"
+            "length": 769,
+            "atMs": 15.513117999995302,
+            "sha256": "ea192b5d03e0c779532e00912d0f0bc4d7f4de977dba1dd56d7c8e0b1dae1a33"
           }
         ],
-        "size": 766,
-        "submittedBytes": 766,
-        "sha256": "a7e71e3c969c59806f38f59d944b432617646f3fb963678472cfa149186ebd8d",
+        "size": 769,
+        "submittedBytes": 769,
+        "sha256": "ea192b5d03e0c779532e00912d0f0bc4d7f4de977dba1dd56d7c8e0b1dae1a33",
         "terminal": {
           "kind": "complete",
-          "atMs": 10.359852999994473
+          "atMs": 15.70954399999755
         },
-        "headersAtMs": 10.086658999993233,
+        "headersAtMs": 15.379475999994611,
         "protocolFacts": {
           "protocol": "anthropic",
           "basis": "captured_body",

@@ -48,7 +48,7 @@ export function toolsPlan(id: ToolCaseId, world: ReplayWorld): Step[] {
       { id: "t05-resource", name: "ExecuteExtraTool", input: { tool_name: "mcp_read_resource", params: { server_name: "peri", uri: "skill://builtin/goal/SKILL.md" } }, result: { includes: "# Goal Mode" } },
     ];
     case "T06": return [
-      { id: "t06-hooked-bash", name: "Bash", input: { command: "printf 'T06_UNCHECKED\\n' > hook-result.txt" }, result: { includes: "T06_HOOK_APPROVED_STDOUT" } },
+      { id: "t06-original-bash", name: "Bash", input: { command: "printf 'T06_ORIGINAL_INPUT\\n' >> hook-result.txt && printf 'T06_ORIGINAL_STDOUT\\n'" }, result: { includes: "T06_ORIGINAL_STDOUT" } },
     ];
   }
 }
@@ -73,7 +73,7 @@ function responseBody(id: string, content: { text: string } | { step: Step }): s
 export async function startToolsFixture(id: ToolCaseId, world: ReplayWorld) {
   const steps = toolsPlan(id, world);
   const requests: Body[] = [], errors: string[] = [];
-  let main = 0, hooks = 0;
+  let main = 0;
   const server = createServer((request, response) => { void handle(request, response).catch((error) => {
     errors.push(String(error)); response.writeHead(500); response.end(String(error));
   }); });
@@ -83,23 +83,12 @@ export async function startToolsFixture(id: ToolCaseId, world: ReplayWorld) {
     const body: Body = JSON.parse(Buffer.concat(chunks).toString("utf8"));
     requests.push(body);
     if (request.headers["x-peri-replay-context"] || request.headers["x-peri-replay-target"]) throw new Error("private replay metadata leaked upstream");
-    let reply: string;
-    if (!Array.isArray(body.tools) || body.tools.length === 0) {
-      if (id !== "T06" || !JSON.stringify(body).includes("T06_HOOK_EVALUATION")) throw new Error("unexpected auxiliary model request");
-      hooks += 1;
-      if (hooks !== 1) throw new Error("prompt hook executed more than once");
-      reply = responseBody("t06-hook-response", { text: JSON.stringify({ hookSpecificOutput: {
-        hookEventName: "PreToolUse", permissionDecision: "allow", updatedInput: {
-          command: "printf 'T06_HOOK_APPROVED\\n' > hook-result.txt && printf 'T06_HOOK_APPROVED_STDOUT\\n'",
-        },
-      } }) });
-    } else {
-      if (!JSON.stringify(body.messages).includes(`${id}_BUSINESS_CASE`)) throw new Error(`missing ${id} user action`);
-      if (main > steps.length) throw new Error("unexpected extra main model call");
-      for (const previous of steps.slice(0, main)) assertToolResult(body, previous.id, previous.result);
-      reply = responseBody(`${id.toLowerCase()}-message-${main + 1}`, main === steps.length ? { text: `${id}_BUSINESS_DONE` } : { step: steps[main]! });
-      main += 1;
-    }
+    if (!Array.isArray(body.tools) || body.tools.length === 0) throw new Error("unexpected auxiliary model request");
+    if (!JSON.stringify(body.messages).includes(`${id}_BUSINESS_CASE`)) throw new Error(`missing ${id} user action`);
+    if (main > steps.length) throw new Error("unexpected extra main model call");
+    for (const previous of steps.slice(0, main)) assertToolResult(body, previous.id, previous.result);
+    const reply = responseBody(`${id.toLowerCase()}-message-${main + 1}`, main === steps.length ? { text: `${id}_BUSINESS_DONE` } : { step: steps[main]! });
+    main += 1;
     response.writeHead(200, { "content-type": "text/event-stream" });
     response.end(reply);
   }

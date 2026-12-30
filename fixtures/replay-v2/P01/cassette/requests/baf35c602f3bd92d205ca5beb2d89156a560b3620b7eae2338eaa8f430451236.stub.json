@@ -1,7 +1,7 @@
 {
   "v": 2,
-  "rawBytes": 87855,
-  "rawSha256": "ebcd363c5ae96a8f02379863a774833bcb8faceb19761313fbaa8bb6d585052d",
+  "rawBytes": 87900,
+  "rawSha256": "215e8615590237238fa411315051bce14cb46430e86a0d29d9a51f24146f69be",
   "parts": [
     "{\"model\":\"fixture-model\",\"max_tokens\":32000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"P01_BUSINESS_CASE\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"<system-reminder version=\\\"1\\\" category=\\\"guidance\\\" source=\\\"plugin_usage\\\" kind=\\\"plugin_guidance\\\" severity=\\\"info\\\" delivery=\\\"required\\\" audiences=\\\"[&quot;model&quot;]\\\" summary=\\\"null\\\" metadata=\\\"{}\\\">The selected plugin is fixture-plugin. To use its MCP capabilities, call ToolInvoke with name &quot;LoadMCP__plugin_fixture_plugin_fixture_449b82199ddc2ad0&quot; and arguments {}. After loading succeeds, use ToolSearch in a subsequent model step to find the tools needed for the task.</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"<system-reminder version=\\\"1\\\" category=\\\"capability\\\" source=\\\"mcp\\\" kind=\\\"connection_summary\\\" severity=\\\"info\\\" delivery=\\\"configurable\\\" audiences=\\\"[&quot;model&quot;,&quot;tui&quot;,&quot;diagnostics&quot;]\\\" summary=\\\"&quot;MCP: 1 connected, 0 failed, 0 disabled&quot;\\\" metadata=\\\"{}\\\">MCP: 1 connected, 0 failed, 0 disabled\\n- peri (connected, 21 tools)\\n- plugin:fixture-plugin:fixture (uninitialized)\\n- 1 台未连接\\n\\n已直接注入的 system MCP 工具按原始名称调用；其余 MCP 工具经 tool search 发现，名称格式为 mcp__&lt;server&gt;__&lt;tool&gt;。\\n\\nMCP 自助更新：可修改工作区 `.mcp.json` 或全局 `~/.peri/.mcp.json`（工作区覆盖全局），再用 ToolSearch 找到 deferred 工具 DiscoverMCP，调用 {&quot;method&quot;:&quot;update&quot;,&quot;params&quot;:{&quot;server&quot;:&quot;&lt;name&gt;&quot;}} 刷新当前会话的该实例；未运行会直接启动，仅影响当前会话，失败保持失败态，修正后可重试。</system-reminder>\",\"cache_control\":{\"type\":\"ephemeral\"}}]}],\"stream\":true,\"system\":[{\"type\":\"text\",\"text\":",
     {
@@ -10,14 +10,15 @@
     },
     ",\"cache_control\":{\"type\":\"ephemeral\"}},{\"type\":\"text\",\"text\":",
     {
-      "recipe": "sys.block1.main.t169",
+      "recipe": "sys.block1.main.t188",
       "as": "json-string"
     },
     "}],\"tools\":",
     {
-      "recipe": "tools.anthropic.main"
+      "recipe": "tools.anthropic.main",
+      "as": "raw"
     },
     ",\"thinking\":{\"type\":\"enabled\",\"budget_tokens\":10000},\"output_config\":{\"effort\":\"medium\"}}"
   ],
-  "canonicalSha256": "33d56f9013f8a5b9f3ef3ba78e0f6ab458974878a2cd00bfaa254b6c1f4c2d9b"
+  "canonicalSha256": "0e048c6a7f229f7cc71a31d859ba26241923f28133edd9d82b0b7748143f8942"
 }

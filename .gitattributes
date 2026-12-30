@@ -1,0 +1,3 @@
+# Cassette bytes are sealed verbatim, including SSE frame terminators.
+fixtures/replay-v2/**/cassette/responses/*.bin binary
+fixtures/replay-v2/**/seed/blobs/*.bin binary

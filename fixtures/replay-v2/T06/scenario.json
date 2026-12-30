@@ -1,7 +1,7 @@
 {
   "version": 2,
   "id": "T06",
-  "title": "Prompt hook 的真实模型判定改写 Bash 输入",
+  "title": "旧 Prompt Hook 不调用模型、不改写 Bash 输入",
   "provenance": {
     "source": "local-fixture-model",
     "realLlm": false
@@ -35,12 +35,12 @@
     ]
   },
   "recordedWorld": {
-    "root": "/tmp/peri-wire-e2e-B6hwA3",
-    "home": "/tmp/peri-wire-e2e-B6hwA3/home",
-    "work": "/tmp/peri-wire-e2e-B6hwA3/work"
+    "root": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-cCUxM9",
+    "home": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-cCUxM9/home",
+    "work": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-cCUxM9/work"
   },
   "recordedSessionIds": {
-    "root": "01a1eddd-d5aa-7171-a64a-c827e3966468"
+    "root": "01a2c7a3-54c1-7973-9fe5-7ba5dc6f6621"
   },
   "configurationFingerprint": "6c6363511235a9dc8c72a6a1fffbd0b5e1b09be117f8f94c54a76f3f6ad18645",
   "bindings": [
@@ -48,28 +48,28 @@
       "owner": "world",
       "kind": "path",
       "alias": "root",
-      "recorded": "/tmp/peri-wire-e2e-B6hwA3",
+      "recorded": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-cCUxM9",
       "anchor": "isolated scenario root"
     },
     {
       "owner": "world",
       "kind": "path",
       "alias": "home",
-      "recorded": "/tmp/peri-wire-e2e-B6hwA3/home",
+      "recorded": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-cCUxM9/home",
       "anchor": "isolated scenario home"
     },
     {
       "owner": "world",
       "kind": "path",
       "alias": "work",
-      "recorded": "/tmp/peri-wire-e2e-B6hwA3/work",
+      "recorded": "/workspace/scratch/d382ea8dc331/tooltmp/peri-wire-e2e-cCUxM9/work",
       "anchor": "isolated scenario work"
     },
     {
       "owner": "world",
       "kind": "date",
       "alias": "today",
-      "recorded": "2026-11-18",
+      "recorded": "2026-12-30",
       "anchor": "ambient UTC date in system environment"
     },
     {
@@ -83,14 +83,14 @@
       "owner": "world",
       "kind": "os_version",
       "alias": "os_version",
-      "recorded": "Ubuntu 24.04.5 LTS",
+      "recorded": "Debian GNU/Linux 13 (trixie)",
       "anchor": "ambient OS version in system environment"
     },
     {
       "owner": "world",
       "kind": "session",
       "alias": "root",
-      "recorded": "01a1eddd-d5aa-7171-a64a-c827e3966468",
+      "recorded": "01a2c7a3-54c1-7973-9fe5-7ba5dc6f6621",
       "anchor": "ACP session/new result"
     }
   ],

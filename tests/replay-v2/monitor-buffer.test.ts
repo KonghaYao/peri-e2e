@@ -32,8 +32,8 @@ describe("real monitor capture and retained buffers", () => {
         if (call.execution === "start" && call.call === "reason:3") {
           expectResult(body, spec.id, "monitor_id: monitor-"); return text(`${entry.id}_PARENT_IDLE`);
         }
-        if (call.execution === "start" && Number(call.call.split(":")[1]) >= 4) {
-          const index = Number(call.call.split(":")[1]) - 3;
+        if (call.execution === "terminal" && call.call.startsWith("reason:")) {
+          const index = Number(call.call.split(":")[1]);
           if (index === 1) {
             expect(bodyText(body)).toContain("MCP task on monitor finished with status");
             expect(bodyText(body)).not.toContain(`${entry.id}_STDOUT`);
@@ -54,7 +54,7 @@ describe("real monitor capture and retained buffers", () => {
         const before = await monitorDone(ctx, tui, `${entry.id}_PARENT_IDLE`);
         expect(before).toMatch(/monitor_start|ExecuteExtraTool/u);
         expect(await monitorFile(ctx, `${alias}.starts`)).toBe("started\n");
-        // The owner is suspended waiting for its monitor. Its terminal reminder resumes this execution.
+        binding.follow(alias, "start", "terminal");
         await monitorGate(ctx, alias);
         const screen = await monitorDone(ctx, tui, `${entry.id}_BUFFER_VERIFIED`);
         expect(screen).toMatch(/monitor_read|ExecuteExtraTool/u);
@@ -90,11 +90,11 @@ describe("real monitor capture and retained buffers", () => {
           expect(events).toHaveLength(1); expect(events[0]).toMatchObject({ seq: 1, text: "M12_FAILURE", stream: "stderr", partial: false, truncated: false });
         }
         expect(pages.at(-1)!.events).toEqual([]);
-        const terminal = requestBody(ctx, "start", "reason:4"), terminalText = bodyText(terminal);
+        const terminal = requestBody(ctx, "terminal", "reason:1"), terminalText = bodyText(terminal);
         expect(terminalText).toContain(binding.raw(alias)); expect(terminalText).toContain(binding.host(alias));
         expect(terminalText.match(new RegExp(`MCP task on monitor finished with status ${entry.mode === "failure" ? "Failed" : "Completed"}\\.`, "gu"))).toHaveLength(1);
         if (entry.mode === "failure") expect(terminalText).toContain("Command exited with status 7");
-        expect(ctx.requests.filter((request) => request.context.execution === "start" && request.context.call === "reason:4")).toHaveLength(1);
+        expect(ctx.requests.filter((request) => request.context.execution === "terminal" && request.context.call === "reason:1")).toHaveLength(1);
         ctx.observe("monitor-buffer-oracle", { raw: binding.raw(alias), host: binding.host(alias), sourceLines: ledger.length,
           eventSeq: events.map((event: any) => event.seq), cursors: pages.map((page) => page.nextSeq), dropped: pages[0].dropped, status: pages[0].status });
         await tui.save("monitor-buffer-verified");

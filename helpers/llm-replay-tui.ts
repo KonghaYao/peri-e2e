@@ -85,6 +85,8 @@ export function replayEnvironment(world: ReplayWorld, route?: { proxy: string; r
     USERPROFILE: world.home,
     XDG_CONFIG_HOME: path.join(world.home, "config"),
     XDG_CACHE_HOME: path.join(world.home, "cache"),
+    // The fixture owns its worktree, even when TMPDIR is inside the developer checkout.
+    GIT_CEILING_DIRECTORIES: world.root,
     XDG_DATA_HOME: path.join(world.home, "data"),
     XDG_STATE_HOME: path.join(world.home, "state"),
     XDG_RUNTIME_DIR: path.join(world.home, "runtime"),
@@ -372,6 +374,9 @@ export class ReplayTui {
     // UI commands open their panel on selection; agent commands first complete the editor text.
     const screen = await this.waitFor((value) => this.parsedOutput > beforeSelection && !popupVisible(value), "slash selection is rendered and completion closes");
     const inEditor = (value: string) => value.split("\n").some((line) => new RegExp(`^\\s*❯\\s+/${command}\\s*$`, "u").test(line));
+    // A panel can still show the submitted editor frame before its first
+    // render. A second Enter would activate a selection or dismiss it.
+    if (["tasks", "threads", "plugin", "mcp"].includes(command)) return;
     if (inEditor(screen)) {
       const beforeSubmit = this.receivedOutput;
       await this.key("Enter");
